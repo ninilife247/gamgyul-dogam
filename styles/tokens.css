@@ -1,0 +1,37 @@
+/* 귤도감 — single source of truth. Keep these tokens shared across product and presentation. */
+/* Bundled SIL OFL font; see ../fonts/HiMelody-OFL.txt. */
+@font-face {
+  font-family: "Hi Melody";
+  src: url("../fonts/HiMelody-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --cream: #FFF9EF;
+  --orange: #F49A48;
+  --brown: #493326;
+  --orange-light: #FCE4CD;
+  --orange-soft: #FFF1DF;
+  --brown-muted: #786357;
+  --surface: #FFFFFF;
+  --border: #E8DCD0;
+  --accent-text: #914B1F;
+  --font-ui: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  --font-display: "Hi Melody", var(--font-ui);
+  --radius: 14px;
+  --radius-small: 9px;
+  --space: 8px;
+  --bg: var(--cream);
+  --card: var(--surface);
+  --ink: var(--brown);
+  --mute: var(--brown-muted);
+  --line: var(--border);
+  --o1: var(--orange-light);
+  --o2: var(--orange);
+  --o3: var(--accent-text);
+  --g: var(--brown);
+  --r: var(--accent-text);
+  --edge: var(--line);
+}
