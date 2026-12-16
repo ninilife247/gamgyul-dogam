@@ -1,0 +1,73 @@
+/* 귤도감 | 정보 탐색용 시각 요소. 기존 토큰과 레이아웃 재사용.
+   장식보다 빠른 정보 구분이 목적이다. 이미지에는 클릭 영역/의미를 의존하지 않는다. */
+
+/* Primary home actions: three small watercolor spots, not new cards or banners. */
+.bigb{justify-content:flex-start;gap:10px;min-width:0}
+.bigb>div{flex:1;min-width:0}
+.bigb>span{flex:none;margin-left:auto}
+.spot-icon,.heading-spot,.inline-spot,.market-spot{object-fit:contain;flex:none;display:block}
+.spot-icon{width:48px;height:48px;padding:3px}
+.bigb-primary .spot-icon{background:transparent}
+.visual-heading{display:flex;align-items:center;gap:10px}
+.heading-spot{width:39px;height:39px}
+.inline-spot{width:34px;height:34px}
+.mk-hero{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mk-hero-t{min-width:0;flex:1}
+.market-spot{width:70px;height:70px}
+
+/* Travel month and result count: highlight existing information, no more tags. */
+#p-home .month-picker select{background:var(--orange-soft);border-color:var(--orange);color:var(--brown)}
+.results-heading h3 span{font-weight:700}
+#p-varieties #count{padding:8px 0 7px;border-bottom:1px solid var(--line);font-weight:650}
+
+/* Market list: simple line pictograms distinguish address, opening days, note.
+   Drawn in the existing brown accent; never a substitute for the text. */
+.mk-info li{position:relative;padding:3px 0 3px 25px;min-height:25px}
+.mk-info li::before,.mk-info li::after{position:absolute;display:block;color:var(--accent-text)}
+.mk-info li:nth-child(1)::before{content:"";top:7px;left:3px;width:13px;height:13px;border:1.5px solid currentColor;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.mk-info li:nth-child(1)::after{content:"";top:11px;left:7px;width:5px;height:5px;border:1px solid currentColor;border-radius:50%}
+.mk-info li:nth-child(2)::before{content:"";top:6px;left:2px;width:15px;height:14px;border:1.5px solid currentColor;border-radius:3px}
+.mk-info li:nth-child(2)::after{content:"";top:11px;left:2px;width:15px;border-top:1.5px solid currentColor}
+.mk-info li:nth-child(2){font-weight:650;color:var(--ink)}
+.mk-info li:nth-child(3)::before{content:"i";top:6px;left:2px;width:15px;height:15px;border:1.5px solid currentColor;border-radius:50%;font:700 11px/12px var(--font-ui);text-align:center}
+.mk-info li:nth-child(3){font-size:13px}
+
+/* Cultivation: reuse the existing fruit illustrations and distinguish two comparison columns. */
+#p-methods>.tag,#p-guide>.tag{padding:12px 14px;background:var(--orange-soft);border-left:3px solid var(--orange);border-radius:0 var(--radius-small) var(--radius-small) 0}
+#p-methods .axis{padding:0 0 8px;border-bottom:1px solid var(--line)}
+#p-methods .pc{gap:10px}
+#p-methods .pc>div{border:1px solid var(--line);border-radius:var(--radius-small);padding:12px 14px;background:var(--bg)}
+#p-methods .pc>div:last-child{background:var(--card)}
+#p-methods .pc .g,#p-methods .pc .r{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-weight:750}
+#p-methods .pc .g::before{content:"";width:11px;height:6px;border-left:2px solid var(--o3);border-bottom:2px solid var(--o3);transform:rotate(-45deg);margin-top:-3px}
+#p-methods .pc .r::before{content:"!";border:1.5px solid var(--o3);color:var(--o3);border-radius:50%;width:15px;height:15px;font:700 11px/12px var(--font-ui);text-align:center}
+#p-methods .pc ul{margin-bottom:0}
+
+/* Dense guidance: keep paragraphs readable, anchor labels without extra copy. */
+#p-guide .ml,#p-methods .ml{display:grid;gap:8px;line-height:1.65}
+#p-guide .ml li::marker,#p-methods .ml li::marker{color:var(--o3)}
+#p-guide .bn-h{margin-top:20px;padding-left:10px;border-left:3px solid var(--orange)}
+#p-guide .bn-table td:first-child,#p-home .faq .bn-table td:first-child{color:var(--ink);font-weight:650}
+#p-guide .bn-table tbody tr:nth-child(even),#p-home .faq .bn-table tbody tr:nth-child(even){background:var(--bg)}
+.faq summary{gap:12px;justify-content:space-between}
+.faq summary::after{content:"";display:block;flex:none;width:8px;height:8px;border-bottom:1.5px solid var(--o3);border-right:1.5px solid var(--o3);transform:rotate(45deg);margin-right:4px;margin-top:-4px}
+.faq details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+
+@media(max-width:850px) and (min-width:561px){
+  .bigb{padding:12px 10px;gap:6px}
+  .spot-icon{width:39px;height:39px}
+  .bigb b{font-size:21px}
+  .bigb small{font-size:12px}
+}
+@media(max-width:560px){
+  .bigb{min-height:72px;padding:10px 13px;gap:12px}
+  .spot-icon{width:46px;height:46px}
+  .bigb>span{margin-right:2px}
+  .heading-spot{width:34px;height:34px}
+  .inline-spot{width:30px;height:30px}
+  .visual-heading{gap:8px}
+  .mk-hero{padding:16px;gap:10px}
+  .market-spot{width:58px;height:58px}
+  #p-methods .pc>div{padding:11px 12px}
+  #p-guide .ml,#p-methods .ml{gap:7px}
+}

@@ -44,7 +44,7 @@ small{font-size:12px;line-height:1.5}
 .ts-msg b{font-size:14px;color:var(--o3)}
 .big-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 9px}
 .bigb{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:17px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-.bigb-primary{background:var(--orange);border-color:var(--orange)}
+.bigb-primary{background:var(--card);border:2px solid var(--orange)}
 .bigb b{display:block;font-size:17px;letter-spacing:-.025em;font-weight:750}
 .bigb small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
 .bigb-primary small{color:var(--brown)}
@@ -475,3 +475,14 @@ body{font-size:15px;line-height:1.6}
   .mine-link{padding:6px 12px;font-size:16px}
 }
 .tabs .tabmore{overflow:hidden;text-overflow:ellipsis}
+
+/* 구매 가능 시기와 추천 시기를 나눠서 보여 주기 */
+.when{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 2px;font-size:14px;color:var(--ink)}
+.when b{font-weight:700;color:var(--o3);margin-right:2px}
+.strip-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:-6px 0 10px;font-size:13px;color:var(--mute)}
+.strip-key .k{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--orange-light)}
+.strip-key .k.p{background:var(--orange);margin-left:6px}
+.strip-key .now-st{margin-left:auto;color:var(--ink);font-weight:700}
+/* 지도 버튼 글자가 두 줄로 꺾이지 않게 휴대폰에서 글자 크기와 안쪽 여백을 조금 줄임 */
+@media(max-width:560px){.mk-actions .mk-btn{font-size:16px;padding-left:8px;padding-right:8px;white-space:nowrap;text-align:center;flex:1 1 0}}
+@media(max-width:560px){.mk-actions .mk-btn{min-height:44px}}
