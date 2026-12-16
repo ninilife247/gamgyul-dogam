@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>귤도감 사용자 설문 리포트</title>
+<style>
+:root{--o:#ff8a00;--od:#c54d00;--g:#2e7d32;--bg:#fffaf3;--ink:#2b2620;--mute:#6f665c;--line:#f0dfc8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+header{background:linear-gradient(135deg,#ff9a1f,#ff6f00);color:#fff;padding:36px 20px 40px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+header small{letter-spacing:.14em;opacity:.9;font-weight:700}
+h1{margin:6px 0 8px;font-size:30px}
+header p{margin:0;opacity:.95}
+.warn{background:#fff3cd;border:2px solid #f0b429;border-radius:14px;padding:14px 16px;margin:20px 0;color:#5c4400}
+.warn b{display:block;margin-bottom:4px;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:26px;color:var(--od)}
+.kpi span{color:var(--mute);font-size:14px}
+section.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0;box-shadow:0 2px 8px rgba(197,77,0,.05)}
+.q h2{margin:0 0 2px;font-size:19px}
+.q h2 .no{display:inline-block;background:var(--o);color:#fff;border-radius:8px;padding:0 9px;margin-right:8px;font-size:15px}
+.q .note{color:var(--mute);font-size:13px;margin:0 0 14px}
+.bars{display:grid;gap:9px}
+.brow{display:grid;grid-template-columns:minmax(120px,38%) 1fr 78px;gap:10px;align-items:center}
+.brow .lb{font-size:14.5px;line-height:1.35}
+.track{background:#f7ecdc;border-radius:8px;height:22px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#ffa63a,var(--o));border-radius:8px}
+.brow:first-child .fill{background:linear-gradient(90deg,#e86a00,var(--od))}
+.brow .v{font-size:14px;text-align:right;white-space:nowrap}
+.brow .v em{font-style:normal;color:var(--mute);font-size:12.5px}
+.cols{display:flex;gap:12px;align-items:flex-end;height:190px;padding-top:8px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .cb{width:100%;max-width:70px;background:linear-gradient(180deg,#ffa63a,var(--o));border-radius:8px 8px 0 0}
+.col.top .cb{background:linear-gradient(180deg,#e86a00,var(--od))}
+.col .cv{font-size:13px;margin-bottom:4px;text-align:center}
+.col .cl{font-size:13.5px;margin-top:6px;text-align:center}
+.donut{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.donut svg{width:190px;height:190px;flex:none}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1;min-width:220px}
+.legend li{display:flex;gap:9px;align-items:center;font-size:14.5px;line-height:1.35}
+.legend i{width:14px;height:14px;border-radius:4px;flex:none}
+.legend b{margin-left:auto;white-space:nowrap}
+.analysis{margin:16px 0 0;padding:12px 14px;background:#fff6e8;border-left:5px solid var(--o);border-radius:8px;font-size:15px}
+.analysis::before{content:"분석 ";font-weight:800;color:var(--od)}
+.quote{margin:6px 0 0;padding:0 0 0 12px;border-left:3px solid var(--line);color:var(--mute);font-size:13.5px}
+.theme{margin:14px 0}
+.theme h3{margin:0 0 6px;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.theme h3 .rk{background:var(--g);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:13px;flex:none}
+.theme h3 .cnt{margin-left:auto;color:var(--od);white-space:nowrap}
+.segs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.seg{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fffdf8;display:flex;flex-direction:column;gap:8px}
+.seg .tag{display:flex;align-items:center;gap:10px}
+.seg .tag .k{background:var(--g);color:#fff;border-radius:10px;width:30px;height:30px;display:grid;place-items:center;font-weight:800;flex:none}
+.seg h3{margin:0;font-size:17px;line-height:1.35}
+.seg .share{display:flex;align-items:center;gap:10px;font-size:14px}
+.seg .share .track{flex:1;height:14px}
+.seg .share b{color:var(--od);white-space:nowrap}
+.seg dl{margin:4px 0 0;display:grid;gap:7px}
+.seg dt{font-size:12.5px;font-weight:800;color:var(--od);letter-spacing:.03em}
+.seg dd{margin:0;font-size:14.5px;line-height:1.5}
+.seg .pain,.seg .want{background:#fff1dc;border-radius:10px;padding:8px 11px}
+.seg .want{background:#e9f5e8}
+.seg .want dt{color:var(--g)}
+.ins{margin:14px 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fffdf8}
+.ins h3{margin:0 0 8px;font-size:17px;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.ins h3 .n{background:var(--g);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;font-size:14px;flex:none}
+.ev{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.ev li{background:#fff1dc;color:var(--od);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:600}
+.act{margin:0;font-size:15px}
+.act b{color:var(--g)}
+footer{color:var(--mute);font-size:13px;padding:20px 16px 50px;text-align:center}
+@media(max-width:640px){.brow{grid-template-columns:1fr 70px;grid-template-areas:"lb v" "tr tr"}.brow .lb{grid-area:lb}.brow .v{grid-area:v}.brow .track{grid-area:tr}.kpis{grid-template-columns:1fr}.segs{grid-template-columns:1fr}h1{font-size:25px}}
+.pdf-btn{margin-top:16px;background:#fff;color:var(--od);border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pdf-btn:hover{background:#fff3e0}
+.pdf-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pdf-btn{display:none!important}
+  header{padding:18px 16px 20px;border-radius:0}
+  h1{font-size:24px}
+  .wrap{max-width:none;padding:0}
+  header .wrap{padding:0 4mm}
+  section.q{box-shadow:none;break-inside:avoid;page-break-inside:avoid;margin:12px 0}
+  #free,#seg,#ins{break-inside:auto;page-break-inside:auto}
+  #free .theme,.seg,.ins,.warn,.kpi,.brow,.analysis,.donut,.cols{break-inside:avoid;page-break-inside:avoid}
+  .q h2,.note{break-after:avoid;page-break-after:avoid}
+  .segs{grid-template-columns:repeat(2,1fr)}
+  footer{padding:10px 0 0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><small>GYUL-DOGAM SURVEY REPORT</small><h1>귤도감 사용자 설문 리포트</h1><p>제주 감귤 안내 앱 "귤도감"을 어떻게 쓰고 싶은지 묻는 설문의 결과예요.</p><button type="button" class="pdf-btn" id="pdfBtn">📄 PDF로 저장</button></div></header>
+<main class="wrap">
+  <div class="warn" id="warn" role="note"></div>
+  <div class="kpis" id="kpis"></div>
+  <div id="charts"></div>
+  <section class="q" id="free"></section>
+  <section class="q" id="seg"></section>
+  <section class="q" id="ins"></section>
+</main>
+<footer>자료: docs/설문결과.xlsx · 비율은 소수점 이하를 반올림했어요. 복수 선택 문항은 합계가 100%를 넘을 수 있어요.</footer>
+<script>
+const DATA={"N":50,"Q":[{"id":1,"title":"연령대","type":"column","data":[{"label":"10대 이하","n":1},{"label":"20대","n":18},{"label":"30대","n":12},{"label":"40대","n":10},{"label":"50대","n":4},{"label":"60대 이상","n":5}],"note":"단일 선택","text":"20~40대가 40명(80%)으로 대부분이고, 20대가 18명(36%)으로 가장 많아요. 50대 이상은 9명(18%), 10대 이하는 1명뿐이에요. 어르신·아이 사용자의 의견은 표본이 적어 참고용으로만 봐야 해요."},{"id":2,"title":"제주 감귤을 주로 어떻게 접하나요?","type":"donut","data":[{"label":"제주 여행 중 직접 구매하거나 체험한다","n":30},{"label":"여행 후 온라인으로 주문한다","n":11},{"label":"마트·시장에서 구매하거나 선물로 받는다","n":7},{"label":"아직 거의 먹어 본 적이 없다","n":2}],"note":"단일 선택","text":"제주 여행 중 직접 사거나 체험한다는 응답이 30명(60%)으로 가장 많아요. 여행 후 온라인 주문은 11명(22%)이에요. 현장에서 바로 쓰는 도구가 핵심이라는 뜻이에요."},{"id":3,"title":"감귤 품종을 얼마나 구분할 수 있나요?","type":"donut","data":[{"label":"거의 구분하지 못한다","n":25},{"label":"3~4가지 정도 안다","n":16},{"label":"5~9가지 정도 안다","n":9}],"note":"단일 선택","text":"\"거의 구분하지 못한다\"가 25명(50%)이고, 3~4가지가 16명(32%), 5~9가지가 9명(18%)이에요. 10가지 이상 아는 사람은 없었어요. 품종 이름보다 맛·시기·용도로 안내하는 방향이 맞아요."},{"id":4,"title":"감귤을 고르거나 정보를 찾을 때 가장 불편한 점","type":"bar","data":[{"label":"품종별 맛·당도·신맛 비교가 어려움","n":15},{"label":"품종 이름과 생김새를 구분하기 어려움","n":12},{"label":"어디서 사야 하는지 모름","n":11},{"label":"제철 시기를 알기 어려움","n":11},{"label":"가격이 적당한지 판단하기 어려움","n":10},{"label":"정보가 여러 곳에 흩어져 있음","n":9},{"label":"보관·먹는 방법을 모름","n":9},{"label":"믿을 만한 정보가 부족함","n":6}],"note":"복수 선택(최대 2개) · 응답자 수 대비 %","text":"맛·당도·신맛 비교(15명)와 이름·생김새 구분(12명)처럼 품종을 이해하기 어렵다는 응답이 가장 많아요. 판매처(11명)와 제철 시기(11명)가 그다음이에요. 믿을 만한 정보 부족은 6명(12%)으로 가장 적었어요."},{"id":5,"title":"감귤 정보는 주로 어디에서 얻나요?","type":"bar","data":[{"label":"여행 가이드북·관광안내소","n":10},{"label":"SNS(인스타그램, 유튜브 등)","n":10},{"label":"블로그/후기 사이트","n":9},{"label":"포털/지도 앱 검색","n":9},{"label":"쇼핑몰 상품 설명","n":6},{"label":"지인·판매자 추천","n":6}],"note":"단일 선택","text":"여행 가이드북·관광안내소와 SNS가 각각 10명(20%)으로 가장 많지만, 나머지 경로도 9~6명으로 고르게 퍼져 있어요. SNS·블로그·포털 검색을 합하면 28명(56%)이에요. 정보가 여러 곳에 흩어져 있어서 한곳에 정리해 주는 가치가 있어요."},{"id":6,"title":"감귤도감을 주로 어떤 상황에서 쓰고 싶나요?","type":"bar","data":[{"label":"제주 여행 중 감귤 구매할 곳을 찾을 때","n":27},{"label":"감귤을 사기 전에 품종 고를 때","n":15},{"label":"선물할 감귤 고를 때","n":13},{"label":"감귤 따기 등 체험 농장을 고를 때","n":9},{"label":"아이와 함께 보며 배울 때","n":9},{"label":"먹어 본 품종을 기록·수집할 때","n":8},{"label":"기타","n":1}],"note":"복수 선택(최대 2개) · 응답자 수 대비 %","text":"제주 여행 중 판매처를 찾을 때가 27명(54%)으로 압도적이에요. 사기 전 품종 고르기 15명(30%), 선물 고르기 13명(26%)이 뒤를 이어요. 체험 농장 고르기와 아이와 함께 보기는 각각 9명(18%)이에요."},{"id":7,"title":"도감에서 가장 필요한 기능","type":"bar","data":[{"label":"내 주변 판매처·체험 농장 지도","n":18},{"label":"품종별 맛·당도·제철 한눈에 비교","n":13},{"label":"선물용 추천 및 택배 주문","n":13},{"label":"내가 먹어 본 품종 기록(수집 도감)","n":10},{"label":"월별 제철 감귤 달력","n":9},{"label":"구매자 후기·평점 모아보기","n":9},{"label":"보관·먹는 방법 안내","n":8},{"label":"기타","n":1}],"note":"복수 선택(최대 2개) · 응답자 수 대비 %","text":"내 주변 판매처·체험 농장 지도가 18명(36%)으로 1위예요. 맛·당도·제철 비교와 선물용 추천·택배 주문이 각각 13명(26%)이에요. 수집 도감(10명), 월별 달력과 후기(각 9명)는 그다음이에요."},{"id":8,"title":"품종 소개에서 가장 알고 싶은 정보","type":"bar","data":[{"label":"맛·당도·신맛","n":13},{"label":"제철 시기","n":10},{"label":"가격대","n":10},{"label":"생김새와 구별하는 방법","n":8},{"label":"영양·효능","n":5},{"label":"어느 지역에서 자랐는지, 품종 이야기","n":4}],"note":"단일 선택","text":"맛·당도·신맛이 13명(26%)으로 가장 궁금한 정보예요. 제철 시기와 가격대가 각각 10명(20%)이에요. 영양·효능(5명)과 지역·품종 이야기(4명)는 관심이 적어요."},{"id":9,"title":"원하는 감귤을 찾을 때 가장 편한 방식","type":"bar","data":[{"label":"지도에서 판매처·체험 농장 찾기","n":13},{"label":"몇 가지 질문에 답하고 추천받기","n":13},{"label":"품종 목록에서 직접 둘러보기","n":13},{"label":"맛·산미 같은 조건으로 골라보기","n":6},{"label":"이름을 입력해서 검색","n":5}],"note":"단일 선택","text":"지도에서 찾기, 질문에 답하고 추천받기, 품종 목록 둘러보기가 각각 13명(26%)으로 똑같이 나뉘었어요. 이름 검색은 5명(10%)으로 가장 적어요. 검색보다 길 안내·추천형 화면이 더 반길 만해요."}],"free":{"answered":25,"blank":25,"groups":[{"name":"체험 농장·판매처 찾기 (지도·동선·예약)","n":6,"quotes":["Tourist-friendly map of farms that accept foreign visitors would be great.","커플 여행이라 사진 찍기 좋은 감귤밭 정보도 있으면 좋겠어요!","여행 중에 감귤 따기 체험할 만한 곳이 어딘지 지도로 바로 보이면 좋겠어요.","인스타에서 본 카페 근처에 감귤 체험 농장이 있는지 같이 알려주면 동선 짜기 편할 것 같아요.","지금 위치에서 가까운 판매처를 바로 보여주는 기능을 가장 원해요.","체험 농장 예약까지 한 번에 되면 편할 것 같아요."]},{"name":"외국어·번역 지원","n":4,"quotes":["Please show prices in English so I know I am not being overcharged.","Variety names are all in Korean. English names and short descriptions would help a lot.","English or Chinese support is a must. I could not read most labels at the stand.","번역 기능이 꼭 필요해요. 가게에서 설명을 읽을 수가 없었어요."]},{"name":"아이·가족 맞춤 정보","n":4,"quotes":["아이가 먹기 좋은 새콤하지 않은 품종을 알려주는 기능이 있으면 좋겠습니다.","유모차로 갈 수 있는지 같은 편의 정보도 같이 있으면 좋겠어요.","아이랑 함께 갈 수 있는 체험 농장을 연령별로 추천해 주면 좋겠어요.","아이가 먹어 본 감귤을 스티커처럼 모으는 도감으로 쓸 수 있으면 아이가 정말 좋아할 것 같아요."]},{"name":"품종을 쉽게 비교하는 화면 (나란히·수치·아이콘)","n":3,"quotes":["품종 이름이 너무 많아서 헷갈려요. 비슷하게 생긴 품종끼리 나란히 비교해서 보여주면 좋겠어요.","맛 설명이 추상적이라 당도·산미를 수치나 그래프로 보여주면 좋겠어요.","Which variety is sweet vs sour? Simple icons would be easier than long text."]},{"name":"선물·택배·재주문·소포장 구매","n":3,"quotes":["선물로 보낼 때 어떤 품종이 좋은지 알려주고 바로 택배로 보낼 수 있으면 좋겠어요.","혼자 다니면 양이 많은 건 부담이라 소포장·낱개 판매하는 곳도 알려주면 좋겠어요.","여행 끝나고 집에서 같은 품종을 다시 주문할 수 있으면 좋겠어요."]},{"name":"믿을 수 있는 후기·농가 정보","n":2,"quotes":["체험 농장 후기를 믿을 수 있게 모아서 보여주세요.","믿을 수 있는 농가인지 한눈에 알 수 있으면 좋겠습니다."]},{"name":"크고 단순한 화면","n":2,"quotes":["글자가 크고 단순해서 어르신도 쉽게 쓸 수 있으면 좋겠습니다.","렌터카 이동 중에 쓰기 편하게 화면이 단순하면 좋겠어요."]},{"name":"제철 달력","n":1,"quotes":["제철 달력이 있으면 여행 시기를 정할 때 참고할 수 있을 것 같아요."]}]},"span":"2.1"};
+const COLORS=['#e86a00','#ffa63a','#2e7d32','#8bc34a','#c9a46a','#9aa5a0'];
+const N=DATA.N, pct=n=>Math.round(n/N*100);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('warn').innerHTML='<b>⚠️ 이 리포트의 응답은 가상(테스트) 데이터로 추정돼요</b>응답 '+N+'건이 모두 약 '+DATA.span+'분 안에 접수됐고, 프로젝트 기록에도 테스트용 가상 응답 50건이 들어 있다고 적혀 있어요. 화면 구성과 분석 문장을 점검하는 용도로만 쓰고, 실제 조사 결과로 인용하지 마세요. 실제 응답이 모이면 같은 방식으로 다시 만들 수 있어요.';
+document.getElementById('kpis').innerHTML=[
+  [N+'건','전체 응답'],
+  [DATA.Q.length+'개','객관식 문항'],
+  [DATA.free.answered+'건','주관식 답변 (미작성 '+DATA.free.blank+'건)']
+].map(k=>'<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('');
+
+function bars(q){
+  const max=Math.max(...q.data.map(d=>d.n));
+  return '<div class="bars">'+q.data.map(d=>'<div class="brow"><div class="lb">'+esc(d.label)+'</div><div class="track" role="img" aria-label="'+esc(d.label)+' '+d.n+'명"><div class="fill" style="width:'+(d.n/max*100)+'%"></div></div><div class="v"><b>'+d.n+'명</b> <em>'+pct(d.n)+'%</em></div></div>').join('')+'</div>';
+}
+function columns(q){
+  const max=Math.max(...q.data.map(d=>d.n));
+  return '<div class="cols">'+q.data.map(d=>'<div class="col'+(d.n===max?' top':'')+'"><div class="cv"><b>'+d.n+'명</b><br>'+pct(d.n)+'%</div><div class="cb" style="height:'+(d.n/max*100*0.72)+'%"></div><div class="cl">'+esc(d.label)+'</div></div>').join('')+'</div>';
+}
+function donut(q){
+  const tot=q.data.reduce((a,d)=>a+d.n,0),R=70,C=2*Math.PI*R;let off=0;
+  const arcs=q.data.map((d,i)=>{const len=d.n/tot*C;const s='<circle r="'+R+'" cx="95" cy="95" fill="none" stroke="'+COLORS[i%COLORS.length]+'" stroke-width="34" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 95 95)"><title>'+esc(d.label)+' '+d.n+'명</title></circle>';off+=len;return s;}).join('');
+  return '<div class="donut"><svg viewBox="0 0 190 190" role="img" aria-label="'+esc(q.title)+' 원그래프">'+arcs+'<text x="95" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#2b2620">'+tot+'명</text><text x="95" y="112" text-anchor="middle" font-size="12" fill="#6f665c">응답</text></svg><ul class="legend">'+q.data.map((d,i)=>'<li><i style="background:'+COLORS[i%COLORS.length]+'"></i>'+esc(d.label)+'<b>'+d.n+'명 · '+pct(d.n)+'%</b></li>').join('')+'</ul></div>';
+}
+document.getElementById('charts').innerHTML=DATA.Q.map(q=>'<section class="q"><h2><span class="no">Q'+q.id+'</span>'+esc(q.title)+'</h2><p class="note">'+esc(q.note)+'</p>'+(q.type==='bar'?bars(q):q.type==='column'?columns(q):donut(q))+'<p class="analysis">'+esc(q.text)+'</p></section>').join('');
+
+const F=DATA.free;
+const fmax=F.groups[0].n;
+document.getElementById('free').innerHTML='<h2><span class="no">Q10</span>바라는 점·불편했던 경험 (주관식)</h2><p class="note">'+F.answered+'건을 비슷한 내용끼리 묶어 많이 나온 순서로 보여 줘요. 한 답변은 한 묶음에만 넣었어요.</p>'+
+F.groups.map((g,i)=>'<div class="theme"><h3><span class="rk">'+(i+1)+'</span>'+esc(g.name)+'<span class="cnt">'+g.n+'건 · '+Math.round(g.n/F.answered*100)+'%</span></h3><div class="track"><div class="fill" style="width:'+(g.n/fmax*100)+'%"></div></div>'+g.quotes.slice(0,2).map(t=>'<p class="quote">“'+esc(t)+'”</p>').join('')+'</div>').join('')+
+'<p class="analysis">여행 중 길 찾기에 가까운 요구(체험 농장·판매처 지도, 동선, 예약)가 가장 많고, 외국어·번역 지원이 그 뒤를 이어요. 아이·가족 맞춤 정보와 쉬운 비교 화면까지 합하면 객관식 결과(지도·비교 기능 선호)와 같은 방향이에요. 외국어 응답이 4건이나 있어 외국인 관광객도 쓸 수 있는지 따로 검토할 가치가 있어요.</p>';
+
+const SEG=[
+ {k:'A',name:'현장 구매 초보 여행자',n:16,
+  feat:['연령: 20대 9명(56%), 30대 4명(25%)','접하는 방식: 전원 여행 중 직접 구매·체험, 품종은 전원 "거의 구분 못함"','동행·이동 수단: 설문에 묻지 않았어요. 주관식 8건 중 외국어 요청 3건, 렌터카 이동 1건'],
+  pain:'맛·당도·신맛 비교가 어려움 — 9명(56%)',want:'내 주변 판매처·체험 농장 지도 — 6명(38%) (2위 선물용 추천·택배 5명)'},
+ {k:'B',name:'품종을 아는 현장 구매 여행자',n:14,
+  feat:['연령: 30대·40대 각 4명(29%), 20대 3명(21%)','접하는 방식: 전원 여행 중 직접 구매·체험, 품종은 3~4가지 8명·5~9가지 6명','동행·이동 수단: 사용 상황에 "아이와 함께 보며 배울 때" 4명(29%), 주관식 3건 중 아이·유모차 관련 2건'],
+  pain:'가격이 적당한지 판단하기 어려움 — 6명(43%)',want:'내가 먹어 본 품종 기록(수집 도감) — 6명(43%) (2위 맛·당도·제철 비교 5명)'},
+ {k:'C',name:'여행 후 온라인 재구매자',n:11,
+  feat:['연령: 30대 4명(36%), 20·40대 각 3명(27%) — 20~40대가 91%','접하는 방식: 전원 여행 후 온라인 주문, 3~4가지 아는 사람 6명(55%)','동행·이동 수단: 사용 상황에 "아이와 함께 보며 배울 때" 4명(36%), 주관식 8건 중 아이 관련 2건·혼자 여행 1건'],
+  pain:'어디서 사야 하는지 모름, 제철 시기를 알기 어려움 — 각 4명(36%)',want:'내 주변 판매처·체험 농장 지도 — 5명(45%) (2위 월별 제철 달력·구매자 후기 각 3명)'},
+ {k:'D',name:'마트·선물로 접하는 입문자',n:9,
+  feat:['연령: 50대 이상 4명(44%), 20대 3명(33%)','접하는 방식: 마트·시장·선물 7명(78%), 거의 안 먹어 봄 2명(22%), 품종 구분 못함 6명(67%)','동행·이동 수단: 설문에 묻지 않았어요. 주관식 6건 중 커플 여행 1건 외에는 단서가 없어요'],
+  pain:'제철 시기를 알기 어려움 — 4명(44%)',want:'맛·당도·제철 한눈에 비교 — 4명(44%) (2위 보관·먹는 방법, 주변 지도 각 3명)'}
+];
+document.getElementById('seg').innerHTML='<h2><span class="no">👥</span>응답자 그룹 4가지</h2><p class="note">"감귤을 어떻게 접하는지"와 "품종을 얼마나 구분하는지" 두 가지 답으로 나눴어요(규칙 기반 분류, 통계적 군집분석은 아니에요). 동행·이동 수단은 설문에서 묻지 않아 다른 답변에서 짐작한 단서만 적었어요. 그룹별 인원이 9~16명이라 방향을 보는 용도로만 봐 주세요.</p><div class="segs">'+
+SEG.map(s=>'<article class="seg"><div class="tag"><span class="k">'+s.k+'</span><h3>'+esc(s.name)+'</h3></div><div class="share"><div class="track" role="img" aria-label="전체의 '+pct(s.n)+'%"><div class="fill" style="width:'+pct(s.n)+'%"></div></div><b>'+s.n+'명 · '+pct(s.n)+'%</b></div><dl><dt>주요 특징</dt><dd>'+s.feat.map(f=>'· '+esc(f)).join('<br>')+'</dd><div class="pain"><dt>가장 큰 불편</dt><dd>'+esc(s.pain)+'</dd></div><div class="want"><dt>가장 원하는 기능</dt><dd>'+esc(s.want)+'</dd></div></dl></article>').join('')+'</div><p class="analysis">지도 기능은 A·C 그룹에서 1위이고, B는 수집 도감, D는 맛·제철 비교를 가장 원해서 그룹마다 첫 화면에서 보고 싶은 것이 달라요. 가장 많은 A 그룹(32%)은 맛 비교가 막히는 초보 여행자라, 쉬운 맛 표시와 가까운 판매처 안내를 먼저 다듬는 것이 효과가 클 거예요.</p>';
+
+document.getElementById('pdfBtn').addEventListener('click',()=>window.print());
+
+const INS=[
+ {t:'귤은 "여행 중 현장에서" 사고, 필요한 것은 길 안내예요',
+  ev:['여행 중 직접 구매·체험 30명(60%)','사용 상황 1위: 판매처 찾기 27명(54%)','필요 기능 1위: 주변 판매처·체험 농장 지도 18명(36%)'],
+  act:'첫 화면에 "내 주변 시장·판매처 찾기" 버튼을 가장 눈에 띄게 두고, 지금의 제주 시장 탭을 현재 위치 기준 가까운 순으로 보여 주세요.'},
+ {t:'절반은 품종을 거의 구분하지 못해서, 이름보다 맛·시기로 안내해야 해요',
+  ev:['"거의 구분하지 못한다" 25명(50%)','10가지 이상 아는 사람 0명','이름·생김새 구분이 어렵다 12명(24%)'],
+  act:'카드 맨 위에는 품종 이름 대신 "달콤해요·새콤해요, 지금 제철이에요" 같은 한 줄 요약을 두고, 품종 이름은 그 아래에 작게 적으세요.'},
+ {t:'"맛을 비교하기 어렵다"가 가장 큰 불편이자 가장 큰 관심이에요',
+  ev:['불편한 점 1위: 맛·당도·신맛 비교 15명(30%)','알고 싶은 정보 1위: 맛·당도·신맛 13명(26%)','주관식: 수치·아이콘·나란히 비교 요청 3건'],
+  act:'모든 카드의 맛 표시 방식을 하나로 통일하고, 귤 2~3개를 골라 맛·시기를 나란히 보는 "비교하기" 화면을 추가하세요.'},
+ {t:'검색보다 "추천받기·지도·둘러보기"를 더 편하게 느껴요',
+  ev:['지도 13명·질문 추천 13명·목록 둘러보기 13명(각 26%)','이름 검색은 5명(10%)으로 가장 적음'],
+  act:'검색창은 보조로 두고, "몇 가지 질문에 답하면 귤을 추천해 드려요"(단맛·새콤함, 선물용 여부, 방문 월) 3단계 화면을 첫 화면에 추가하세요.'},
+ {t:'외국인·아이 동반 관광객의 목소리가 눈에 띄어요',
+  ev:['주관식 25건 중 외국어·번역 요청 4건(16%)','아이·가족 맞춤 요청 4건(16%)','선물·택배 구매 관심 13명(26%)'],
+  act:'귤 이름과 시장 이용 문구에 영어 이름을 함께 적고, "아이가 먹기 좋은 새콤하지 않은 귤" 필터와 선물용 추천 목록을 추가하세요.'}
+];
+document.getElementById('ins').innerHTML='<h2><span class="no">★</span>인사이트 5가지</h2><p class="note">위 결과에서 뽑은 핵심이에요. 가상 응답 기준이라 실제 방향을 정할 때는 진짜 응답으로 다시 확인해 주세요.</p>'+
+INS.map((x,i)=>'<div class="ins"><h3><span class="n">'+(i+1)+'</span>'+esc(x.t)+'</h3><ul class="ev">'+x.ev.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul><p class="act"><b>앱 반영 ▶</b> '+esc(x.act)+'</p></div>').join('');
+</script>
+</body>
+</html>
