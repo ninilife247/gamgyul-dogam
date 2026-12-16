@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>귤도감 발표자료</title>
+<style>
+:root{--o:#f08a1c;--o2:#ff8a00;--od:#c54d00;--ink:#2b2118;--mute:#6b5a4a;--cream:#fffaf3;--line:#f0d9bf;--red:#d32f2f;--g:#39832e}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#1f1812;font-family:"맑은 고딕","Malgun Gothic",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.s{position:absolute;inset:0;background:var(--cream);padding:46px 64px 56px;display:none;flex-direction:column;overflow:hidden;border-radius:6px}
+.s.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.s h1{font-size:54px;margin:0;color:var(--od)}
+.s h2{font-size:38px;margin:0 0 6px;color:var(--od);display:flex;align-items:center;gap:12px}
+.s h2 .no{background:var(--o2);color:#fff;border-radius:999px;font-size:18px;padding:2px 14px}
+.lead{font-size:21px;color:var(--mute);margin:0 0 18px}
+.s p,.s li{font-size:22px;line-height:1.5}
+.s ul{margin:6px 0;padding-left:26px}
+.bar-top{position:absolute;left:0;top:0;height:6px;background:var(--o2);transition:width .3s}
+.foot{position:absolute;left:64px;right:64px;bottom:16px;display:flex;justify-content:space-between;font-size:14px;color:#9a8672}
+.cols{display:grid;gap:18px;flex:1;min-height:0}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 20px;min-width:0}
+.card.o{border-color:var(--o2);background:#fff4e6}
+.card.r{border-color:var(--red);background:#fff}
+.card.d{border-style:dashed;border-color:#b9a48b}
+.card h3{margin:0 0 6px;font-size:24px;color:var(--od)}
+.card p,.card li{font-size:19px;margin:3px 0}
+.big{font-size:60px;font-weight:800;color:var(--o2);line-height:1}
+.tag{display:inline-block;background:#fff0df;color:var(--od);border:1px solid #ffd29a;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:700}
+.tag.red{background:#fdeceb;color:var(--red);border-color:#f5b5b0}
+.tag.g{background:#e8f4e6;color:var(--g);border-color:#bcdcb6}
+.warn{background:#fdeceb;border:2px solid var(--red);color:#8d1c1c;border-radius:14px;padding:10px 16px;font-size:19px;margin-top:10px}
+.note{font-size:17px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 12px;font-size:18px;text-align:left;vertical-align:top}
+th{background:#fff0df;color:var(--od)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.br{display:grid;grid-template-columns:420px 1fr 90px;gap:12px;align-items:center;font-size:19px}
+.br i{display:block;height:26px;background:linear-gradient(90deg,var(--o2),#ffb25a);border-radius:8px}
+.br b{color:var(--od);text-align:right}
+.cover{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#ff9a1f,#ff7a00);color:#fff}
+.cover h1{color:#fff;font-size:92px}.cover p{color:#fff;font-size:30px;margin:10px 0}
+.cover .mini{font-size:20px;opacity:.95}
+.cover img{width:200px;height:200px;object-fit:cover;border-radius:30px;background:#fff;margin-bottom:10px}
+.imgrow{display:flex;gap:8px;flex-wrap:wrap}
+.imgrow img{width:92px;height:92px;object-fit:cover;border-radius:14px;background:#fff;border:2px solid var(--line)}
+.phone{width:396px;height:560px;border:10px solid #222;border-radius:34px;background:#fff;overflow:hidden;position:relative;flex:none}
+.phone iframe{width:390px;height:540px;border:0;display:block}
+.wide{flex:1;border:3px solid var(--o);border-radius:14px;background:#fff;overflow:hidden;min-height:0}
+.wide iframe{width:100%;height:100%;border:0}
+.demo{display:flex;gap:30px;flex:1;min-height:0;align-items:center}
+.demo .txt{flex:1}
+.demo .txt li{font-size:22px;margin:8px 0}
+.steps{counter-reset:st;list-style:none;padding:0}
+.steps li{counter-increment:st;padding-left:46px;position:relative;margin:10px 0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--o2);color:#fff;font-weight:800;text-align:center;line-height:34px;font-size:18px}
+#nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:9;opacity:.9}
+#nav button{background:#ff8a00;color:#fff;border:0;border-radius:999px;padding:8px 18px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+#nav span{color:#e8d9c8;align-self:center;font-size:14px;min-width:62px;text-align:center}
+#help{position:fixed;right:12px;top:10px;color:#cdb9a3;font-size:13px;z-index:9}
+a{color:var(--od)}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="s cover">
+  <img src="images/bt.jpg" alt="노지감귤 일러스트">
+  <h1>귤도감</h1>
+  <p>제주 감귤을 처음 만나는 여행자를 위한 쇼핑 가이드</p>
+  <p class="mini">기획 · 설문 · 페르소나 · 메뉴 구조 · 화면 구현까지 정리한 발표자료</p>
+</section>
+
+<!-- 2 목차 -->
+<section class="s">
+  <h2>오늘 이야기할 순서</h2>
+  <p class="lead">"왜 만들었나"에서 시작해 "실제로 어떻게 작동하나"까지 가요.</p>
+  <div class="cols c4" style="flex:none;margin-top:10px">
+    <div class="card o"><h3>1 문제와 서비스</h3><p>누가, 무엇이 불편한가<br>귤도감은 무엇을 풀까</p></div>
+    <div class="card o"><h3>2 설문과 사람</h3><p>설문 50건 결과<br>인사이트 · 그룹 · 페르소나</p></div>
+    <div class="card o"><h3>3 설계</h3><p>기능 우선순위<br>메뉴 구조 · 이용 흐름<br>화면 5개</p></div>
+    <div class="card o"><h3>4 결과물</h3><p>실제 앱 시연<br>한계와 다음 단계</p></div>
+  </div>
+  <p class="note" style="margin-top:22px">이 화면은 ← → 키(또는 아래 버튼)로 넘겨요. 시연 화면은 실제 앱이 안에서 움직여요.</p>
+</section>
+
+<!-- 3 문제 -->
+<section class="s">
+  <h2><span class="no">문제</span>관광객은 귤 이름도, 시기도, 살 곳도 몰라요</h2>
+  <p class="lead">제주도민은 "그냥 받아서 먹는" 귤이지만, 여행자에게는 낯선 선택지가 한꺼번에 쏟아져요.</p>
+  <div class="cols c3">
+    <div class="card"><h3>🏷️ 이름이 너무 많아요</h3><p>같은 귤이 "노지감귤", "궁천조생", "타이벡 감귤"로 팔려요. 레드향도 "감평·홍매향·홍귤·썬레드"로 불러요.</p></div>
+    <div class="card"><h3>📅 언제가 맛있는지 몰라요</h3><p>하우스·노지·비가림·월동처럼 재배방식마다 시기가 달라서, 같은 달에도 살 수 있는 귤이 달라요.</p></div>
+    <div class="card"><h3>📍 어디서 사야 할지 몰라요</h3><p>시장마다 열리는 날과 파는 귤이 달라요. 가격이 적당한지 판단하기도 어려워요.</p></div>
+  </div>
+  <p class="note" style="margin-top:14px">출처: 기획서(docs/기획서.md) · 제주 도민 관점의 관찰과 공개 자료(제주 농업기술원 등)를 정리했어요.</p>
+</section>
+
+<!-- 4 서비스 -->
+<section class="s">
+  <h2><span class="no">해결</span>"시기 + 판매명 + 구매처"를 한 화면에서 연결해요</h2>
+  <p class="lead">품종 도감이 아니라, 시장에서 보이는 이름으로 고르는 <b>감귤 쇼핑 가이드</b>예요.</p>
+  <ul class="steps">
+    <li><b>시장에서 보이는 이름</b> 기준으로 보여 줘요. 세부 품종(궁천조생 등)은 따로 두지 않아요.</li>
+    <li><b>세 그룹</b>으로 나눠요: 일반 감귤 / 프리미엄 감귤 / 그 외 감귤</li>
+    <li><b>월을 고르면</b> 그 달에 살 수 있는 귤이 나와요.</li>
+    <li>"극조생·타이벡" 같은 <b>어려운 말은 풀어서</b> 설명해요.</li>
+    <li><b>살 곳까지</b> 이어 줘요: 시장 위치, 장날, 지도 앱 연결.</li>
+    <li><b>한계도 같이</b> 보여 줘요: 구매 시기는 "예상", 맛 점수는 "편집 참고값".</li>
+  </ul>
+</section>
+
+<!-- 5 설문 개요 -->
+<section class="s">
+  <h2><span class="no">설문</span>설문은 10문항, 응답 50건</h2>
+  <p class="lead">귤을 어떻게 접하고, 무엇이 불편하고, 어떤 기능이 필요한지 물었어요.</p>
+  <div class="cols c3" style="flex:none">
+    <div class="card"><div class="big">10</div><p>문항 (연령, 접하는 방식, 불편, 정보원, 사용 상황, 필요 기능, 찾는 방식, 주관식)</p></div>
+    <div class="card"><div class="big">50</div><p>응답 (구글 폼 → 엑셀 → 리포트·그래프·워드·엑셀 파일로 정리)</p></div>
+    <div class="card"><div class="big">25</div><p>주관식 답변을 8개 주제로 묶었어요 (체험 농장·판매처 6건 등)</p></div>
+  </div>
+  <div class="warn"><b>⚠ 꼭 밝혀야 할 점:</b> 이 50건은 <b>AI로 만든 가상의 응답</b>이에요. 분석 순서와 방법을 보여 주기 위한 연습 자료이고, 실제 이용자의 의견은 아니에요. 실제 설문을 받으면 숫자를 다시 확인해야 해요.</div>
+</section>
+
+<!-- 6 설문 결과 -->
+<section class="s">
+  <h2><span class="no">결과</span>설문에서 가장 크게 보인 것들</h2>
+  <p class="lead">가상 응답 50건 기준 (비율은 50명 중)</p>
+  <div class="bars">
+    <div class="br"><span>여행 중 현장에서 직접 구매·체험</span><i style="width:60%"></i><b>30명 · 60%</b></div>
+    <div class="br"><span>사용 상황 1위: 판매처 찾기</span><i style="width:54%"></i><b>27명 · 54%</b></div>
+    <div class="br"><span>품종을 "거의 구분하지 못한다"</span><i style="width:50%"></i><b>25명 · 50%</b></div>
+    <div class="br"><span>필요 기능 1위: 주변 판매처·체험 농장 지도</span><i style="width:36%"></i><b>18명 · 36%</b></div>
+    <div class="br"><span>불편 1위: 맛·당도·신맛 비교가 어려움</span><i style="width:30%"></i><b>15명 · 30%</b></div>
+    <div class="br"><span>찾는 방식: 질문 추천 · 지도 · 둘러보기 (각각)</span><i style="width:26%"></i><b>13명 · 26%</b></div>
+    <div class="br"><span>찾는 방식: 이름 검색</span><i style="width:10%"></i><b>5명 · 10%</b></div>
+  </div>
+  <p class="note" style="margin-top:12px">자세한 그래프: report.html (그래프 · 분석 · 주관식 묶음)</p>
+</section>
+
+<!-- 7 인사이트 -->
+<section class="s">
+  <h2><span class="no">인사이트</span>숫자에서 뽑은 5가지 발견</h2>
+  <table>
+    <tr><th style="width:44%">발견</th><th>근거</th><th style="width:26%">앱에 반영하면</th></tr>
+    <tr><td><b>① 귤은 현장에서 사고, 필요한 건 길 안내</b></td><td>현장 구매 60%, 판매처 찾기 54%</td><td>주변 판매처 찾기</td></tr>
+    <tr><td><b>② 절반은 품종을 구분 못 해요</b></td><td>"거의 못 한다" 50%, 10가지 이상 0명</td><td>이름 대신 맛·시기 한 줄</td></tr>
+    <tr><td><b>③ 맛 비교가 가장 큰 불편이자 관심</b></td><td>불편 1위 30%, 알고 싶은 1위 26%</td><td>나란히 비교</td></tr>
+    <tr><td><b>④ 검색보다 추천·지도·둘러보기</b></td><td>각 26% vs 이름 검색 10%</td><td>질문형 추천</td></tr>
+    <tr><td><b>⑤ 외국인·아이 동반 목소리</b></td><td>외국어 요청 4건, 아이 맞춤 4건, 선물 26%</td><td>영어 이름·아이 필터·선물용</td></tr>
+  </table>
+</section>
+
+<!-- 8 그룹 -->
+<section class="s">
+  <h2><span class="no">그룹</span>응답자를 4개 그룹으로 나눴어요</h2>
+  <p class="lead">"어떻게 귤을 접하나 × 얼마나 아나"로 나눈 결과 (규칙 기반, 한 사람은 한 그룹)</p>
+  <div class="cols c4">
+    <div class="card o"><h3>A 현장 구매 초보 여행자</h3><div class="big">32%</div><p>16명 · 전원 품종 구분 못함</p><p><b>불편</b> 맛 비교 어려움 56%</p><p><b>바람</b> 주변 판매처 지도 38%</p></div>
+    <div class="card"><h3>B 품종을 아는 현장 구매 여행자</h3><div class="big" style="color:#c9894a">28%</div><p>14명 · 3~9가지를 알아요</p><p><b>불편</b> 가격 판단 43%</p><p><b>바람</b> 먹은 품종 기록 43%</p></div>
+    <div class="card"><h3>C 여행 후 온라인 재구매자</h3><div class="big" style="color:#c9894a">22%</div><p>11명 · 20~40대 91%</p><p><b>불편</b> 어디서 살지·제철 각 36%</p><p><b>바람</b> 주변 지도 45%</p></div>
+    <div class="card"><h3>D 마트·선물로 접하는 입문자</h3><div class="big" style="color:#c9894a">18%</div><p>9명 · 50대 이상 44%</p><p><b>불편</b> 제철 시기 44%</p><p><b>바람</b> 맛·당도·제철 비교 44%</p></div>
+  </div>
+</section>
+
+<!-- 9 페르소나 -->
+<section class="s">
+  <h2><span class="no">페르소나</span>그룹마다 한 명씩, 가상의 인물을 만들었어요</h2>
+  <p class="lead">이름·직업은 지어낸 것이고, 근거 숫자는 그룹의 설문 결과예요.</p>
+  <div class="cols c4">
+    <div class="card o"><span class="tag">⭐ 핵심</span><h3>김하은 · 24</h3><p>대학원생 · 그룹 A</p><p><b>상황</b> 친구와 3박 4일, 렌터카 <small>(가정)</small></p><p><b>불편한 순간</b> 한라봉·천혜향·레드향이 나란히 있을 때 뭐가 달고 새콤한지 모름</p></div>
+    <div class="card"><h3>박준호 · 38</h3><p>회사원 · 그룹 B</p><p><b>상황</b> 아내·아이와 가족 여행</p><p><b>불편한 순간</b> 시장에서 "천혜향 5kg 2만 원"이 적당한 가격인지 모름</p></div>
+    <div class="card"><h3>이서윤 · 35</h3><p>마케터 · 그룹 C</p><p><b>상황</b> 부산 집에서 재주문하고 싶음</p><p><b>불편한 순간</b> 온라인몰에 비슷한 상품이 너무 많고 제철을 모름</p></div>
+    <div class="card"><h3>최영자 · 57</h3><p>식당 운영 · 그룹 D</p><p><b>상황</b> 선물 받은 귤 상자</p><p><b>불편한 순간</b> "지금 먹어도 되나", 보관법을 모름</p></div>
+  </div>
+</section>
+
+<!-- 10 핵심 -->
+<section class="s">
+  <h2><span class="no">선택</span>핵심 페르소나는 김하은이에요</h2>
+  <p class="lead">"이 서비스가 가장 먼저 만족시켜야 할 사람"을 숫자로 골랐어요.</p>
+  <table>
+    <tr><th>기준</th><th>하은 (A)</th><th>다른 그룹</th></tr>
+    <tr><td>규모</td><td><b>16명, 32%로 가장 큼</b></td><td>B 28% · C 22% · D 18%</td></tr>
+    <tr><td>품종 구분</td><td><b>전원이 거의 구분 못함</b></td><td>B는 3가지 이상 알아요</td></tr>
+    <tr><td>구매 장소</td><td><b>전원 여행 중 현장</b></td><td>C 온라인 · D 마트·선물</td></tr>
+    <tr><td>핵심 불편</td><td><b>맛 비교 어려움 56% (가장 높음)</b></td><td>43% · 36% · 44%</td></tr>
+    <tr><td>앱이 풀 수 있나</td><td><b>질문형 추천·요약 라벨로 가능</b></td><td>후기·주문·보관법은 아직 없음</td></tr>
+  </table>
+  <p class="note" style="margin-top:10px">약점: 하은이 가장 바라는 "판매처 지도"는 38%로 다른 그룹(43~45%)보다 낮아요. 그래서 순서는 ① 맛 비교 → ② 판매처 찾기예요.</p>
+</section>
+
+<!-- 11 기능 우선순위 -->
+<section class="s">
+  <h2><span class="no">기능</span>기능 10개를 세 단계로 나눴어요</h2>
+  <p class="lead">기준: 핵심 페르소나에게 중요한가 · 설문 숫자가 큰가 · 지금 만들 수 있는가</p>
+  <div class="cols c3">
+    <div class="card o"><span class="tag">꼭 필요 · 4개</span><ul style="margin-top:8px"><li><b>내 주변 판매처 찾기</b></li><li><b>질문형 추천</b></li><li><b>카드 한 줄 요약</b></li><li><b>귤 나란히 비교</b></li></ul><p class="note">하은의 불편 1위(맛 비교)와 요구 1위(판매처)를 직접 푸는 기능</p></div>
+    <div class="card d"><span class="tag">있으면 좋음 · 4개</span><ul style="margin-top:8px"><li>맛 표시 통일</li><li>선물용 추천</li><li>아이·가족 필터</li><li>영어 이름 병기</li></ul><p class="note">핵심 흐름을 편하게 하거나 일부에게 가치가 커요</p></div>
+    <div class="card d"><span class="tag">나중에</span><ul style="margin-top:8px"><li>가격 비교 · 내 기록</li><li>보관법 · 큰 글씨 보기</li><li>택배 주문 · 체험 농장 예약 · 후기 <small>(제휴·서버 필요)</small></li></ul><p class="note">다른 페르소나의 요구이거나 지금은 만들기 어려워요</p></div>
+  </div>
+</section>
+
+<!-- 12 메뉴 구조도 -->
+<section class="s">
+  <h2><span class="no">구조</span>메뉴 구조도: 탭 3개 + 더보기, 첫 화면에 상황 버튼</h2>
+  <p class="lead" style="margin-bottom:8px">실선은 꼭 필요, 점선은 있으면 좋음. 하은은 판매대 앞에서 휴대폰으로 급하게 써요.</p>
+  <div class="wide"><iframe data-src="flow.html" data-scroll=".tree" title="메뉴 구조도"></iframe></div>
+</section>
+
+<!-- 13 이용 흐름도 -->
+<section class="s">
+  <h2><span class="no">흐름</span>이용 흐름도: 하은은 어디서 헤맬까요?</h2>
+  <p class="lead" style="margin-bottom:8px">상황: 12월 오후, 시장 과일 가게 앞. 달콤하고 까기 쉬운 귤을 골라 사고 싶어요. (빨간 테두리 = 헤맬 지점)</p>
+  <div class="wide"><iframe data-src="flow.html" data-scroll=".uf" title="이용 흐름도"></iframe></div>
+</section>
+
+<!-- 14 헤맬 지점 -->
+<section class="s">
+  <h2><span class="no">진단</span>헤맬 지점 5곳과 고치는 방법</h2>
+  <table>
+    <tr><th style="width:28%">지점</th><th>왜 헤매나</th><th style="width:32%">고치는 방법</th></tr>
+    <tr><td><span class="tag red">⚠ 1</span> 첫 화면</td><td>탭 7개, 월 선택, 검색, 질문이 한꺼번에 나와요</td><td>상황 버튼 3개 · 탭 정리</td></tr>
+    <tr><td><span class="tag red">⚠ 2</span> 질문 2</td><td>"까기 쉬운 것"과 "내가 먹을 것"을 같이 못 골라요</td><td>여러 개 선택</td></tr>
+    <tr><td><span class="tag red">⚠ 3</span> 추천 이름</td><td>매대에는 "홍매향·감평"처럼 다른 이름이 적혀요</td><td>다른 이름 한 줄 병기</td></tr>
+    <tr><td><span class="tag red">⚠ 4</span> 비교</td><td>카드를 하나씩 열어 기억하며 비교해야 해요</td><td>나란히 비교 화면</td></tr>
+    <tr><td><span class="tag red">⚠ 5</span> 가게에 없을 때</td><td>현재 위치에서 가까운 곳을 몰라요</td><td>가까운 순 3곳</td></tr>
+  </table>
+  <p class="note" style="margin-top:10px">이 판단은 설문과 앱 화면을 보고 추정한 것이에요. 실제 사용자 테스트로 확인이 필요해요.</p>
+</section>
+
+<!-- 15 다른 페르소나 -->
+<section class="s">
+  <h2><span class="no">점검</span>다른 페르소나가 따라가면 어디서 막힐까요?</h2>
+  <div class="cols c3">
+    <div class="card r"><h3>박준호</h3><p><b>막힘</b> 이미 품종을 알아서 맛 질문이 불필요, 흐름이 "산다"에서 끝나 가격 판단·기록이 없어요</p><p><span class="tag">➕ 가격 비교</span></p><p class="note">가격 판단 6명(43%)</p></div>
+    <div class="card r"><h3>이서윤</h3><p><b>막힘</b> 집에서는 "근처 판매처"와 "가게에 있나요?"를 쓸 수 없어요</p><p><span class="tag">➕ 집에서 알아보기</span></p><p class="note">전원 온라인 주문 11명 · 제철·어디서 각 36%</p></div>
+    <div class="card r"><h3>최영자</h3><p><b>막힘</b> 큰 버튼이 모두 "사는 사람" 기준이고, "선물할 거예요"는 받은 사람이 헷갈려요</p><p><span class="tag">➕ 선물 받은 귤 · 큰 글씨</span></p><p class="note">마트·시장·선물 7명(78%)</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">→ 보라 점선 메뉴로 구조도에 추가했고, 첫 버전에서는 핵심 페르소나(하은)의 흐름을 먼저 만들었어요.</p>
+</section>
+
+<!-- 16 화면 5개 -->
+<section class="s">
+  <h2><span class="no">화면</span>처음 만들 화면 5개</h2>
+  <table>
+    <tr><th style="width:22%">화면</th><th>목적</th><th style="width:26%">다음 이동</th></tr>
+    <tr><td><b>1 오늘의 귤</b></td><td>처음 연 사람이 상황에 맞는 길로 들어가게 해요</td><td>추천 · 사러 가기 · 도감</td></tr>
+    <tr><td><b>2 추천 결과</b></td><td>이름을 몰라도 맛과 이유로 3개 중에서 고르게 해요</td><td>비교 · 사러 가기</td></tr>
+    <tr><td><b>3 나란히 비교</b></td><td>2~3개의 맛·시기를 한 화면에서 비교해요</td><td>사러 가기</td></tr>
+    <tr><td><b>4 사러 가기</b></td><td>가까운 시장으로 안내해요</td><td>지도 앱</td></tr>
+    <tr><td><b>5 전체 도감</b></td><td>직접 둘러보고 한 귤을 자세히 봐요</td><td>사러 가기 · 비교</td></tr>
+  </table>
+  <p class="note" style="margin-top:10px">만든 순서: 화면 1 → 2 → 4 → 3 → 5 (쉬운 것부터, 가장 큰 새 작업인 비교는 중간에)</p>
+</section>
+
+<!-- 17 개선 과정 -->
+<section class="s">
+  <h2><span class="no">과정</span>서비스를 이렇게 고쳐 왔어요</h2>
+  <div class="cols c3">
+    <div class="card"><h3>🧭 방향 바꾸기</h3><ul><li>품종 도감 → <b>관광객용 쇼핑 가이드</b></li><li>일반·프리미엄·그 외 3그룹으로</li><li>레드향에 감평·홍매향 등 유통명 병기</li></ul></div>
+    <div class="card"><h3>🎨 디자인 정리</h3><ul><li>출처 불분명한 사진 → <b>직접 그린 일러스트 13장</b></li><li>타이벡 카드를 다른 카드와 같은 모양으로</li><li>시즌표를 도감의 "표로 보기"로 통합</li></ul></div>
+    <div class="card"><h3>🛠 기능 추가</h3><ul><li>카드 한 줄 요약 라벨</li><li>질문형 추천, 상황 버튼 3개</li><li>나란히 비교, 가까운 시장 순 보기</li><li>내 기록의 예시 화면</li></ul></div>
+  </div>
+  <div class="imgrow" style="margin-top:14px">
+    <img src="images/bt.jpg" alt=""><img src="images/hal.jpg" alt=""><img src="images/chh.jpg" alt=""><img src="images/red.jpg" alt=""><img src="images/hgh.jpg" alt=""><img src="images/kara.jpg" alt=""><img src="images/tyvek.jpg" alt=""><img src="images/kum.jpg" alt="">
+  </div>
+</section>
+
+<!-- 18 데모 1 -->
+<section class="s">
+  <h2><span class="no">시연 1</span>첫 화면에서 추천받기</h2>
+  <div class="demo">
+    <div class="phone"><iframe data-src="index.html" data-demo="rec" title="추천 시연"></iframe></div>
+    <div class="txt">
+      <ol class="steps">
+        <li>상황 버튼 3개로 시작해요</li>
+        <li>맛 <b>달콤</b> + 누가 먹나 <b>선물 · 까기 쉬움</b> (여러 개 선택)</li>
+        <li>추천 3개: 한 줄 요약, 이유, <b>매대에서 부르는 다른 이름</b></li>
+        <li>"이 중에 고르기 어려워요"로 비교, "이 귤 파는 곳"으로 판매처</li>
+      </ol>
+      <p class="note">실제 앱이 움직이는 화면이에요. 12월 기준으로 추천해요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 데모 2 -->
+<section class="s">
+  <h2><span class="no">시연 2</span>나란히 비교</h2>
+  <div class="demo">
+    <div class="phone"><iframe data-src="index.html" data-demo="cmp" title="비교 시연"></iframe></div>
+    <div class="txt">
+      <ol class="steps">
+        <li>도감 카드에서 <b>비교에 담기</b></li>
+        <li>일러스트·한 줄 요약·<b>단맛·새콤함·향·까기 쉬움</b></li>
+        <li>구매 시기를 <b>12개월 띠</b>로 나란히</li>
+        <li>항목마다 <b>가장 높은 귤</b>을 강조</li>
+        <li>"이 귤로 정했어요"로 파는 곳 보기</li>
+      </ol>
+      <p class="note">맛 점수는 편집상 참고값이에요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 데모 3 -->
+<section class="s">
+  <h2><span class="no">시연 3</span>시즌표 → "표로 보기"</h2>
+  <div class="demo">
+    <div class="phone"><iframe data-src="index.html" data-demo="tbl" title="표 시연"></iframe></div>
+    <div class="txt">
+      <ul>
+        <li>"시즌표"와 "전체 도감"이 같은 정보를 두 번 보여 줬어요.</li>
+        <li>그래서 <b>하나로 합쳤어요</b>: 귤 × 12개월 한 장 표</li>
+        <li>진한 주황은 구매 추천, 연한 주황은 구매 가능 예상</li>
+        <li>이름을 누르면 해당 카드로 이동해요</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 21 데모 4 -->
+<section class="s">
+  <h2><span class="no">시연 4</span>사러 가기: 귤 기준 안내 + 가까운 시장</h2>
+  <div class="demo">
+    <div class="phone"><iframe data-src="index.html" data-demo="shop" title="사러 가기 시연"></iframe></div>
+    <div class="txt">
+      <ul>
+        <li>"이 귤 파는 곳"을 누르면 <b>지금 구매 시기인지</b>와 <b>가게에서 물어볼 말</b>을 알려 줘요.</li>
+        <li>위치를 허용하면 <b>가까운 시장 3곳</b>이 먼저 나와요.</li>
+        <li>허용하지 않아도 전체 목록을 볼 수 있어요.</li>
+      </ul>
+      <div class="warn" style="font-size:17px">시연의 위치는 <b>제주시 중심(예시)</b>으로 넣은 값이에요. 시장 좌표는 대략값이라 거리는 대략이에요.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 산출물 -->
+<section class="s">
+  <h2><span class="no">정리</span>만든 자료들</h2>
+  <div class="cols c3">
+    <div class="card"><h3>📄 문서</h3><ul><li>기획서 (설문 반영 표시)</li><li>페르소나 4명</li><li>기능 목록 (3단계)</li><li>화면 목록 5개</li></ul></div>
+    <div class="card"><h3>📊 설문 결과</h3><ul><li>report.html (그래프·분석·PDF 저장)</li><li>report.xlsx (차트 연결)</li><li>report.docx (표 중심)</li></ul></div>
+    <div class="card"><h3>🧩 설계·구현</h3><ul><li>flow.html (메뉴 구조도·이용 흐름도)</li><li>index.html (실제 앱)</li><li>presentation.html (이 발표자료)</li></ul></div>
+  </div>
+  <p class="note" style="margin-top:14px">모두 GitHub 저장소 ninilife247/gamgyul-dogam 에 있어요.</p>
+</section>
+
+<!-- 23 한계 -->
+<section class="s">
+  <h2><span class="no">한계</span>아직 확인이 필요한 것들</h2>
+  <div class="cols c2">
+    <div class="card r"><h3>숫자와 근거</h3><ul><li>설문 50건은 <b>AI 가상 응답</b>이라 실제 요구와 다를 수 있어요.</li><li>맛 점수는 <b>편집 참고값</b>이에요.</li><li>빨간 "헤맬 지점"은 <b>사용자 테스트 전의 추정</b>이에요.</li></ul></div>
+    <div class="card r"><h3>데이터와 기능</h3><ul><li>시장 위치 좌표는 <b>대략값</b>이에요.</li><li>어느 점포가 어떤 귤을 파는지 데이터가 없어요.</li><li>후기·주문·체험 농장 예약은 <b>제휴·서버가 필요</b>해요.</li><li>실제 휴대폰의 위치 허용은 확인하지 못했어요.</li></ul></div>
+  </div>
+</section>
+
+<!-- 24 다음 단계 -->
+<section class="s">
+  <h2><span class="no">다음</span>다음 단계</h2>
+  <ol class="steps">
+    <li><b>실제 설문</b>을 받아 숫자와 페르소나를 다시 맞춰요.</li>
+    <li>김하은 같은 사람 3~5명에게 <b>직접 써 보게 하고</b> 헤맬 지점을 확인해요.</li>
+    <li>메뉴를 <b>"탭 3개 + 더보기"</b>로 줄여요 (구조도의 제안).</li>
+    <li>영어 이름, 집에서 알아보기, 선물 받은 귤 안내를 추가해요.</li>
+    <li>시장 좌표와 판매처 데이터를 <b>정확하게 모아요</b>.</li>
+  </ol>
+</section>
+
+<!-- 25 마무리 -->
+<section class="s cover">
+  <img src="images/chh.jpg" alt="천혜향 일러스트">
+  <h1 style="font-size:70px">고맙습니다</h1>
+  <p>귤도감 · 제주 감귤 쇼핑 가이드</p>
+  <p class="mini">https://ninilife247.github.io/gamgyul-dogam/</p>
+</section>
+
+<div class="bar-top" id="bar"></div>
+<div class="foot" id="foot"><span>귤도감 발표자료</span><span id="pg"></span></div>
+</div>
+
+<div id="nav"><button id="prev">← 이전</button><span id="cnt"></span><button id="next">다음 →</button></div>
+<div id="help">← → 키 · 스와이프 · F 전체화면</div>
+
+<script>
+const slides=[...document.querySelectorAll('.s')];
+const stage=document.getElementById('stage');
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1280,(innerHeight-44)/720);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+async function runDemo(ifr){
+  const kind=ifr.dataset.demo;let w,d;
+  const ready=()=>{try{w=ifr.contentWindow;d=ifr.contentDocument;return d&&d.querySelector('.tab')}catch(e){return null}};
+  for(let i=0;i<40&&!ready();i++)await wait(100);
+  if(!ready())return;
+  const $=s=>d.querySelector(s),click=async(s,ms=200)=>{const e=typeof s==='string'?$(s):s;if(e)e.click();await wait(ms)};
+  try{
+    if(kind==='rec'||kind==='shop'){
+      await wait(500);
+      if(kind==='rec'){w.scrollTo(0,0);await wait(700);}
+      await click('[data-qt=sweet]');await click('[data-qp=gift]');await click('[data-qp=easy]',400);
+      if(kind==='rec'){$('.quiz').scrollIntoView();w.scrollBy(0,-10)}
+      if(kind==='shop'){
+        await click('[data-qshop]',500);
+        try{Object.defineProperty(w.navigator,'geolocation',{value:{getCurrentPosition:ok=>ok({coords:{latitude:33.5,longitude:126.53}})},configurable:true});}catch(e){}
+        await click('[data-geo]',500);w.scrollTo(0,0);
+      }
+    }
+    if(kind==='cmp'||kind==='tbl'){
+      await wait(400);await click(d.querySelectorAll('.tab')[1],400);
+      if(kind==='cmp'){
+        await click([...d.querySelectorAll('#views button')].find(b=>b.textContent.trim()==='모든 월 귤'),400);
+        for(const id of ['hal','chh','red'])await click('#list [data-cmp="'+id+'"]',250);
+        const p=d.getElementById('cmpPanel');if(p){p.scrollIntoView();w.scrollBy(0,-60)}
+      }else{
+        await click([...d.querySelectorAll('#views button')].find(b=>b.textContent.includes('표로')),500);
+        const l=d.getElementById('list');if(l){l.scrollIntoView();w.scrollBy(0,-90)}
+      }
+    }
+  }catch(e){console.log('demo',e)}
+}
+function loadFrames(i){
+  slides[i].querySelectorAll('iframe[data-src]').forEach(f=>{
+    if(f.dataset.loaded)return;f.dataset.loaded='1';
+    f.addEventListener('load',()=>{
+      if(f.dataset.demo)runDemo(f);
+      if(f.dataset.scroll){try{const el=f.contentDocument.querySelector(f.dataset.scroll);if(el)f.contentWindow.scrollTo(0,el.getBoundingClientRect().top+f.contentWindow.scrollY-10)}catch(e){}}
+    });
+    f.src=f.dataset.src;
+  });
+}
+function show(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>s.classList.toggle('on',i===cur));
+  loadFrames(cur);
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  const t=(cur+1)+' / '+slides.length;document.getElementById('cnt').textContent=t;document.getElementById('pg').textContent=t;
+  document.getElementById('foot').style.display=slides[cur].classList.contains('cover')?'none':'flex';
+  try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+}
+document.getElementById('next').onclick=()=>show(cur+1);
+document.getElementById('prev').onclick=()=>show(cur-1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));tx=null},{passive:true});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
