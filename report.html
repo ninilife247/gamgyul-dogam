@@ -74,14 +74,16 @@ section.q{background:#fff;border:1px solid var(--line);border-radius:18px;paddin
 .act b{color:var(--g)}
 footer{color:var(--mute);font-size:13px;padding:20px 16px 50px;text-align:center}
 @media(max-width:640px){.brow{grid-template-columns:1fr 70px;grid-template-areas:"lb v" "tr tr"}.brow .lb{grid-area:lb}.brow .v{grid-area:v}.brow .track{grid-area:tr}.kpis{grid-template-columns:1fr}.segs{grid-template-columns:1fr}h1{font-size:25px}}
-.pdf-btn{margin-top:16px;background:#fff;color:var(--od);border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pdf-btn{display:inline-block;text-decoration:none;background:#fff;color:var(--od);border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+a.pdf-btn:visited{color:var(--od)}
 .pdf-btn:hover{background:#fff3e0}
 .pdf-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @page{size:A4;margin:12mm}
 @media print{
   html,body{background:#fff!important}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .pdf-btn{display:none!important}
+  .pdf-btn,.dl-row{display:none!important}
   header{padding:18px 16px 20px;border-radius:0}
   h1{font-size:24px}
   .wrap{max-width:none;padding:0}
@@ -96,7 +98,7 @@ footer{color:var(--mute);font-size:13px;padding:20px 16px 50px;text-align:center
 </style>
 </head>
 <body>
-<header><div class="wrap"><small>GYUL-DOGAM SURVEY REPORT</small><h1>귤도감 사용자 설문 리포트</h1><p>제주 감귤 안내 앱 "귤도감"을 어떻게 쓰고 싶은지 묻는 설문의 결과예요.</p><button type="button" class="pdf-btn" id="pdfBtn">📄 PDF로 저장</button></div></header>
+<header><div class="wrap"><small>GYUL-DOGAM SURVEY REPORT</small><h1>귤도감 사용자 설문 리포트</h1><p>제주 감귤 안내 앱 "귤도감"을 어떻게 쓰고 싶은지 묻는 설문의 결과예요.</p><div class="dl-row"><button type="button" class="pdf-btn" id="pdfBtn">📄 PDF로 저장</button><a class="pdf-btn" id="wordBtn" href="report.docx" download="report.docx">📝 Word로 받기</a><a class="pdf-btn" id="excelBtn" href="report.xlsx" download="report.xlsx">📊 Excel로 받기</a></div></div></header>
 <main class="wrap">
   <div class="warn" id="warn" role="note"></div>
   <div class="kpis" id="kpis"></div>
