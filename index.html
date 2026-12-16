@@ -327,6 +327,7 @@ const QT=[['sweet','달콤한 게 좋아요'],['sour','새콤한 게 좋아요']
 const QP=[['me','내가 먹을 거예요'],['gift','선물 드릴 거예요'],['easy','까기 쉬운 게 좋아요']];
 function quizPick(){const m=S.sel;const g=GRP.premium||[];
  let L=all().filter(v=>!v.custom&&!v.unscored&&buyRange(v)&&canBuy(v,m)&&access(v)==='easy');
+ const pk0=L.filter(v=>buyPeak(v,m));if(pk0.length>=3)L=pk0;
  const base=v=>quiz.t==='sweet'?v.sw*2+v.ar:quiz.t==='sour'?v.so*2+v.ar:quiz.t==='aroma'?v.ar*2+v.sw:(v.ov||3)*2;
  const extra=v=>(quiz.p.length?quiz.p:['me']).reduce((s,k)=>s+(k==='gift'?(g.includes(v.id)?6:0)+(v.ov||3):k==='easy'?(v.pe||3)*3:(v.ov||3)),0);
  L=L.map(v=>[v,base(v)+extra(v)+(buyPeak(v,m)?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);return L;}
@@ -371,12 +372,16 @@ function renderHome(){
   const q=document.getElementById('homeSearch').value.trim().toLowerCase();
   renderBuyTips(q);
   document.getElementById('homeTaste').innerHTML=[['all','전체'],['sweet','달콤한'],['sour','새콤한'],['juice','과즙 많은']].map(([k,n])=>`<button class="chip" data-ht="${k}" aria-pressed="${homeTaste===k}">${n}</button>`).join('');
-  let vs=all().filter(v=>canBuy(v,S.sel)&&(q?hay(v).includes(q):access(v)==='easy'));
-  vs=vs.filter(v=>homeTaste==='all'||homeTaste==='sweet'&&v.sw>=4||homeTaste==='sour'&&v.so>=3||homeTaste==='juice'&&/과즙|즙/.test(v.d));
+  let vs0=all().filter(v=>canBuy(v,S.sel)&&(q?hay(v).includes(q):access(v)==='easy'));
+  vs0=vs0.filter(v=>homeTaste==='all'||homeTaste==='sweet'&&v.sw>=4||homeTaste==='sour'&&v.so>=3||homeTaste==='juice'&&/과즙|즙/.test(v.d));
+  let vs=q?vs0:vs0.filter(v=>buyPeak(v,S.sel)),late=q?[]:vs0.filter(v=>!buyPeak(v,S.sel));
   const showTyvek=(homeTaste==='all'||homeTaste==='sweet')&&!!tyvekCard(S.sel,q);
   const compactTyvek=showTyvek?`<article class="card fruit-preview"><figure class="fruit-art"><img class="real-fruit" src="images/tyvek.jpg" alt="타이벡 감귤 일러스트" loading="lazy"></figure><div class="preview-body"><h3 class="nm">타이벡 감귤</h3><div class="tag">10월~2월 · 재배방식</div><p>흰 반사 시트로 키운 감귤</p><button class="detail-link" data-opentyvek="1">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`:'';
-  const fruits=vs.map(v=>`<article class="card fruit-preview">${fruitArt(v)}<div class="preview-body"><h3 class="nm">${esc(v.n.split(' (')[0])}</h3><div class="tag">${buyLabel(v)}</div><p>${ONE[v.id]?ONE[v.id].map(esc).join(' · '):esc(v.d.split('.')[0])}</p><button class="detail-link" data-openfruit="${v.id}">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`).join('');
-  document.getElementById('homeCards').innerHTML=`<div class="results-heading"><h3>${q?'검색 결과':MN[S.sel-1]+'에 만나는 대표 감귤'} <span>${vs.length+(showTyvek?1:0)}종</span></h3><p class="tag">구매 시기는 예상이에요. 재고는 가게마다 달라요.</p></div><div class="homegrid fruit-grid">${fruits}${compactTyvek}</div>`+(!vs.length&&!showTyvek?'<p class="empty">조건에 맞는 감귤이 없어요.</p>':'')+`<div class="rare-link"><button class="chip" data-rare="1">신품종·희귀 감귤 보기 →</button></div>`;
+  const prev=v=>`<article class="card fruit-preview">${fruitArt(v)}<div class="preview-body"><h3 class="nm">${esc(v.n.split(' (')[0])}</h3><div class="tag">${buyLabel(v)}</div><p>${ONE[v.id]?ONE[v.id].map(esc).join(' · '):esc(v.d.split('.')[0])}</p><button class="detail-link" data-openfruit="${v.id}">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`;
+  const tyPeak=!q&&[11,12].includes(S.sel),tyMain=showTyvek&&(q||tyPeak),tyLate=showTyvek&&!tyMain;
+  const fruits=vs.map(prev).join(''),lateFruits=late.map(prev).join('')+(tyLate?compactTyvek:'');
+  const lateN=late.length+(tyLate?1:0),mainN=vs.length+(tyMain?1:0);
+  document.getElementById('homeCards').innerHTML=`<div class="results-heading"><h3>${q?'검색 결과':MN[S.sel-1]+'에 만나는 대표 감귤'} <span>${mainN}종</span></h3><p class="tag">구매 시기는 예상이에요. 재고는 가게마다 달라요.</p></div><div class="homegrid fruit-grid">${fruits}${tyMain?compactTyvek:''}</div>`+(!mainN&&!lateN?'<p class="empty">조건에 맞는 감귤이 없어요.</p>':!mainN?'<p class="empty">이달은 제철인 대표 감귤이 없어요. 아래 귤은 살 수는 있어요.</p>':'')+(lateN?`<div class="results-heading late-h"><h3>제철은 아니지만 살 수 있어요 <span>${lateN}종</span></h3><p class="tag">시즌이 끝나가거나 아직 시작하는 때예요. 저장해 둔 물량이거나 맛이 덜 들었을 수 있어요.</p></div><div class="homegrid fruit-grid">${lateFruits}</div>`:'')+`<div class="rare-link"><button class="chip" data-rare="1">신품종·희귀 감귤 보기 →</button></div>`;
 }
 
 const markets=[["제주 동문시장", "제주시", "관덕로14길 20", []], ["서귀포 매일올레시장", "서귀포시", "중앙로62번길 18", []], ["제주시민속오일시장", "제주시", "오일장서길 26", [2, 7]], ["서귀포향토오일시장", "서귀포시", "토평서로11번길 142", [4, 9]], ["세화오일시장", "제주시", "구좌읍 해맞이해안로 1412", [5, 0]], ["한림민속오일시장", "제주시", "한림읍 한수풀로4길 10", [4, 9]], ["중문오일시장", "서귀포시", "천제연로188번길 12", [3, 8]]];

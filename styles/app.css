@@ -486,3 +486,4 @@ body{font-size:15px;line-height:1.6}
 /* 지도 버튼 글자가 두 줄로 꺾이지 않게 휴대폰에서 글자 크기와 안쪽 여백을 조금 줄임 */
 @media(max-width:560px){.mk-actions .mk-btn{font-size:16px;padding-left:8px;padding-right:8px;white-space:nowrap;text-align:center;flex:1 1 0}}
 @media(max-width:560px){.mk-actions .mk-btn{min-height:44px}}
+.late-h{margin-top:22px}.late-h h3{color:var(--mute)}
