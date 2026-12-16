@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>귤도감 메뉴 구조도</title>
+<style>
+:root{--o:#f08a1c;--o2:#ff8a00;--ink:#222;--mute:#666;--line:#f0d9bf;--bg:#fffaf3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"맑은 고딕","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0 0 4px;font-size:26px;color:#c54d00}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:0 0 18px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:28px;height:16px;border-radius:5px;display:inline-block}
+.sw.must{background:#fff0df;border:2px solid var(--o2)}
+.sw.nice{background:#fff;border:2px dashed #b9a48b}
+.sw.old{background:#f3f0ec;border:1px solid #ddd}
+.sw.root{background:var(--o2)}
+.sw.btn{background:var(--o2);border-radius:999px}
+.sw.add{background:#faf5ff;border:2px dashed #7b4fb3}
+
+.tree{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 14px 24px;overflow-x:auto}
+.root{display:flex;justify-content:center}
+.root .node{background:var(--o2);color:#fff;border-radius:16px;padding:12px 26px;font-size:20px;font-weight:800;text-align:center}
+.root small{display:block;font-size:12px;font-weight:500;opacity:.95}
+.stem{width:3px;height:22px;background:var(--o);margin:0 auto}
+.bar{height:3px;background:var(--o);margin:0 12.5%}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;min-width:860px}
+.col{display:flex;flex-direction:column;align-items:stretch;position:relative}
+.col::before{content:"";width:3px;height:18px;background:var(--o);margin:0 auto}
+.tab{background:#fff0df;border:2px solid var(--o2);border-radius:14px;padding:10px 12px;text-align:center;font-weight:800;font-size:17px;color:#a63f00}
+.tab small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:2px}
+.kids{margin:0;padding:12px 0 0 0;list-style:none;display:flex;flex-direction:column;gap:8px;position:relative}
+.kids::before{content:"";position:absolute;left:50%;top:0;width:3px;height:12px;background:var(--o);transform:translateX(-50%)}
+.fn{border-radius:12px;padding:8px 10px;font-size:14px;background:#fff0df;border:2px solid var(--o2);position:relative}
+.fn b{display:block}
+.fn small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.fn.nice{background:#fff;border:2px dashed #b9a48b}
+.fn.old{background:#f3f0ec;border:1px solid #ddd;color:#777}
+.tag{position:absolute;top:-9px;right:8px;background:var(--o2);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.fn.nice .tag{background:#fff;color:#8a7358;border:1px dashed #b9a48b}
+.fn.old .tag{background:#ddd;color:#555}
+
+.fn.add{background:#faf5ff;border:2px dashed #7b4fb3}.fn.add .tag{background:#7b4fb3;color:#fff}.fn.add ul{margin:4px 0 0;padding-left:16px;font-size:12px;color:#555}
+.big.add{background:#fff;color:#5b3a8c;border:2px dashed #7b4fb3}
+.bigs{background:#fffaf3;border:2px solid var(--o2);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.bigs>small{text-align:center;font-size:12px;color:#a63f00;font-weight:700}
+.big{background:var(--o2);color:#fff;border-radius:999px;padding:7px 10px;text-align:center;font-weight:800;font-size:13px}
+.big small{display:block;font-weight:500;font-size:11px;opacity:.95}
+
+.path{margin:18px 0 0;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px}
+.path b{color:#c54d00}
+.why{margin-top:18px;background:#fff7ed;border:2px solid var(--o);border-radius:14px;padding:14px 16px}
+.why h2{margin:0 0 6px;font-size:17px;color:#c54d00}
+.why p{margin:4px 0;font-size:15px}
+.foot{margin-top:14px;font-size:12px;color:var(--mute)}
+
+/* 이용 흐름도 */
+.uf{margin-top:30px}
+.uf h2.t{margin:0 0 6px;font-size:22px;color:#c54d00}
+.scn{background:#fff7ed;border:2px solid var(--o);border-radius:14px;padding:12px 16px;font-size:15px}
+.scn b{color:#a63f00}
+.uleg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:12px 0;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.uleg span{display:inline-flex;align-items:center;gap:6px}
+.sh{display:inline-block;width:26px;height:16px}
+.sh.scr{background:#fff0df;border:2px solid var(--o2);border-radius:5px}
+.sh.dec{background:#fff6cc;border:2px solid #d9a400;border-radius:999px}
+.sh.end{background:#333;border-radius:999px}
+.sh.red{background:#fff;border:3px solid #d32f2f;border-radius:5px}
+.sh.plan{background:#fff;border:2px dashed #b9a48b;border-radius:5px}
+.fl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:0;overflow-x:auto}
+.u{border-radius:14px;padding:10px 14px;text-align:center;max-width:420px;width:100%;position:relative;font-size:14px}
+.u b{display:block;font-size:15px}.u small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.u.scr{background:#fff0df;border:2px solid var(--o2)}
+.u.dec{background:#fff6cc;border:2px solid #d9a400;border-radius:999px;padding:10px 22px}
+.u.end{background:#333;color:#fff}.u.end small{color:#ddd}
+.u.st{border:2px solid #333}
+.u.red{border:3px solid #d32f2f;box-shadow:0 0 0 3px #ffd9d6}
+.u.plan{border-style:dashed}
+.rn{position:absolute;top:-11px;left:-11px;background:#d32f2f;color:#fff;border-radius:999px;font-size:12px;font-weight:800;padding:1px 9px}
+.pl{position:absolute;top:-10px;right:10px;background:#fff;border:1px dashed #8a7358;color:#8a7358;border-radius:999px;font-size:11px;font-weight:700;padding:0 8px}
+.ar{color:var(--o);font-weight:800;font-size:13px;text-align:center;padding:3px 0;line-height:1.2}
+.ar i{font-style:normal;display:block;font-size:11px;color:#8a5a2b;font-weight:600}
+.fork{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:860px;align-items:start}
+.fork>div{display:flex;flex-direction:column;align-items:center}
+.stub{background:#f3f0ec;border:1px dashed #bbb;border-radius:10px;padding:5px 10px;font-size:12px;color:#777;margin:3px 0}
+.issues{margin-top:16px;display:grid;gap:10px}
+.iss{background:#fff;border:2px solid #d32f2f;border-radius:12px;padding:10px 14px;font-size:14px}
+.iss h3{margin:0 0 4px;font-size:15px;color:#b71c1c}
+.iss p{margin:2px 0}
+.iss .k{display:inline-block;background:#d32f2f;color:#fff;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;margin-right:6px}
+@media(max-width:700px){.fork{grid-template-columns:1fr}}
+
+.pp{margin-top:30px}.pp h2.t{margin:0 0 6px;font-size:22px;color:#c54d00}
+.pcards{display:grid;gap:12px;margin-top:10px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.pc h3{margin:0 0 2px;font-size:17px;color:#a63f00}.pc .who{font-size:13px;color:var(--mute);margin-bottom:8px}
+.pc .blk{border:2px solid #d32f2f;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px;background:#fff}
+.pc .blk b.r{color:#b71c1c}
+.pc .addm{border:2px dashed #7b4fb3;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px;background:#faf5ff}
+.pc .addm b.p{color:#5b3a8c}
+.pc small{display:block;color:var(--mute);font-size:12px}
+@media(max-width:900px){.tree{padding:14px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🍊 귤도감 메뉴 구조도</h1>
+  <p class="sub">핵심 페르소나 김하은(24세, 현장 구매 초보 여행자)이 휴대폰으로 가장 빨리 쓸 수 있게 정리한 구성이에요. 기준 문서: docs/기능목록.md</p>
+
+  <div class="legend" aria-label="범례">
+    <span><i class="sw root"></i>서비스 이름</span>
+    <span><i class="sw btn"></i>첫 화면의 큰 버튼</span>
+    <span><i class="sw must"></i>꼭 필요 (실선)</span>
+    <span><i class="sw nice"></i>있으면 좋음 (점선)</span>
+    <span><i class="sw add"></i>다른 페르소나를 위해 추가한 메뉴 (보라 점선)</span>
+    <span><i class="sw old"></i>기존 기능 (그대로 두고 더보기로 이동)</span>
+  </div>
+
+  <div class="tree">
+    <div class="root"><div class="node">귤도감<small>제주 감귤 쇼핑 가이드</small></div></div>
+    <div class="stem"></div>
+    <div class="bar"></div>
+
+    <div class="cols">
+      <div class="col">
+        <div class="tab">🍊 오늘의 귤<small>첫 화면 · 처음 열면 여기</small></div>
+        <ul class="kids">
+          <li class="bigs">
+            <small>맨 위 큰 버튼 3개 + 점선 1개</small>
+            <div class="big">🙋 뭘 살지 모르겠어요<small>→ 아래 질문형 추천으로</small></div>
+            <div class="big">📍 지금 사러 갈래요<small>→ 사러 가기 탭으로</small></div>
+            <div class="big">🔍 귤 구경할래요<small>→ 전체 도감 탭으로</small></div>
+            <div class="big add">🏠 집에서 알아볼래요<small>→ 사러 가기 탭의 "집에서 알아보기"로</small></div>
+          </li>
+          <li class="fn"><span class="tag">꼭 필요</span><b>질문형 추천</b><small>맛 → 누가 먹나 2가지만 고르면 귤 3개 추천</small></li>
+          <li class="fn"><span class="tag">꼭 필요</span><b>카드 한 줄 요약 라벨</b><small>"새콤달콤 · 겨울에 가장 흔한 귤"</small></li>
+          <li class="fn nice"><span class="tag">있으면 좋음</span><b>선물용 추천 목록</b><small>질문에서 "선물"을 고르면 이어서 보기</small></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <div class="tab">📚 전체 도감<small>후보를 놓고 비교하는 곳</small></div>
+        <ul class="kids">
+          <li class="fn"><span class="tag">꼭 필요</span><b>귤 2~3개 나란히 비교</b><small>맛과 구매 시기를 한 화면에서</small></li>
+          <li class="fn old"><b>카드로 보기 · 표로 보기</b><small>월별 구매 시기 (구현됨)</small></li>
+          <li class="fn nice"><span class="tag">있으면 좋음</span><b>맛 표시 통일</b><small>카드마다 같은 아이콘·수치</small></li>
+          <li class="fn nice"><span class="tag">있으면 좋음</span><b>아이·가족용 필터</b><small>새콤하지 않은 귤</small></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <div class="tab">🗺️ 사러 가기<small>지금의 "제주 시장" 탭을 확장</small></div>
+        <ul class="kids">
+          <li class="fn"><span class="tag">꼭 필요</span><b>내 주변 판매처·시장 찾기</b><small>현재 위치에서 가까운 순, 오늘 장이 서는 곳 먼저</small></li>
+          <li class="fn"><span class="tag">꼭 필요</span><b>귤 카드 → 이 귤 파는 곳</b><small>도감 카드에서 바로 연결</small></li>
+          <li class="fn add"><span class="tag">준호</span><b>가격 비교</b><small>지금 본 가격 입력 → 내 기록의 지난 kg당 가격과 비교</small></li>
+          <li class="fn add"><span class="tag">서윤 · 영자</span><b>🏠 집에서 알아보기</b><ul><li>지금이 제철인지 (표로 보기 연결)</li><li>상자 이름 읽는 법</li><li>선물 받은 귤: 지금 먹어도 되나 · 보관법</li><li>온라인으로 살 때 확인할 것</li></ul></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <div class="tab">☰ 더보기<small>급하지 않은 것을 모음</small></div>
+        <ul class="kids">
+          <li class="fn nice"><span class="tag">있으면 좋음</span><b>영어 이름 병기</b><small>모든 화면에서 이름 옆에 작게</small></li>
+          <li class="fn add"><span class="tag">영자</span><b>큰 글씨 보기</b><small>글자 크기를 한 번에 키우기</small></li>
+          <li class="fn old"><b>🏆 내 기록</b><small>별점, 구매 기록 (가격 비교에 쓰임)</small></li>
+          <li class="fn old"><b>🌱 재배방식</b><small>타이벡·하우스·비가림</small></li>
+          <li class="fn old"><b>📖 알아두기</b><small>상자 이름 읽는 법, 보관법</small></li>
+          <li class="fn old"><b>🤝 함께 만드는 도감</b><small>제보·사진</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="path"><b>하은이 가는 길:</b> 앱을 열면 맨 위 큰 버튼 <b>"뭘 살지 모르겠어요"</b> → 질문 2개 → 추천 3개 → 헷갈리면 <b>도감에서 나란히 비교</b> → <b>"사러 가기"</b>로 근처 판매처 확인. 서두르면 "지금 사러 갈래요"를 눌러 바로 판매처로 가요.</div>
+
+  <div class="why">
+    <h2>왜 이렇게 구성했나요?</h2>
+    <p>① 하은이는 판매대 앞에서 휴대폰으로 급하게 쓰므로, 아래쪽 탭을 <b>"고르기 → 비교하기 → 사러 가기"</b> 3개로 줄이고 나머지는 더보기 한 칸으로 모았어요.</p>
+    <p>② 처음 열면 어느 탭을 눌러야 할지 모르니, <b>첫 화면 맨 위에 상황을 말하는 큰 버튼 3개</b>를 얹어서 첫 선택을 쉽게 했어요. 기존 탭 구조는 그대로 써서 만들기도 쉬워요.</p>
+    <p>③ 하은의 불편 1위(맛 비교, 56%)는 오늘의 귤·전체 도감 탭이, 요구 1위(판매처 지도, 38%)는 사러 가기 탭이 맡도록 "꼭 필요" 4개를 나눠 두었어요.</p>
+  </div>
+
+  <section class="uf">
+    <h2 class="t">🚶 이용 흐름도: 김하은의 한 장면</h2>
+    <div class="scn"><b>상황:</b> 12월 오후, <b>제주 시장의 과일 가게 앞</b>. 한라봉·천혜향·레드향이 나란히 놓여 있는데 뭐가 뭔지 모른다. <b>친구와 나눠 먹을 달콤하고 까기 쉬운 귤</b>을 하나 골라 사고 싶어서 휴대폰으로 귤도감을 연다.<br><b>끝나는 곳:</b> 마음에 드는 귤을 골라서 산다 (가게에 없으면 다른 판매처로 이동).</div>
+    <div class="uleg">
+      <span><i class="sh scr"></i>화면</span><span><i class="sh dec"></i>선택 지점</span><span><i class="sh end"></i>시작·끝</span>
+      <span><i class="sh red"></i>헤맬 만한 지점 (빨간색)</span><span><i class="sh plan"></i>점선 · 아직 앱에 없는 화면(예정)</span>
+    </div>
+
+    <div class="fl">
+      <div class="u st end"><b>📱 시작: 과일 가게 앞에서 앱을 연다</b><small>"뭘 사야 하지?"</small></div>
+      <div class="ar">↓</div>
+      <div class="u scr red plan"><span class="rn">⚠ 1</span><span class="pl">예정</span><b>① 오늘의 귤 (첫 화면)</b><small>맨 위 큰 버튼 3개: 뭘 살지 모르겠어요 · 지금 사러 갈래요 · 귤 구경할래요</small></div>
+      <div class="ar">↓ 하은: "뭘 살지 모르겠어요" 선택</div>
+      <div class="u scr"><b>② 질문 1: 어떤 맛이 좋아요?</b><small>달콤 · 새콤 · 향긋 · 잘 모르겠어요</small></div>
+      <div class="ar">↓ <i>"달콤한 게 좋아요"</i></div>
+      <div class="u scr red"><span class="rn">⚠ 2</span><b>③ 질문 2: 누가, 어떻게 드세요?</b><small>내가 먹을 거예요 · 선물할 거예요 · 까기 쉬운 게 좋아요 (하나만 고를 수 있음)</small></div>
+      <div class="ar">↓ <i>"까기 쉬운 게 좋아요"</i></div>
+      <div class="u scr red"><span class="rn">⚠ 3</span><b>④ 추천 귤 3개</b><small>이름 · 이유 · "자세히" 버튼. 매대의 이름표와 비교해야 함</small></div>
+      <div class="ar">↓</div>
+      <div class="u dec"><b>◆ 가게에 그 귤이 있나요?</b></div>
+      <div class="fork">
+        <div>
+          <div class="ar">↓ 있어요</div>
+          <div class="u dec"><b>◆ 마음이 정해졌나요?</b></div>
+          <div class="fork" style="grid-template-columns:1fr 1fr;gap:8px">
+            <div><div class="ar">↓ 네</div><div class="u st end"><b>✅ 끝: 그 귤을 산다</b></div></div>
+            <div><div class="ar">↓ 아직 헷갈려요</div>
+              <div class="u scr red plan"><span class="rn">⚠ 4</span><span class="pl">예정</span><b>⑤ 나란히 비교</b><small>2~3개의 맛·시기를 한 화면에서</small></div>
+              <div class="ar">↓</div><div class="u st end"><b>✅ 끝: 하나 골라 산다</b></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="ar">↓ 없어요</div>
+          <div class="u scr red plan"><span class="rn">⚠ 5</span><span class="pl">예정</span><b>⑥ 사러 가기: 내 주변 판매처</b><small>현재 위치에서 가까운 순, 오늘 장 서는 곳 먼저</small></div>
+          <div class="ar">↓</div>
+          <div class="u st end"><b>✅ 끝: 다른 판매처로 가서 산다</b></div>
+        </div>
+      </div>
+      <div class="ar" style="margin-top:12px">① 화면의 다른 버튼</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><span class="stub">"지금 사러 갈래요" → ⑥ 사러 가기로 바로</span><span class="stub">"귤 구경할래요" → 전체 도감 탭</span></div>
+    </div>
+
+    <div class="issues">
+      <div class="iss"><h3><span class="k">⚠ 1</span>첫 화면에서 헤맬 수 있어요</h3>
+        <p><b>왜:</b> 탭이 7개이고 첫 화면에도 월 선택, 검색, 질문, 시장 안내가 한꺼번에 나와서 어디를 먼저 눌러야 할지 모릅니다. (지금 앱 기준)</p>
+        <p><b>고치기:</b> 첫 화면 맨 위에 상황 버튼 3개를 두고 탭은 3개+더보기로 줄입니다. (flow.html 위쪽 구성)</p></div>
+      <div class="iss"><h3><span class="k">⚠ 2</span>질문 2는 하나만 고를 수 있어요</h3>
+        <p><b>왜:</b> 하은은 "친구와 나눠 먹을 거라서 까기 쉬운 것"과 "내가 먹을 거"를 같이 원하는데, 보기에서 하나만 고를 수 있습니다. 어느 쪽을 눌러도 원하는 조건이 빠집니다.</p>
+        <p><b>고치기:</b> 질문 2를 여러 개 고를 수 있게 하거나, "까기 쉬운 것"을 질문 1(맛)과 같은 줄에 두세요. 현재 앱에서 바로 고칠 수 있어요.</p></div>
+      <div class="iss"><h3><span class="k">⚠ 3</span>추천 이름이 매대 이름표와 다를 수 있어요</h3>
+        <p><b>왜:</b> 시장 이름표에는 "홍매향", "감평"처럼 유통명이 적히기도 하는데(레드향의 다른 이름), 추천 화면은 대표 이름만 보여 줍니다. 하은은 같은 귤인지 알 수 없습니다.</p>
+        <p><b>고치기:</b> 추천 카드에 "매대에서는 이렇게도 불러요: 감평·홍매향·홍귤·썬레드"를 한 줄로 넣고, 사진을 같이 보여 주세요. 사진은 이미 있어요.</p></div>
+      <div class="iss"><h3><span class="k">⚠ 4</span>헷갈릴 때 비교할 곳이 약해요</h3>
+        <p><b>왜:</b> 지금은 카드를 하나씩 열어서 기억하며 비교해야 합니다. 나란히 비교 화면은 아직 없습니다.</p>
+        <p><b>고치기:</b> 추천 3개 화면에서 "이 중에 고르기 어려워요"를 누르면 맛·까기 쉬움·시기를 표 하나로 보여 주세요. (꼭 필요 기능 4번)</p></div>
+      <div class="iss"><h3><span class="k">⚠ 5</span>"가게에 없어요"일 때 갈 곳이 불분명해요</h3>
+        <p><b>왜:</b> 시장 탭은 장 서는 날 기준 목록이라, "지금 내 위치에서 가까운 곳"을 알려 주지 않습니다. 하은은 목록에서 직접 찾아야 합니다.</p>
+        <p><b>고치기:</b> 위치 허용을 한 번만 묻고, 가까운 순으로 3곳만 먼저 보여 주세요. 위치를 거절하면 지역 선택으로 이어지게 합니다. (꼭 필요 기능 1번)</p></div>
+    </div>
+    <p class="foot">빨간 테두리는 "헤맬 수 있는 곳"이고, 이 판단은 설문과 현재 앱 화면을 보고 제가 추정한 것이에요. 실제 사용자에게 써 보게 하면 위치가 달라질 수 있어요. 점선 화면은 아직 앱에 없어요.</p>
+  </section>
+
+  <section class="pp">
+    <h2 class="t">👥 다른 페르소나가 이 흐름을 따라가면</h2>
+    <p class="sub" style="margin:0">위 흐름도(김하은의 가게 앞 장면)를 박준호, 이서윤, 최영자가 그대로 따라가 본다고 가정하고 막히는 곳을 찾았어요. 근거는 docs/페르소나.md의 숫자이고, 막히는 곳은 제가 추정한 거예요.</p>
+    <div class="pcards">
+      <div class="pc"><h3>박준호 (38) · 그룹 B 품종을 아는 현장 구매 여행자</h3>
+        <div class="who">가족 여행 중. 시장에서 "천혜향 5kg 2만 원"을 보고 가격이 적당한지 모름</div>
+        <div class="blk"><b class="r">⚠ 막히는 곳 ① 질문 단계:</b> 이미 품종을 3가지 이상 알아서(그룹 B 전원) "어떤 맛이 좋아요?"가 불필요하게 느껴져요. 첫 화면의 "귤 구경할래요"로 건너뛸 수는 있지만 그다음에 가격을 볼 곳이 없어요.<br><b class="r">⚠ 막히는 곳 ② 끝:</b> 흐름이 "산다"에서 끝나요. 준호의 불편 1위(가격이 적당한지 모름, 6명 43%)와 바람 1위(먹어 본 품종 기록, 6명 43%)가 흐름에 없어요.</div>
+        <div class="addm"><b class="p">➕ 추가한 메뉴:</b> 사러 가기 탭의 <b>가격 비교</b> (지금 본 가격 → 내 기록과 비교). 산 뒤에는 기존 <b>내 기록</b>(더보기)에 남기고요.</div></div>
+
+      <div class="pc"><h3>이서윤 (35) · 그룹 C 여행 후 온라인 재구매자</h3>
+        <div class="who">부산 집에서 휴대폰으로. 지난가을 제주에서 먹은 귤을 다시 주문하고 싶음</div>
+        <div class="blk"><b class="r">⚠ 막히는 곳 ① 첫 화면:</b> "지금 사러 갈래요"는 근처 판매처를 보여 주는데, 부산 집에서는 쓸모가 없어요.<br><b class="r">⚠ 막히는 곳 ② "가게에 그 귤이 있나요?":</b> 가게 앞이 아니라서 답할 수 없어요. 그룹 C는 전원이 온라인 주문(11명)이고, 불편은 "어디서 사야 하는지"와 "제철 시기"가 각 4명(36%)이에요.</div>
+        <div class="addm"><b class="p">➕ 추가한 메뉴:</b> 첫 화면 점선 버튼 <b>"집에서 알아볼래요"</b> → 사러 가기 탭의 <b>집에서 알아보기</b> (제철 표, 상자 이름 읽는 법, 온라인으로 살 때 확인할 것).<small>믿을 만한 판매처 목록과 후기, 주문 연결은 제휴가 필요해서 "나중에"로 남겨요. 지금은 확인 목록으로 시작해요.</small></div></div>
+
+      <div class="pc"><h3>최영자 (57) · 그룹 D 마트·선물로 접하는 입문자</h3>
+        <div class="who">집에서. 선물 받은 귤 상자를 앞에 두고 "지금 먹어도 되나, 어떻게 보관하나"가 궁금함</div>
+        <div class="blk"><b class="r">⚠ 막히는 곳 ① 첫 화면:</b> 큰 버튼 3개(고르기, 사러 가기, 구경)가 모두 "사는 사람" 기준이라 받은 사람이 누를 곳이 없어요. 접하는 방식이 마트·시장·선물 7명(78%)이에요.<br><b class="r">⚠ 막히는 곳 ② 질문 2:</b> "선물할 거예요"는 주는 쪽 이야기라, 받은 사람은 헷갈려요.<br><b class="r">⚠ 막히는 곳 ③ 글자 크기:</b> 제철 모름 4명(44%), 보관·먹는 방법 3명(33%), "크고 단순한 화면" 주관식 2건인데 큰 글씨 보기가 없어요.</div>
+        <div class="addm"><b class="p">➕ 추가한 메뉴:</b> 같은 <b>"집에서 알아볼래요"</b> 버튼의 <b>선물 받은 귤: 지금 먹어도 되나 · 보관법</b>, 더보기의 <b>큰 글씨 보기</b>. 질문 2의 "선물할 거예요"는 "선물 드릴 거예요"로 문구를 바꾸는 것을 권해요.</div></div>
+    </div>
+    <p class="foot">보라색 점선이 이번에 추가한 메뉴예요. 큰 버튼은 3개에서 4개가 되어 첫 화면이 복잡해질 수 있어서, 실제로 만들 때는 4번째 버튼을 작게 두거나 "더 보기" 안에 두는 것도 생각해 보세요.</p>
+  </section>
+  <p class="foot">설문 숫자는 AI 가상 응답 50건 기준이에요. "나중에" 기능(기록 가격 비교, 큰 글씨, 택배·농장 예약·후기)은 이 그림에서 뺐어요.</p>
+</div>
+</body>
+</html>
