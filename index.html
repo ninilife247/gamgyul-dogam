@@ -635,8 +635,13 @@ function render(){
   if(S.tab==='guide')renderGuide();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='home')resetToday();S.tab=b.dataset.tab;try{location.hash=S.tab}catch(e){}render();window.scrollTo(0,0)});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){if(h==='home'&&S.tab!=='home')resetToday();S.tab=h;render()}});
-{const h=location.hash.slice(1);if(TABS.includes(h))S.tab=h}
+/* 소개 페이지(landing.html)에서 바로 들어오는 주소: #trip 장보기 계획, #quiz 질문형 추천 */
+function hashEntry(h){
+ if(h==='trip'){S.tab='market';trip=Object.assign({},TRIP0,{on:true});try{history.replaceState(null,'','#market')}catch(e){}return true}
+ if(h==='quiz'){S.tab='home';try{history.replaceState(null,'','#home')}catch(e){}if(typeof setTimeout==='function')setTimeout(()=>{const d=document.getElementById('quizDisclosure');if(d){d.open=true;d.scrollIntoView();}},0);return true}
+ return false}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){if(h==='home'&&S.tab!=='home')resetToday();S.tab=h;render()}else if(hashEntry(h)){render();window.scrollTo(0,0)}});
+{const h=location.hash.slice(1);if(TABS.includes(h))S.tab=h;else hashEntry(h)}
 const L=document.getElementById('list');
 L.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){const id=b.dataset.id,r=+b.dataset.r;const m=S.mine[id]=S.mine[id]||{};m.r=m.r===r?0:r;save();render()}
   const d=e.target.closest('[data-del]');if(d){S.custom=S.custom.filter(c=>c.id!==d.dataset.del);delete S.mine[d.dataset.del];S.cmp=S.cmp.filter(id=>id!==d.dataset.del);save();render()}});

@@ -593,3 +593,17 @@ body{font-size:15px;line-height:1.6}
 .trip-promo-shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-small)}
 .trip-promo-shots figcaption{margin-top:6px;font-size:13px;text-align:center;color:var(--mute)}
 @media(max-width:720px){.trip-promo{grid-template-columns:1fr;gap:14px;margin-top:0}.trip-promo .go{width:100%}.trip-promo h2{font-size:28px}}
+
+/* 소개 페이지(landing.html) — 기존 .card .trip-promo .go .chip 재사용, 링크 버튼과 첫 부분만 더함 */
+a.go,a.chip{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-family:var(--font-display);font-weight:700;line-height:1.15}
+a.go{color:var(--brown)}
+a.chip{color:var(--ink)}
+.lp-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 0 10px}
+.lp-hero h2{font-size:40px;margin:4px 0 8px}
+.lp-hero p:not(.trip-promo-kicker){max-width:620px;font-size:16px;line-height:1.7}
+.lp-hero-img{flex:0 0 auto;width:120px;height:auto}
+.lp-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lp-sec-title{margin:24px 0 4px}
+.trip-promo-shots.lp-one{grid-template-columns:minmax(0,280px);justify-content:center}
+.lp-note ul{margin:8px 0 14px;padding-left:20px;line-height:1.75}
+@media(max-width:720px){.lp-hero{padding-top:20px}.lp-hero h2{font-size:31px}.lp-hero-img{display:none}.lp-actions a{flex:1 1 100%}.lp-note .go{width:100%}}
