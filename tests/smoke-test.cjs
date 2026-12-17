@@ -35,4 +35,26 @@ assert.match(get('p-records').innerHTML,/12,000원/);assert.match(get('p-records
 run("S.tab='market';marketFruit='hal';render()");assert.match(get('p-market').innerHTML,/한라봉 사러 가는 길/);assert.match(get('p-market').innerHTML,/map.naver.com/);
 run("S.tab='wiki';render()");get('wikiName').value='테스트';get('wikiText').value='제보 내용';get('wikiType').value='품종 정보 수정';for(const cb of listeners.click)cb({target:{closest:s=>s==='button'?{id:'wikiSave',dataset:{}}:null}});assert.match(storage.get('gyul-wiki-drafts'),/제보 내용/);
 for(const m of source.matchAll(/images\/([\w-]+\.jpg)/g))assert.ok(fs.existsSync(path.join(__dirname,'../images',m[1])),m[1]);
-console.log('PASS: 7 tabs, home month/search, quiz, catalogue search/rare/table, compare, records/storage, market links, wiki draft, local images.');
+run(fs.readFileSync(path.join(__dirname,'../data/trip-markets.js'),'utf8'));
+const clk=ds=>{for(const cb of listeners.click)cb({target:{closest:s=>s==='button'?{dataset:ds}:null}})}, mk=()=>get('p-market').innerHTML;
+run("S.tab='market';marketFruit='';render()");assert.match(mk(),/여행 날짜로 장보기 계획/);
+clk({trip:'start'});assert.match(mk(),/언제 제주에 도착하세요/);assert.match(mk(),/1 \/ 4/);assert.match(mk(),/data-tnav="next" disabled/);
+clk({tq:'start',tv:'2027-01-11'});clk({tnav:'next'});assert.match(mk(),/며칠 머무세요/);assert.match(mk(),/2 \/ 4/);
+clk({tq:'nights',tv:'3'});clk({tnav:'next'});clk({tq:'stay',tv:'sgp'});clk({tnav:'next'});assert.match(mk(),/결과 받기/);
+clk({tnav:'prev'});assert.match(mk(),/주로 어디에 머무세요/);assert.match(mk(),/data-tv="sgp" aria-pressed="true"/);clk({tnav:'next'});
+clk({tq:'when',tv:'during'});clk({tnav:'next'});
+{const r=mk();assert.match(r,/장보기 계획이 나왔어요/);for(const n of ['대정오일시장','성산오일시장','표선오일시장','중문오일시장','서귀포향토오일시장','고성오일시장','공항 가는 길에','제주 동문시장','1월'])assert.ok(r.includes(n),n);assert.doesNotMatch(r,/한림오일시장/);
+ assert.match(r,/추천 시장/);assert.match(r,/점수는 이렇게 매겼어요/);
+ const sc=[...r.matchAll(/class="trip-score">(\d+)점/g)].map(m=>+m[1]);assert.ok(sc.length===5&&sc.every((x,i)=>!i||x<=sc[i-1]),'rank scores '+sc);
+ assert.match(r,/trip-why/);assert.doesNotMatch(r,/>서문공설시장<\/a> <span class="trip-score">/);}
+{const r=mk();for(const n of ['결과 복사하기','다시 받기','입력 바꾸기'])assert.ok(r.includes(n),n);}
+run("globalThis.__share=tripShareText()");{const t=run("__share")||c.__share;assert.ok(typeof t==='string','share text');for(const n of ['[귤도감] 제주 귤 장보기 계획','추천 시장','1. ','날짜별 장날','이 기간에 살 수 있는 귤','github.io/gamgyul-dogam'])assert.ok(t.includes(n),'share:'+n);}
+clk({tnav:'again'});assert.match(mk(),/규칙 추천은 같은 답이면 결과가 같아요/);
+clk({tnav:'edit'});assert.match(mk(),/언제 제주에 도착하세요/);assert.match(mk(),/1 \/ 4/);
+clk({tnav:'next'});clk({tnav:'next'});clk({tnav:'next'});clk({tnav:'next'});assert.match(mk(),/장보기 계획이 나왔어요/);
+run("window.GYUL_TRIP.__M=window.GYUL_TRIP.MARKETS;window.GYUL_TRIP.MARKETS=[];renderMarket()");
+{const r=mk();assert.match(r,/조건에 맞는 시장이 없어요/);assert.match(r,/data-tnav="widen"/);assert.doesNotMatch(r,/결과 복사하기/);assert.match(r,/이 기간에 살 수 있는 귤/);}
+clk({tnav:'widen'});assert.match(mk(),/조건에 맞는 시장이 없어요/);assert.doesNotMatch(mk(),/data-tnav="widen"/);
+run("window.GYUL_TRIP.MARKETS=window.GYUL_TRIP.__M;trip.stay='sgp';renderMarket()");assert.match(mk(),/장보기 계획이 나왔어요/);
+clk({tnav:'close'});assert.match(mk(),/어디서 살까요/);
+console.log('PASS: 7 tabs, trip plan wizard/result actions/share text/empty state, home month/search, quiz, catalogue search/rare/table, compare, records/storage, market links, wiki draft, local images.');

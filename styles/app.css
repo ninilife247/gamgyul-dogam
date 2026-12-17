@@ -487,3 +487,109 @@ body{font-size:15px;line-height:1.6}
 @media(max-width:560px){.mk-actions .mk-btn{font-size:16px;padding-left:8px;padding-right:8px;white-space:nowrap;text-align:center;flex:1 1 0}}
 @media(max-width:560px){.mk-actions .mk-btn{min-height:44px}}
 .late-h{margin-top:22px}.late-h h3{color:var(--mute)}
+
+/* AI 추천 이유 자리 (연결했을 때만 보임). 연결 안 하면 화면은 그대로예요. */
+.q-note{display:block}
+.q-note input{width:100%;margin:8px 0 4px}
+.q-note small{color:var(--mute);font-size:13px}
+.q-why.loading::after{content:" · 이유를 정리하고 있어요…";color:var(--mute)}
+.q-item .q-why-note{color:var(--accent-text);margin-top:4px}
+.q-ai-tag{display:block;margin-top:4px}
+/* AI가 이유를 쓰는 동안 보이는 로딩 표시 */
+.q-ai-loading{display:flex;align-items:center;gap:6px;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--orange);border-radius:var(--radius-small);background:var(--card);color:var(--ink);font-size:14px;font-weight:650}
+.q-ai-loading[hidden]{display:none}
+.q-ai-loading i{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:qai 1s infinite ease-in-out}
+.q-ai-loading i:nth-child(2){animation-delay:.15s}
+.q-ai-loading i:nth-child(3){animation-delay:.3s;margin-right:4px}
+@keyframes qai{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.q-ai-loading i{animation:none;opacity:.7}}
+
+/* 여행 장보기 계획 (사러 가기 탭) — 기존 .card/.chip/.go 위에 배치만 정함 */
+.trip-entry{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.trip-entry .nm{margin:0 0 4px;font-size:24px}
+.trip-entry p{margin:0 0 4px}
+.trip-entry .go{flex:none}
+.trip .nm{font-size:28px;margin:0 0 4px}
+.trip .nm:focus{outline:none}
+.trip-prog{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.trip-count{font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--mute);min-width:3.2em}
+.trip-bar{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.trip-bar i{height:6px;border-radius:3px;background:var(--o1)}
+.trip-bar i.on{background:var(--orange)}
+.trip-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.trip-opt{flex-direction:column;min-height:56px;padding:8px 10px;text-align:center}
+.trip-opt small{display:block;margin-top:3px;font-family:var(--font-ui);font-size:12px;font-weight:500;color:var(--mute);-webkit-text-stroke:0;line-height:1.35}
+.trip-opt[aria-pressed=true] small{color:var(--ink)}
+.trip-dates{grid-template-columns:repeat(4,1fr)}
+.trip-dates .trip-opt{font-family:var(--font-ui);font-size:16px;-webkit-text-stroke:0;min-height:52px;padding:6px 4px}
+.trip-other{display:block;font-size:14px;color:var(--mute)}
+.trip-other input{display:block;width:100%;margin-top:6px;min-height:44px}
+.trip-note{font-family:var(--font-ui);font-size:14px;font-weight:650;color:var(--accent-text);margin:8px 0 0;line-height:1.55}
+.trip-hint{margin:8px 0 0}
+.trip-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.trip-nav .go{min-width:8em}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.trip-sum{font-family:var(--font-ui);font-size:15px;font-weight:650;margin:4px 0 10px}
+.trip-acts{display:flex;flex-wrap:wrap;gap:8px}
+.trip-sec{font-size:24px;margin:22px 0 4px}
+.trip-days{list-style:none;padding:0;margin:0}
+.trip-day{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trip-day:last-child{border-bottom:0}
+.trip-day p{margin:0}
+.trip-date b{display:block;font-family:var(--font-ui);font-size:15px}
+.trip-date small{display:inline-block;margin:4px 4px 0 0;padding:1px 7px;border-radius:var(--radius-small);background:var(--o1);font-size:12px;font-family:var(--font-ui)}
+.trip-mks{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.trip-mks li{font-size:15px;line-height:1.45}
+.trip-mks a{display:inline-block;padding:6px 0;font-weight:700;color:var(--ink)}
+.trip-mks small{color:var(--mute);font-size:13px}
+.trip-check{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed var(--accent-text);border-radius:var(--radius-small);color:var(--accent-text);font-size:12px;font-family:var(--font-ui)}
+.trip-air{margin-top:8px;padding:8px 10px;background:var(--orange-soft);border-radius:var(--radius-small);font-size:14px}
+.trip-fruit+.trip-fruit{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.trip-fruit .tag{margin:6px 0 0}
+.trip-fruit .chips{margin:6px 0}
+@media(min-width:720px){.trip-opts{grid-template-columns:repeat(3,1fr)}.trip-dates{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:420px){.trip-day{grid-template-columns:1fr;gap:4px}}
+.more-btns .chip:last-child:nth-child(even){grid-column:auto}
+.trip-rank{list-style:none;padding:0;margin:0}
+.trip-rank li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.trip-rank li:last-child{border-bottom:0}
+.trip-rank a{display:inline-block;padding:4px 0;font-weight:700;font-size:16px;color:var(--ink)}
+.trip-rank small{color:var(--mute);font-size:13px}
+.trip-no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--o1);display:grid;place-items:center;font-family:var(--font-ui);font-weight:700;font-size:14px}
+.trip-rank li:first-child .trip-no{background:var(--orange)}
+.trip-score{display:inline-block;padding:0 7px;border-radius:var(--radius-small);background:var(--orange-soft);font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--accent-text)}
+.trip-why{margin:2px 0 0;font-size:14px;line-height:1.5}
+.trip-rules td:last-child,.trip-rules th:last-child{white-space:nowrap;font-family:var(--font-ui);font-weight:700}
+.trip-pick-title{margin:2px 0 0;font-weight:700;font-size:15px}
+.trip-pick-tip{margin:4px 0 0;padding:4px 8px;background:var(--orange-soft);border-radius:var(--radius-small);font-size:13px;line-height:1.5}
+.trip-rank+.q-ai-tag{margin-top:6px;color:var(--mute);font-size:12px}
+.trip-msg{margin:8px 0 0;font-size:14px;color:var(--ink)}
+.trip-msg:empty{display:none}
+.trip-copy{margin-top:8px}
+.trip-copy[hidden]{display:none}
+.trip-copy textarea{width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:var(--radius-small);font:13px/1.5 var(--font-ui);color:var(--ink);background:var(--card);resize:vertical}
+.trip-loading{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px dashed var(--orange);border-radius:var(--radius-small)}
+.trip-loading[hidden],.trip-rank[hidden]{display:none}
+.trip-loading img{flex:none;border-radius:50%}
+.trip-load-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px;font-family:var(--font-display);font-size:20px;font-weight:700}
+.trip-load-t .q-ai-loading{display:inline-flex;margin:0;padding:0;border:0;background:none}
+.trip-steps{list-style:none;margin:0 0 10px;padding:0;font-size:14px;line-height:1.7;color:var(--mute)}
+.trip-steps li::before{content:"○ ";}
+.trip-steps li.on{color:var(--ink);font-weight:650}
+.trip-steps li.on::before{content:"● ";color:var(--orange)}
+.trip-steps li.done::before{content:"✓ ";color:var(--orange)}
+.trip-empty{display:flex;gap:12px;align-items:flex-start}
+.trip-empty img{flex:none}
+.trip-empty .trip-sec{margin:0 0 6px}
+.trip-tips{margin:4px 0 10px;padding-left:18px;font-size:14px;line-height:1.6}
+/* 첫 화면: 새 기능(여행 장보기 계획) 소개 */
+.trip-promo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:16px 0 18px}
+.trip-promo-kicker{margin:0;font-size:13px;font-weight:700;color:var(--mute)}
+.trip-promo h2{margin:2px 0 6px;font-size:30px}
+.trip-promo-text>p:not(.trip-promo-kicker){margin:0;font-size:15px;line-height:1.6}
+.trip-promo-steps{margin:10px 0 14px;padding-left:20px;font-size:15px;line-height:1.75}
+.trip-promo-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.trip-promo-shots figure{margin:0}
+.trip-promo-shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-small)}
+.trip-promo-shots figcaption{margin-top:6px;font-size:13px;text-align:center;color:var(--mute)}
+@media(max-width:720px){.trip-promo{grid-template-columns:1fr;gap:14px;margin-top:0}.trip-promo .go{width:100%}.trip-promo h2{font-size:28px}}
