@@ -27,7 +27,9 @@ api-key*
 server/.env
 server/**/.env*
 # 작업 도구·원본 자료 (올리지 않기로 한 폴더)
-.claude/
+.claude/*
+# 미리보기 서버 설정만 올림 (비밀 없음, 클라우드 세션에서 사용)
+!.claude/launch.json
 survey/
 일러스트원본/
 # AI 테스트 서버의 요청·답 기록 (내 컴퓨터에서만)
