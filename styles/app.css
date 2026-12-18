@@ -607,3 +607,90 @@ a.chip{color:var(--ink)}
 .trip-promo-shots.lp-one{grid-template-columns:minmax(0,280px);justify-content:center}
 .lp-note ul{margin:8px 0 14px;padding-left:20px;line-height:1.75}
 @media(max-width:720px){.lp-hero{padding-top:20px}.lp-hero h2{font-size:31px}.lp-hero-img{display:none}.lp-actions a{flex:1 1 100%}.lp-note .go{width:100%}}
+
+/* 장보기 물어보기(챗봇) — .card .chip .go .trip-check .trip-other 재사용, 말풍선만 더함 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.card.chat,.card.chat+.tag{max-width:760px}
+.chat-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.chat-msg{display:flex;flex-direction:column;align-items:flex-start;gap:3px;max-width:88%}
+.chat-msg.me{align-self:flex-end;align-items:flex-end}
+.chat-msg:focus{outline:none}
+.chat-who{font-size:12px;font-weight:700;color:var(--mute)}
+.chat-bubble{background:var(--orange-soft);border:1px solid var(--line);border-radius:var(--radius);padding:11px 14px;line-height:1.65;min-width:0}
+.chat-msg.me .chat-bubble{background:var(--orange-light);border-color:var(--orange-light)}
+.chat-bubble p{margin:0 0 6px}
+.chat-bubble p:last-child{margin-bottom:0}
+.chat-bubble .chat-h{margin-top:10px;font-weight:700}
+.chat-known{font-size:13px;color:var(--mute)}
+.chat-list{margin:4px 0 8px;padding-left:20px}
+.chat-list li{margin:3px 0}
+.chat-list small,.chat-bubble small{color:var(--mute)}
+.chat-warn{color:var(--accent-text)}
+.chat-opts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chat-opts .trip-other{flex-basis:100%}
+.chat-form{display:flex;gap:8px;margin-top:16px}
+.chat-form input{flex:1}
+.chat-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.trip-promo .lp-actions{margin-top:0}
+@media(max-width:570px){.chat-msg{max-width:100%}.chat-opts .chip{flex:1 1 calc(50% - 4px)}}
+
+/* 로그인하고 쓰기 / 로그인 없이 쓰기 (2026-12-18) — .card .chip .go .del .tag .mk-badge 재사용 */
+.auth-gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--brown) 45%,transparent);overflow:auto}
+.auth-gate[hidden]{display:none}
+.auth-card{width:100%;max-width:440px;margin:0}
+.auth-card h2{font-family:var(--font-display);font-size:30px;margin:2px 0 12px}
+.auth-card h2:focus{outline:none}
+.auth-opts{display:grid;gap:10px}
+.auth-opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--radius-small);padding:14px 15px;min-height:64px;cursor:pointer}
+.auth-opt b{display:block;font-family:var(--font-display);font-size:23px}
+.auth-opt span{display:block;font-size:14px;color:var(--mute);margin-top:3px}
+.auth-opt:hover,.auth-opt:focus-visible{border-color:var(--brown)}
+.auth-opt[data-auth=login]{background:var(--orange-soft);border-color:var(--orange)}
+.auth-form{display:grid;gap:6px}
+.auth-form label{font-size:14px;font-weight:700;margin-top:6px}
+.auth-form input{min-height:44px;border:1px solid var(--line);border-radius:var(--radius-small);padding:8px 12px;font-size:16px;background:var(--card);color:var(--ink)}
+.auth-form .go{margin-top:6px}
+.auth-msg{min-height:1.2em;margin:4px 0 0;font-size:14px;color:var(--accent-text);font-weight:700}
+.auth-msg:empty{display:none}
+.auth-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.auth-bar p{margin:0 0 4px}
+.auth-bar>div{flex:1 1 260px}
+.rec-list{list-style:none;padding:0 15px}
+.rec-row{padding:12px 0;border-top:1px solid var(--line)}
+.rec-row:first-child{border-top:0}
+.rec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rec-t{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;flex:1 1 220px;min-width:0}
+.rec-t b{overflow-wrap:anywhere}
+.rec-t small{color:var(--mute);font-size:12px;font-family:var(--font-ui)}
+.rec-btns{display:flex;align-items:center;gap:6px}
+.rec-detail{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:10px 0 0;padding:10px 12px;background:var(--orange-soft);border-radius:var(--radius-small);font-size:14px}
+.rec-detail dt{color:var(--mute);font-weight:700}
+.rec-detail dd{margin:0;overflow-wrap:anywhere}
+.mine .chip.fav,.mk-card .chip.fav{margin-top:8px}
+
+/* 관리자 메뉴 (admin.html) — 기존 카드·칩·탭·표 모양을 그대로 쓰고, 표와 입력 칸 배치만 더해요 */
+.admin-tabs{margin-bottom:18px}
+.admin-tabs[hidden]{display:none}
+@media(max-width:560px){.tabs.admin-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.admin-deny{max-width:520px;margin:24px auto}
+.admin-deny .h2{margin-top:4px}
+.admin-recs{list-style:none;margin:10px 0 2px;padding:10px 12px;border-radius:var(--radius-small);background:var(--orange-soft);display:grid;gap:8px;font-size:14px}
+.admin-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.admin-tile{display:grid;gap:2px;margin:0}
+.admin-tile b{font-size:24px}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.admin-stat{margin:0}
+.admin-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.admin-table th,.admin-table td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.admin-table thead th{font-size:13px;color:var(--mute);font-weight:700}
+.admin-table tbody th{font-weight:600}
+.admin-table td:not(:first-child){font-variant-numeric:tabular-nums}
+.admin-diff td{background:var(--orange-soft)}
+.admin-form{margin:10px 0}
+.admin-form select,.admin-form textarea{min-height:44px;border:1px solid var(--line);border-radius:var(--radius-small);padding:8px 12px;font-size:16px;background:var(--card);color:var(--ink);font-family:inherit}
+.admin-form textarea{resize:vertical}
+.admin-check{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.admin-check input{width:20px;height:20px}
+.admin-confirm{margin:10px 0}
+.admin-confirm h3:focus{outline:none}
+.site-header>.chip{flex:none}

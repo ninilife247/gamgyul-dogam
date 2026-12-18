@@ -7,6 +7,8 @@
 // 맡는 일(task)            기능 켜기(config features)   답 형식
 //  quiz_reasons   추천 이유   quizReasons                 { reasons: [{id, why, note}] }
 //  trip_picks     장보기 추천  tripPicks                   { picks: [{id, title, why, tip}] }  제목 한 줄 → 이유 두 문장 → 꿀팁 한 줄
+//  shop_chat      장보기 물어보기 shopChat                 { found, title, body, tip, sources }  제목 한 줄 → 근거 두 문장 → 꿀팁 한 줄
+//                 (대화창에 직접 쓴 질문만. 답이 없거나 검사에 걸리면 대화창은 규칙으로 답해요)
 (function(){
   const cfg = () => window.GYUL_AI_CONFIG || {};
   let promptFile = null;         // 시스템 프롬프트 파일은 한 번만 읽어요
@@ -135,5 +137,51 @@
     }
   }
 
-  window.GyulAI = {isOn, quizReasons, checkReasons, tripPicks, checkTripPicks};
+  // 장보기 물어보기 답 검사 — 하나라도 걸리면 null → 대화창은 규칙으로 답해요.
+  //  - 제목·근거·꿀팁: 한 줄, 길이 제한, 물음표 없음(되묻기 금지), 막는 표현 없음
+  //  - 날짜: 보낸 14일 장날(openDays)과 공휴일에 있는 날짜만
+  //  - 시장 이름: 보낸 시장(markets)에 있는 이름만
+  //  - sources: 보낸 재료의 id만. 저장된 정보로 답했다면(found) 비어 있으면 안 돼요
+  //  - found가 false면 제목은 "저장된 정보에는 없어요"로 맞춰요
+  function checkShopChat(data, input){
+    const c = cfg(), NO = '저장된 정보에는 없어요';
+    if (!data || typeof data !== 'object') return null;
+    const blocked = (c.blockedPatterns || []).map(p => new RegExp(p));
+    const dates = new Set([...(input.openDays || []).map(d => d.month + '-' + d.day),
+      ...(input.holidays || []).map(h => { const p = String(h.date).split('-'); return +p[1] + '-' + +p[2]; })]);
+    const datesOk = s => [...s.matchAll(/(\d{1,2})월\s*(\d{1,2})일/g)].every(m => dates.has(+m[1] + '-' + +m[2]));
+    const names = (input.markets || []).map(m => String(m.name).replace(/\s/g, ''));
+    const GENERIC = ['전통시장', '오일시장', '매일시장'];
+    const marketsOk = s => [...s.replace(/\s/g, ' ').matchAll(/[가-힣]+(?:오일시장|시장)/g)]
+      .every(m => GENERIC.includes(m[0]) || names.some(n => n.includes(m[0]) || m[0].includes(n)));
+    const sentences = s => Math.max(1, (s.match(/[.?!](?=\s|$)/g) || []).length);
+    let found = data.found !== false;
+    const bad = s => found ? blocked.some(re => re.test(s)) : /\d[\d,]*\s*원/.test(s);
+    const line = (v, max) => typeof v === 'string' && v.trim() && !/\n/.test(v.trim()) && v.trim().length <= max
+      && !/[?？]/.test(v) && !bad(v) && datesOk(v) && marketsOk(v) ? v.trim() : '';
+    let title = typeof data.title === 'string' ? data.title.trim() : '';
+    if (title.startsWith(NO)) { found = false; title = NO; }
+    title = found ? line(title, c.maxChatTitleLength || 24) : NO;
+    const body = line(data.body, c.maxChatBodyLength || 100);
+    if (!title || !body || sentences(body) > 2) return null;
+    const tip = data.tip ? line(data.tip, c.maxChatTipLength || 45) : '';
+    const known = new Set([...(input.markets || []), ...(input.guide || []), ...(input.faq || []), ...(input.outOfScope || [])].map(x => x.id));
+    const sources = Array.isArray(data.sources) ? data.sources.filter(x => typeof x === 'string') : [];
+    if (sources.some(id => !known.has(id))) return null;
+    if (found && !sources.length) return null;
+    return {found, title, body, tip, sources};
+  }
+
+  // 장보기 물어보기 답 받기 — 실패하면 null (대화창은 규칙으로 답해요)
+  async function shopChat(input){
+    if (!isOn('shopChat')) return null;
+    try {
+      return checkShopChat(await send('shop_chat', input), input);
+    } catch (e) {
+      if (window.console) console.warn('[귤도감 AI] 대화창은 규칙으로 답해요:', e && e.message);
+      return null;
+    }
+  }
+
+  window.GyulAI = {isOn, quizReasons, checkReasons, tripPicks, checkTripPicks, shopChat, checkShopChat};
 })();

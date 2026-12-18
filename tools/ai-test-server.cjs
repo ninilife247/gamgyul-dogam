@@ -64,7 +64,7 @@ const server = http.createServer((req, res) => {
 <p>상태: 켜져 있어요 (포트 ${PORT})</p>
 <p>하위 에이전트: ${alive ? '대기 중 (요청을 기다리고 있어요)' : '<b>아직 연결 안 됨</b>'}</p>
 <p>기다리는 요청: ${pending()}개 · 처리한 요청: ${fs.readdirSync(DONE).filter(f => f.startsWith('res-')).length}개</p>
-<p>사이트: <a href="http://localhost:5173/">http://localhost:5173/</a> → "뭘 살지 모르겠어요"(추천 이유) 또는 <a href="http://localhost:5173/#market">사러 가기 → 계획 세우기</a>(장보기 추천)에서 시험해 보세요.</p>
+<p>사이트: <a href="http://localhost:5173/">http://localhost:5173/</a> → "뭘 살지 모르겠어요"(추천 이유) 또는 <a href="http://localhost:5173/#market">사러 가기 → 계획 세우기</a>(장보기 추천), <a href="http://localhost:5173/index.html#chat">장보기 물어보기 대화창</a>(직접 질문 쓰기)에서 시험해 보세요.</p>
 </body>`);
   }
 
@@ -76,12 +76,14 @@ const server = http.createServer((req, res) => {
       try { data = JSON.parse(body); } catch { return send(res, 400, {error: 'JSON이 아니에요'}); }
       const okQuiz = data.task === 'quiz_reasons' && data.input && Array.isArray(data.input.fruits);
       const okTrip = data.task === 'trip_picks' && data.input && Array.isArray(data.input.candidates);
-      if (!okQuiz && !okTrip) return send(res, 400, {error: '알 수 없는 요청 형식이에요'});
+      const okChat = data.task === 'shop_chat' && data.input && typeof data.input.question === 'string' && Array.isArray(data.input.markets);
+      if (!okQuiz && !okTrip && !okChat) return send(res, 400, {error: '알 수 없는 요청 형식이에요'});
       const id = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
       const reqFile = path.join(QUEUE, 'req-' + id + '.json');
       // 지시문(system)은 에이전트가 prompts/system-prompt.md 원본에서 직접 읽으므로 저장하지 않아요
       fs.writeFileSync(reqFile, JSON.stringify({id, task: data.task, version: data.version, input: data.input}, null, 2));
       if (okQuiz) log('요청 받음', id, '[추천 이유] 귤:', data.input.fruits.map(f => f.name).join(', '), data.input.note ? '· 한 줄: ' + data.input.note : '');
+      else if (okChat) log('요청 받음', id, '[장보기 물어보기] 질문:', data.input.question.slice(0, 120));
       else log('요청 받음', id, '[장보기 추천]', data.input.trip.start + '~' + data.input.trip.end, data.input.trip.stayLabel, data.input.trip.whenLabel, '· 후보', data.input.candidates.length + '곳');
       try {
         const answer = await waitForAnswer(id);

@@ -26,7 +26,8 @@ window.GYUL_AI_CONFIG = {
   // AI가 맡는 일. enabled가 true일 때 여기서 켠 것만 AI를 불러요.
   features: {
     quizReasons: true,   // 첫 화면 질문 추천의 "이유" 문장
-    tripPicks: true      // 장보기 계획 결과의 "추천 시장" 고르기와 이유 (끄면 규칙 추천만)
+    tripPicks: true,     // 장보기 계획 결과의 "추천 시장" 고르기와 이유 (끄면 규칙 추천만)
+    shopChat: true       // "장보기 물어보기" 대화창에 직접 쓴 질문의 답 (끄면 규칙 대화만)
   },
 
   // 사용자가 쓰는 "한 줄 사정" 최대 글자 수
@@ -44,5 +45,10 @@ window.GYUL_AI_CONFIG = {
   maxTripTitleLength: 22,
   maxTripWhyLength: 90,
   maxTripWhySentences: 2,
-  maxTripTipLength: 45
+  maxTripTipLength: 45,
+
+  // 장보기 물어보기 답 = 제목 한 줄 → 근거 두 문장 → 꿀팁 한 줄. 최대 글자 수 (넘으면 규칙으로 답해요)
+  maxChatTitleLength: 24,
+  maxChatBodyLength: 100,
+  maxChatTipLength: 45
 };

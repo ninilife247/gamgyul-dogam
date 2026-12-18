@@ -44,14 +44,14 @@
       <button class="bigb" data-jump="market"><img class="spot-icon" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48"><div><b>지금 사러 갈래요</b><small>가까운 시장 찾기</small></div><span aria-hidden="true">→</span></button>
       <button class="bigb" data-jump="varieties"><img class="spot-icon" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48"><div><b>귤 구경할래요</b><small>전체 도감 보기</small></div><span aria-hidden="true">→</span></button>
     </div>
-    <div class="more-btns"><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
+    <div class="more-btns"><button class="chip" data-chatgo="1">장보기 물어보기</button><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
     <section class="card trip-promo" aria-labelledby="tripPromoTitle">
       <div class="trip-promo-text">
         <p class="trip-promo-kicker">새 기능</p>
         <h2 id="tripPromoTitle">여행 날짜로 장보기 계획</h2>
         <p>도착하는 날과 머무는 곳을 고르면, 날마다 열리는 시장과 그때 살 귤을 알려 드려요.</p>
         <ol class="trip-promo-steps"><li>질문 4개에 버튼으로 답해요</li><li>날짜별 장날과 추천 시장을 받아요</li><li>결과를 복사해 친구에게 보내요</li></ol>
-        <button class="go" data-tripgo="1">장보기 계획 세우기 →</button>
+        <div class="lp-actions"><button class="go" data-tripgo="1">장보기 계획 세우기 →</button><button class="chip" data-chatgo="1">물어보며 찾기</button></div>
       </div>
       <div class="trip-promo-shots">
         <figure><img src="images/screens/trip-input.webp" alt="입력 화면: 도착하는 날을 고르는 첫 번째 질문" width="585" height="964" loading="lazy"><figcaption>입력 화면</figcaption></figure>
@@ -136,10 +136,16 @@
 
 
 
+<div id="authGate" class="auth-gate" hidden></div>
 <script src="config.js"></script>
 <script src="scripts/ai-client.js"></script>
 <script src="data/trip-markets.js"></script>
 <script src="data/trip-guide.js"></script>
+<script src="data/chat-shopping.js"></script>
+<script src="data/farms.js"></script>
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
+<script src="scripts/gyul-db.js"></script>
 <script>
 const MN=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 const SEASON_ICON=['','','','','','','','','','','',''];
@@ -202,11 +208,152 @@ const M=[
 ]}];
 const KEY='gyul-v1';
 let S={sel:new Date().getMonth()+1,sort:'ov',view:'month',tab:'home',mine:{},custom:[],buys:[],cmp:[],w:{sw:3,so:1,ar:2}};
-try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){S.mine=r.mine||{};S.custom=r.custom||[];S.buys=r.buys||[];if(r.w)S.w=Object.assign(S.w,r.w)}}catch(e){}
+/* 예전에는 여기서 브라우저(gyul-v1)의 기록을 불러왔어요. 2026-12-18부터 기록은 로그인했을 때만 서버에 저장해요(아래 AUTH). */
 const legacyIds={"시설에서 재배하는 온주밀감. 가온 시기 등에 따라 출하와 맛이 달라져요.": "house", "극조생 온주밀감으로 이른 시기에 수확해요. 단맛이 좋은 경우도 있으며 산미는 수확 시기와 재배에 따라 달라요.": "yura", "가을부터 겨울까지 만나는 노지 온주밀감. 품종과 수확 시기에 따라 맛이 달라요.": "bt", "황금향(베니마돈나). 과육이 부드럽고 과즙이 풍부하며 껍질을 벗기기는 다소 어려워요.": "hgh", "천혜향(세토카). 향이 풍부하고 껍질이 얇으며 과즙이 많아요.": "chh", "레드향(감평). 붉은빛과 씹히는 과육이 특징이에요.": "red", "한라봉(부지화). 돌출된 꼭지가 특징이며 저장 중 산미가 줄 수 있어요.": "hal", "카라향(남진해). 늦봄에 수확하는 만감류로 향이 특징이에요.": "kara", "온주밀감과 오렌지의 교잡종으로 과즙이 풍부해요.": "chung", "껍질째 먹는 작은 감귤류. 깨끗이 씻고 씨를 주의하세요.": "kum", "덜 익은 온주밀감. 제주 출하 기간은 8월 1일~9월 15일이며 청귤이라는 재래종과 달라요.": "cheong"};
 for(const [old,id] of Object.entries(legacyIds)){if(S.mine[old]){S.mine[id]={...S.mine[old],...S.mine[id]};delete S.mine[old]}for(const b of S.buys){if(b.v===old)b.v=id}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({mine:S.mine,custom:S.custom,buys:S.buys,w:S.w}))}catch(e){alert('저장 공간이 부족하거나 브라우저 저장이 제한되어 기록을 저장하지 못했어요.')}};
 if(S.mine.set){if(!S.mine.chh)S.mine.chh=S.mine.set;delete S.mine.set;} S.buys.forEach(b=>{if(b.v==='set'){b.v='chh';b.vn='천혜향 (세토카)'}});
+/* ── 로그인하고 쓰기 / 로그인 없이 쓰기 (2026-12-18) ──
+   로그인 없이 쓰면 기록을 어디에도 저장하지 않아요(새로고침하거나 화면을 닫으면 사라져요).
+   예전 브라우저 기록(gyul-v1)은 지우지 않지만 읽지도 않아요.
+   로그인하고 쓰면 테스트 서버(tools/gyul-server.cjs)의 /api/records 에 저장해요. 사진은 올리지 않아요.
+   데이터 구조: docs/기능_로그인기록.md */
+const AUTH={mode:'',user:'',role:'',server:false,recs:[],view:'choose',msg:'',open:'',filter:'all',busy:false};
+const save=()=>{if(AUTH.mode==='user')authSyncSoon();};
+function apiCall(method,url,body){if(window.GYUL_DB&&GYUL_DB.on)return GYUL_DB.call(method,url,body);const o={method,credentials:'same-origin'};if(method!=='GET'){o.headers={'Content-Type':'application/json','X-Gyul':'1'};o.body=JSON.stringify(body||{});}
+ return fetch(url,o).then(r=>r.json().catch(()=>({ok:false})).then(j=>Object.assign({},j,{status:r.status})));}
+const REC_KEY=/^[A-Za-z0-9_-]{1,40}$/;
+const nt=(s,n)=>String(s==null?'':s).replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,n);
+function recKey(r){const d=r.data||{};return r.type==='taste'?'taste:'+d.varietyId:(r.type==='buy'||r.type==='custom')?r.type+':'+d.ref:'';}
+/* 서버 기록 → 화면 상태(별점·구매 기록·직접 추가한 품종) */
+function applyRecs(){const mine={},buys=[],custom=[];
+ for(const r of AUTH.recs){const d=r.data;
+  if(r.type==='taste')mine[d.varietyId]={r:d.stars||0,t:!!d.tried,m:d.memo||''};
+  else if(r.type==='buy')buys.push({id:d.ref,v:d.varietyId,vn:d.varietyName,d:d.date,price:d.price,kg:d.kg,shop:d.shop,memo:d.memo});
+  else if(r.type==='custom')custom.push({id:d.ref,n:d.name,a:d.months});}
+ S.mine=mine;S.buys=buys;S.custom=custom;}
+/* 화면 상태 → 서버에 있어야 할 기록 */
+function authWanted(){const W=new Map();
+ for(const [id,m] of Object.entries(S.mine)){if(!m||!(m.r||m.t||nt(m.m,200))||!REC_KEY.test(id))continue;
+  W.set('taste:'+id,{type:'taste',data:{varietyId:id,stars:m.r||0,tried:!!m.t,memo:nt(m.m,200)}});}
+ for(const b of S.buys)if(REC_KEY.test(b.id)&&REC_KEY.test(b.v))W.set('buy:'+b.id,{type:'buy',data:{ref:b.id,varietyId:b.v,varietyName:nt(b.vn,60),date:b.d,price:b.price,kg:b.kg||0,shop:nt(b.shop,40),memo:nt(b.memo,200)}});
+ for(const c of S.custom)if(REC_KEY.test(c.id))W.set('custom:'+c.id,{type:'custom',data:{ref:c.id,name:nt(c.n,30),months:[+c.a[0],+c.a[1]]}});
+ return W;}
+let authT=0,authRun=false,authAgain=false;
+function authSyncSoon(){clearTimeout(authT);authT=setTimeout(authSync,300);}
+async function authSync(){if(AUTH.mode!=='user')return;if(authRun){authAgain=true;return}authRun=true;let bad=0,gone=false;
+ try{const W=authWanted(),have=new Map();for(const r of AUTH.recs){const k=recKey(r);if(k)have.set(k,r)}
+  for(const [k,w] of W){const r=have.get(k);let j=null;
+   if(!r){j=await apiCall('POST','/api/records',w);if(j.ok)AUTH.recs.push(j.record);}
+   else if(JSON.stringify(r.data)!==JSON.stringify(w.data)){j=await apiCall('PUT','/api/records/'+r.id,w);if(j.ok)Object.assign(r,j.record);}
+   if(j&&!j.ok){bad++;if(j.status===401)gone=true;}}
+  for(const [k,r] of have)if(!W.has(k)){const j=await apiCall('DELETE','/api/records/'+r.id);if(j.ok||j.status===404)AUTH.recs=AUTH.recs.filter(x=>x!==r);else{bad++;if(j.status===401)gone=true;}}
+ }catch(e){bad++}
+ AUTH.msg=gone?'로그인이 끝났어요. 로그아웃한 뒤 다시 로그인해 주세요.':bad?'서버에 저장하지 못한 기록이 있어요. 인터넷 연결이나 서버 상태를 확인해 주세요.':'';
+ authRun=false;drawRecs();if(authAgain){authAgain=false;authSync();}}
+/* 내 기록 목록 */
+const REC_T={taste:'맛 기록',buy:'구매 기록',custom:'직접 추가한 품종',quiz:'추천 기록',trip:'장보기 계획',fav:'찜'};
+const REC_F=[['all','전체'],['taste','맛 기록'],['buy','구매 기록'],['plan','추천·계획'],['fav','찜']];
+const FAV_T={variety:'품종',market:'시장',farm:'체험 농장'};
+function recVName(id){const v=byId(id);return v?v.n.split(' (')[0]:id}
+function recWhen(iso){const d=new Date(iso);return isNaN(d)?'':d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate()+'. '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function recTripLabel(d){const T=window.GYUL_TRIP,N=TRIP_NIGHTS.find(k=>k[0]===d.nights);return tLabel(tDate(d.start))+' 도착 · '+(N?N[1]:'')+' · '+(T&&T.STAYS[d.stay]?(d.stay==='all'?'제주 전체':T.STAYS[d.stay].label):'')}
+function recTitle(r){const d=r.data;switch(r.type){
+ case 'taste':return recVName(d.varietyId)+(d.stars?' '+starTxt(d.stars):'')+(d.tried?' · 먹어봤어요':'');
+ case 'buy':return (d.varietyName||'').split(' (')[0]+' · '+d.price.toLocaleString('ko-KR')+'원 · '+d.date;
+ case 'custom':return d.name;
+ case 'quiz':return MN[d.month-1]+' 추천: '+d.picks.map(recVName).join(', ');
+ case 'trip':return recTripLabel(d);
+ case 'fav':return (FAV_T[d.kind]||'')+' · '+(d.name||d.targetId);}return ''}
+function recRows(r){const d=r.data,T=window.GYUL_TRIP,L=(a,b)=>[a,b];let rows=[];switch(r.type){
+ case 'taste':rows=[L('품종',recVName(d.varietyId)),L('별점',d.stars?starTxt(d.stars):'없음'),L('먹어봤는지',d.tried?'먹어봤어요':'아직이에요'),L('메모',d.memo||'없음')];break;
+ case 'buy':rows=[L('품종',d.varietyName),L('산 날',d.date),L('가격',d.price.toLocaleString('ko-KR')+'원'),L('무게',d.kg?d.kg+'kg (kg당 '+Math.round(d.price/d.kg).toLocaleString('ko-KR')+'원)':'적지 않았어요'),L('산 곳',d.shop||'적지 않았어요'),L('메모',d.memo||'없음')];break;
+ case 'custom':rows=[L('이름',d.name),L('사는 때',d.months[0]+'월 ~ '+d.months[1]+'월')];break;
+ case 'quiz':rows=[L('추천 받은 달',MN[d.month-1]),L('고른 맛',(QT.find(k=>k[0]===d.taste)||['',''])[1]),L('누가 먹나요',d.purposes.map(p=>(QP.find(k=>k[0]===p)||['',''])[1]).join(', ')),L('추천된 귤',d.picks.map((id,i)=>(i+1)+'. '+recVName(id)).join(' / '))];break;
+ case 'trip':{const W=TRIP_WHEN.find(k=>k[0]===d.when),mn=id=>{const m=T&&T.MARKETS.find(x=>x.id===id);return m?m.name:id};
+  rows=[L('여행',recTripLabel(d)),L('사는 때',W?W[1]:'')].concat(d.days.map(x=>L(tLabel(tDate(x.date)),x.markets.length?'오일장: '+x.markets.map(mn).join(', '):'머무는 쪽에 서는 오일장이 없어요')));break;}
+ case 'fav':rows=[L('종류',FAV_T[d.kind]||d.kind),L('이름',d.name||d.targetId)];break;}
+ return rows.concat([L('처음 남긴 때',recWhen(r.createdAt)),L('마지막으로 바뀐 때',recWhen(r.updatedAt))]);}
+function authRecsInner(){const f=AUTH.filter,inF=r=>f==='all'||(f==='plan'?(r.type==='quiz'||r.type==='trip'):f==='taste'?(r.type==='taste'||r.type==='custom'):r.type===f);
+ const L=AUTH.recs.filter(inF).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
+ const chips='<div class="chips" role="group" aria-label="기록 종류">'+REC_F.map(([k,l])=>'<button class="chip" data-recf="'+k+'" aria-pressed="'+(f===k)+'">'+l+' '+AUTH.recs.filter(r=>k==='all'||(k==='plan'?(r.type==='quiz'||r.type==='trip'):k==='taste'?(r.type==='taste'||r.type==='custom'):r.type===k)).length+'</button>').join('')+'</div>';
+ const msg=AUTH.msg?'<p class="auth-msg" role="alert">'+esc(AUTH.msg)+'</p>':'';
+ if(!AUTH.recs.length)return msg+'<div class="empty">아직 저장된 기록이 없어요. 별점을 남기거나 구매 기록·추천·장보기 계획·찜을 남기면 여기에 쌓여요.</div>';
+ return msg+chips+(L.length?'<ul class="card rec-list">'+L.map(r=>{const op=AUTH.open===r.id;
+  return '<li class="rec-row"><div class="rec-head"><div class="rec-t"><span class="mk-badge">'+REC_T[r.type]+'</span><b>'+esc(recTitle(r))+'</b><small>'+recWhen(r.updatedAt)+'</small></div><div class="rec-btns"><button class="chip" data-recopen="'+r.id+'" aria-expanded="'+op+'">'+(op?'닫기':'열기')+'</button><button class="del" data-recdel="'+r.id+'">지우기</button></div></div>'
+   +(op?'<dl class="rec-detail">'+recRows(r).map(([a,b])=>'<dt>'+esc(a)+'</dt><dd>'+esc(b)+'</dd>').join('')+'</dl>':'')+'</li>'}).join('')+'</ul>':'<div class="empty">이 종류의 기록은 아직 없어요.</div>');}
+function drawRecs(){const el=document.getElementById('authRecs');if(el&&S.tab==='records')el.innerHTML=authRecsInner();}
+function authCard(){
+ if(AUTH.mode==='user')return '<div class="card auth-bar"><div><p><b>'+esc(AUTH.user)+'</b> 계정으로 쓰고 있어요. 기록은 '+(window.GYUL_DB&&GYUL_DB.on?'귤도감 서버':'내 컴퓨터 테스트 서버')+'에 저장돼요.</p><p class="tag">다른 사람은 내 기록을 볼 수 없어요. 별점 사진은 서버에 올리지 않아서 새로고침하면 사라져요.</p></div>'+(AUTH.role==='admin'?'<a class="go" href="admin.html">관리자 메뉴</a>':'')+'<button class="chip" data-auth="logout">로그아웃</button></div>'
+  +'<h2 class="h2">저장된 기록</h2><p class="tag">열면 자세히 볼 수 있고, 지우면 서버에서도 지워져요.</p><div id="authRecs">'+authRecsInner()+'</div>';
+ return '<div class="card auth-bar"><div><p><b>로그인 없이 쓰는 중이에요.</b> 별점·구매 기록은 저장되지 않아서 새로고침하거나 화면을 닫으면 사라져요.</p>'
+  +(AUTH.server?'</div><button class="go" data-auth="login">로그인하고 쓰기</button>':'<p class="tag">로그인하고 쓰기는 준비 중이에요. 지금은 내 컴퓨터 테스트 서버에서만 돼요.</p></div>')+'</div>';}
+/* 처음 화면: 고르기 · 로그인 · 가입 */
+function gateHtml(){
+ if(AUTH.view==='choose')return '<div class="card auth-card" role="dialog" aria-modal="true" aria-labelledby="authH"><h2 id="authH" tabindex="-1">귤도감을 어떻게 쓸까요?</h2><div class="auth-opts">'
+  +'<button class="auth-opt" data-auth="guest"><b>로그인 없이 쓰기</b><span>바로 써요. 별점·구매 기록은 남지 않아요.</span></button>'
+  +'<button class="auth-opt" data-auth="login"><b>로그인하고 쓰기</b><span>별점, 구매 기록, 추천, 찜을 내 계정에 남기고 다시 볼 수 있어요.</span></button></div></div>';
+ const up=AUTH.view==='signup';
+ return '<div class="card auth-card" role="dialog" aria-modal="true" aria-labelledby="authH"><h2 id="authH" tabindex="-1">'+(up?'가입하기':'로그인하기')+'</h2><form id="authForm" class="auth-form" novalidate>'
+  +'<label for="authId">아이디</label><input id="authId" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>'
+  +'<label for="authPw">비밀번호</label><input id="authPw" name="password" type="password" autocomplete="'+(up?'new-password':'current-password')+'" maxlength="64" required>'
+  +(up?'<p class="tag">아이디는 영어 소문자·숫자·밑줄(_)로 4~20자, 비밀번호는 8자 이상이에요. 이름·연락처·이메일은 받지 않아요.</p>':'')
+  +'<p class="auth-msg" id="authMsg" role="alert"></p><button class="go" type="submit">'+(up?'가입하고 시작하기':'로그인')+'</button></form>'
+  +'<div class="chips"><button class="chip" data-auth="'+(up?'login':'signup')+'">'+(up?'이미 가입했어요':'처음이에요, 가입하기')+'</button><button class="chip" data-auth="choose">뒤로</button></div></div>';}
+function showGate(view){AUTH.view=view||'choose';const g=document.getElementById('authGate');if(!g)return;g.innerHTML=gateHtml();g.hidden=false;
+ const f=document.getElementById(AUTH.view==='choose'?'authH':'authId');if(f&&f.focus)f.focus();}
+function hideGate(){const g=document.getElementById('authGate');if(g){g.hidden=true;g.innerHTML='';}}
+async function authEnter(name,role){AUTH.mode='user';AUTH.user=name;AUTH.role=role==='admin'?'admin':'user';AUTH.open='';AUTH.filter='all';try{sessionStorage.removeItem('gyul-mode')}catch(e){}
+ const j=await apiCall('GET','/api/records').catch(()=>({ok:false}));AUTH.recs=j.ok?j.records:[];AUTH.msg=j.ok?'':'저장된 기록을 불러오지 못했어요.';
+ applyRecs();hideGate();render();}
+function authGuest(){AUTH.mode='guest';AUTH.user='';AUTH.recs=[];try{sessionStorage.setItem('gyul-mode','guest')}catch(e){}hideGate();render();}
+async function authLogout(){await apiCall('POST','/api/logout').catch(()=>{});AUTH.mode='';AUTH.user='';AUTH.role='';AUTH.recs=[];AUTH.msg='';S.mine={};S.buys=[];S.custom=[];try{sessionStorage.removeItem('gyul-mode')}catch(e){}render();showGate('choose');}
+async function authSubmit(){const up=AUTH.view==='signup',m=document.getElementById('authMsg');
+ const u=document.getElementById('authId').value.trim().toLowerCase(),p=document.getElementById('authPw').value;
+ if(!u||!p){m.textContent='아이디와 비밀번호를 넣어 주세요.';return}
+ if(AUTH.busy)return;AUTH.busy=true;m.textContent=up?'가입하는 중이에요.':'로그인하는 중이에요.';
+ const j=await apiCall('POST',up?'/api/signup':'/api/login',{username:u,password:p}).catch(()=>({ok:false,error:'서버에 연결하지 못했어요.'}));
+ AUTH.busy=false;if(!j.ok||!j.user){m.textContent=j.error||'잠시 뒤에 다시 해 주세요.';return}
+ await authEnter(j.user.username,j.user.role);}
+/* 추천·장보기 계획 남기기, 찜 */
+function recSaveBtn(k){return AUTH.mode==='user'?'<button class="chip" data-recsave="'+k+'">'+(k==='quiz'?'이 추천 내 기록에 남기기':'이 계획 내 기록에 남기기')+'</button>':''}
+function recQuizData(){return {month:S.sel,taste:quiz.t,purposes:quiz.p.slice(0,3),picks:quizPick().map(v=>v.id).slice(0,6)}}
+function recTripData(){const T=window.GYUL_TRIP,areas=T.STAYS[trip.stay].areas;
+ return {start:trip.start,nights:trip.nights,stay:trip.stay,when:trip.when||'any',days:tripDays().map(d=>({date:tStr(d),markets:T.MARKETS.filter(m=>m.type==='oil'&&areas.includes(m.area)&&T.isOpen(m,d)).map(m=>m.id)}))}}
+const favOf=(kind,id)=>AUTH.recs.find(r=>r.type==='fav'&&r.data.kind===kind&&r.data.targetId===id);
+function favBtn(kind,id,name){if(AUTH.mode!=='user')return '';const on=!!favOf(kind,id);
+ return '<button class="chip fav" data-fav="'+kind+'" data-favid="'+esc(id)+'" data-favname="'+esc(name||'')+'" aria-pressed="'+on+'">'+(on?'찜했어요':'찜하기')+'</button>'}
+async function favToggle(b){const kind=b.dataset.fav,id=b.dataset.favid,r=favOf(kind,id);b.disabled=true;
+ const j=await(r?apiCall('DELETE','/api/records/'+r.id):apiCall('POST','/api/records',{type:'fav',data:{kind,targetId:id,name:b.dataset.favname}})).catch(()=>({ok:false}));
+ b.disabled=false;if(!j.ok&&!(r&&j.status===404)){b.textContent='저장하지 못했어요';return}
+ if(r)AUTH.recs=AUTH.recs.filter(x=>x!==r);else AUTH.recs.push(j.record);
+ document.querySelectorAll('[data-fav]').forEach(x=>{if(x.dataset.fav===kind&&x.dataset.favid===id){x.setAttribute('aria-pressed',String(!r));x.textContent=r?'찜하기':'찜했어요'}});}
+function recDelete(id){const r=AUTH.recs.find(x=>x.id===id);if(!r||!confirm('이 기록을 지울까요? 지우면 되돌릴 수 없어요.'))return;
+ apiCall('DELETE','/api/records/'+id).then(j=>{if(!j.ok&&j.status!==404)throw 0;AUTH.recs=AUTH.recs.filter(x=>x!==r);if(AUTH.open===id)AUTH.open='';
+  const d=r.data;if(r.type==='taste')delete S.mine[d.varietyId];if(r.type==='buy')S.buys=S.buys.filter(b=>b.id!==d.ref);if(r.type==='custom')S.custom=S.custom.filter(c=>c.id!==d.ref);
+  AUTH.msg='';renderRecords();const h=document.getElementById('authRecs');if(h&&h.focus){h.setAttribute('tabindex','-1');h.focus();}})
+ .catch(()=>{AUTH.msg='지우지 못했어요. 인터넷 연결이나 서버 상태를 확인해 주세요.';drawRecs();});}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.auth==='guest')authGuest();else if(d.auth==='login'||d.auth==='signup'||d.auth==='choose')showGate(d.auth);else if(d.auth==='logout')authLogout();
+ else if(d.recsave&&AUTH.mode==='user'){const data=d.recsave==='quiz'?recQuizData():recTripData();b.disabled=true;b.textContent='남기는 중이에요';
+  apiCall('POST','/api/records',{type:d.recsave,data}).then(j=>{if(!j.ok)throw 0;AUTH.recs.push(j.record);b.textContent='내 기록에 남겼어요';}).catch(()=>{b.disabled=false;b.textContent='남기지 못했어요. 다시 누르기';});}
+ else if(d.fav)favToggle(b);
+ else if(d.recopen){AUTH.open=AUTH.open===d.recopen?'':d.recopen;drawRecs();const n=document.querySelector&&document.querySelector('[data-recopen="'+d.recopen+'"]');if(n&&n.focus)n.focus();}
+ else if(d.recdel)recDelete(d.recdel);
+ else if(d.recf){AUTH.filter=d.recf;drawRecs();}});
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='authForm'){e.preventDefault();authSubmit();}});
+function initAuth(){
+ if(typeof fetch!=='function'||!/^https?:$/.test((typeof location!=='undefined'&&location.protocol)||'')){AUTH.mode='guest';return}
+ AUTH.mode='guest';// 서버 답을 받기 전까지는 저장하지 않아요
+ apiCall('GET','/api/me').then(j=>{
+  if(j.ok&&j.user){AUTH.server=true;return authEnter(j.user.username,j.user.role)}
+  if(j.ok&&'user' in j){AUTH.server=true;let g='';try{g=sessionStorage.getItem('gyul-mode')}catch(e){}
+   if(g==='guest'){if(S.tab==='records')renderRecords();return}
+   AUTH.mode='';showGate('choose');}
+  /* 서버가 없는 곳(GitHub Pages 등)에서는 로그인 없이 써요 */
+ }).catch(()=>{});}
+initAuth();
+/* Supabase에 관리자가 고친 체험 농장·시장 목록이 있으면 그걸로 다시 그려요. */
+if(window.GYUL_DB&&GYUL_DB.on)GYUL_DB.applyService().then(c=>{if(c)render()}).catch(()=>{});
 const NOW=new Date().getMonth()+1;
 const inR=(m,r)=>!r[0]?false:r[0]<=r[1]?m>=r[0]&&m<=r[1]:m>=r[0]||m<=r[1];
 const subs=v=>V.filter(x=>x.sub===v.id);
@@ -281,7 +428,7 @@ function card(v){
   return `<div class="card">${fruitArt(v)}<div class="top"><div><h3 class="nm">${esc(v.n.split(' (')[0])}</h3>${altHtml(v)}<div class="tag">${GRPN[GKEYS[grpIdx(v)]]||GL[v.g]||v.g}</div>${v.custom||!buyRange(v)?'<div class="tag">'+buyLabel(v)+'</div>':'<div class="when"><span><b>구매 가능</b> '+buyLabel(v)+'</span><span><b>추천 시기</b> '+peakLabel(v)+'</span></div>'}</div>
   <span class="badge ${pk?'peak':''}">${!buyRange(v)?'판매 시기 미확인':pk?'구매 추천':av?'구매 가능 예상':'일반 판매 시기 아님'}</span></div>
   ${oneLine(v.id)}${yearNote(v)}<p class="desc">${esc(v.d)}</p>${subList(v)}${tasteSummary(v)}${detail(v)}${m.img?`<div class='picw'><img class='pic' src='${m.img}' alt='${esc(v.n)} 내 사진'><button class='del' data-rmimg='${v.id}'>사진 삭제</button></div>`:''}${v.custom?'':`<div class="card-act"><button class="chip" data-qshop="${v.id}">이 귤 어디서 팔까요?</button><button class="chip" data-cmp="${v.id}" aria-pressed="${S.cmp.includes(v.id)}">${S.cmp.includes(v.id)?'담았어요':'비교에 담기'}</button></div>`}<div class="strip">${strip}</div>${v.custom||!buyRange(v)?'':'<div class="strip-key"><i class="k a"></i>구매 가능<i class="k p"></i>추천 시기<span class="now-st">'+S.sel+'월: '+(monthStatus(v,S.sel)||'일반 판매 시기 아님')+'</span></div>'}
-  <div class="mine"><div class="stars">${stars}</div><label><input type="checkbox" data-tried="${v.id}" ${m.t?'checked':''}> 먹어봤어요</label>
+  <div class="mine"><div class="stars">${stars}</div><label><input type="checkbox" data-tried="${v.id}" ${m.t?'checked':''}> 먹어봤어요</label>${favBtn('variety',v.id,v.n.split(' (')[0])}
   <details class="mine-more"${(m.m||S.cmp.includes(v.id))?' open':''}><summary>메모 · 비교 · 사진</summary><input type="text" data-memo="${v.id}" placeholder="내 메모 (산지, 가격, 맛 느낌…)" aria-label="메모" value="${esc(m.m||'')}"><button class='cmpb' data-cmp='${v.id}' aria-pressed='${S.cmp.includes(v.id)}'>비교</button><label class='cmpb'>사진<input type='file' accept='image/*' data-photo='${v.id}' hidden></label>${v.custom?`<button class="del" data-del="${v.id}">삭제</button>`:''}</details></div></div>`;
 }
 const METHOD_IMG=[[/^노지/,'bt'],[/^비가림/,'bigarim'],[/^하우스/,'house'],[/^타이벡/,'tyvek']];
@@ -367,7 +514,7 @@ function requestQuizReasons(L){if(typeof GyulAI==='undefined'||!GyulAI.isOn('qui
 function renderQuiz(){const el=document.getElementById('quiz');if(!el)return;
  const btn=(k,key,l)=>'<button class="chip" data-q'+key+'="'+k[0]+'" aria-pressed="'+(key==='p'?quiz.p.includes(k[0]):quiz[key]===k[0])+'">'+k[1]+'</button>';
  let out='<div class="quiz"><p class="tag">두 가지만 골라 보세요. '+MN[S.sel-1]+' 기준으로 추천해 드려요.</p><div class="q-row"><b>1. 어떤 맛이 좋아요?</b><div class="chips">'+QT.map(k=>btn(k,'t')).join('')+'</div></div><div class="q-row"><b>2. 누가 먹을 거예요? <small>(여러 개 골라도 돼요)</small></b><div class="chips">'+QP.map(k=>btn(k,'p')).join('')+'</div></div>'+(typeof GyulAI!=='undefined'&&GyulAI.isOn('quizReasons')?'<label class="q-row q-note"><b>3. 더 알려 주실 게 있나요? <small>(안 써도 돼요)</small></b><input id="quizNote" type="text" maxlength="'+((window.GYUL_AI_CONFIG||{}).noteMaxLength||60)+'" placeholder="예: 아이도 먹을 거예요, 신 건 싫어요" value="'+esc(quiz.note||'')+'"><small>쓴 내용은 추천 이유를 만들 때 AI에게 전달돼요.</small></label>':'');
- if(quiz.t&&quiz.p.length){const L=quizPick();out+=L.length?'<div class="q-result"><div class="q-top"><b>이 귤들이 잘 맞을 거예요</b><button class="chip" data-qreset="1">↺ 다시 고르기</button></div>'+(typeof GyulAI!=='undefined'&&GyulAI.isOn('quizReasons')?'<p class="q-ai-loading" role="status" hidden><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>AI가 추천 이유를 쓰고 있어요. 잠시만 기다려 주세요.</p>':'')+L.map((v,i)=>{const al=altTxt(v);return '<div class="q-item"><img src="'+(IMG_FILES[v.id]||'')+'" alt="'+esc(v.n.split(' (')[0])+' 일러스트" loading="lazy"><div><strong>'+(i+1)+'. '+esc(v.n.split(' (')[0])+'</strong>'+oneLine(v.id)+'<small class="q-why" data-why="'+v.id+'">'+quizWhy(v)+'</small>'+(al?'<small class="q-alias">가게에서는 이렇게도 불러요: '+esc(al)+'</small>':'')+'<div class="q-btns"><button class="chip" data-openfruit="'+v.id+'">자세히 보기</button><button class="chip" data-qshop="'+v.id+'">이 귤 파는 곳</button></div></div></div>'}).join('')+'<button class="qcmp" data-qcmp="'+L.map(v=>v.id).join(',')+'">고르기 어려워요, 비교할래요</button><small>맛 점수는 참고용이에요. 같은 귤도 농가마다 달라요.</small><small class="q-ai-tag" hidden>추천 이유는 AI가 귤도감 정보를 바탕으로 쓴 거예요. 맛은 농가와 시기마다 달라요.</small></div>':'<div class="q-result"><b>'+MN[S.sel-1]+'에는 조건에 맞는 대표 귤이 없어요.</b><small>위의 월 선택을 바꿔 보세요.</small></div>';}
+ if(quiz.t&&quiz.p.length){const L=quizPick();out+=L.length?'<div class="q-result"><div class="q-top"><b>이 귤들이 잘 맞을 거예요</b><button class="chip" data-qreset="1">↺ 다시 고르기</button></div>'+(typeof GyulAI!=='undefined'&&GyulAI.isOn('quizReasons')?'<p class="q-ai-loading" role="status" hidden><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>AI가 추천 이유를 쓰고 있어요. 잠시만 기다려 주세요.</p>':'')+L.map((v,i)=>{const al=altTxt(v);return '<div class="q-item"><img src="'+(IMG_FILES[v.id]||'')+'" alt="'+esc(v.n.split(' (')[0])+' 일러스트" loading="lazy"><div><strong>'+(i+1)+'. '+esc(v.n.split(' (')[0])+'</strong>'+oneLine(v.id)+'<small class="q-why" data-why="'+v.id+'">'+quizWhy(v)+'</small>'+(al?'<small class="q-alias">가게에서는 이렇게도 불러요: '+esc(al)+'</small>':'')+'<div class="q-btns"><button class="chip" data-openfruit="'+v.id+'">자세히 보기</button><button class="chip" data-qshop="'+v.id+'">이 귤 파는 곳</button></div></div></div>'}).join('')+'<button class="qcmp" data-qcmp="'+L.map(v=>v.id).join(',')+'">고르기 어려워요, 비교할래요</button>'+recSaveBtn('quiz')+'<small>맛 점수는 참고용이에요. 같은 귤도 농가마다 달라요.</small><small class="q-ai-tag" hidden>추천 이유는 AI가 귤도감 정보를 바탕으로 쓴 거예요. 맛은 농가와 시기마다 달라요.</small></div>':'<div class="q-result"><b>'+MN[S.sel-1]+'에는 조건에 맞는 대표 귤이 없어요.</b><small>위의 월 선택을 바꿔 보세요.</small></div>';}
  out+='</div>';el.innerHTML=out;if(quiz.t&&quiz.p.length)requestQuizReasons(quizPick());}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.bigq){const disclosure=document.getElementById('quizDisclosure');disclosure.open=true;const q=document.getElementById('quiz');q.scrollIntoView({behavior:'smooth',block:'start'});q.classList.add('flash');setTimeout(()=>q.classList.remove('flash'),1400);}if(b.dataset.qreset){quiz={t:'',p:[],note:''};renderQuiz();}if(b.dataset.qshop){marketFruit=b.dataset.qshop;jump('market');}if(b.dataset.qcmp){S.cmp=b.dataset.qcmp.split(',');S.view='all';document.getElementById('query').value='';document.getElementById('category').value='';if(typeof save==='function')save();jump('varieties');}if(b.dataset.qt){quiz.t=b.dataset.qt;renderQuiz();}if(b.dataset.qp){const k=b.dataset.qp;quiz.p=quiz.p.includes(k)?quiz.p.filter(x=>x!==k):quiz.p.concat(k);renderQuiz();}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='quizNote'){quiz.note=e.target.value.trim();if(quiz.t&&quiz.p.length)requestQuizReasons(quizPick());}});
@@ -424,6 +571,7 @@ let marketFruit='', userPos=null, geoMsg='';
 const MK_LL={'제주 동문시장':[33.5128,126.5285],'서귀포 매일올레시장':[33.2487,126.5646],'제주시민속오일시장':[33.4817,126.5105],'서귀포향토오일시장':[33.2764,126.6096],'세화오일시장':[33.5228,126.8617],'한림민속오일시장':[33.4150,126.2620],'중문오일시장':[33.2515,126.4220]};
 const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dla=r(b[0]-a[0]),dlo=r(b[1]-a[1]);const h=Math.sin(dla/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dlo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 function renderMarket(){
+ if(chat.on&&window.GYUL_CHAT&&window.GYUL_TRIP){document.getElementById('p-market').innerHTML=renderChat();return;}
  if(trip.on&&window.GYUL_TRIP){document.getElementById('p-market').innerHTML=renderTrip();if(trip.step>=TRIP_Q){const f=tripFresh;tripFresh=false;requestTripPicks(f);}return;}
  const dd=new Date().getDate(), ico=(s)=>s?`<span class="mk-ico" aria-hidden="true">${s}</span>`:'';
  const card=m=>{
@@ -441,7 +589,7 @@ function renderMarket(){
    <div class="mk-actions">
     <a class="mk-btn primary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">${ico('')}네이버 지도로 길 찾기</a>
     <a class="mk-btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">${ico('')}카카오맵으로 길 찾기</a>
-   </div>
+   </div>${favBtn('market',m[0],m[0])}
   </article>`;};
  const fv=marketFruit?byId(marketFruit):null;
  let fruitBox='';
@@ -451,11 +599,37 @@ function renderMarket(){
  let main;
  if(userPos){const sorted=markets.slice().sort((a,b)=>hav(userPos,MK_LL[a[0]]||[0,0])-hav(userPos,MK_LL[b[0]]||[0,0]));main=`<h3 class="mk-sec">가까운 시장 3곳</h3><div class="homegrid">${sorted.slice(0,3).map(card).join('')}</div>${sorted.length>3?`<details class="mk-more"><summary>나머지 시장 보기 (${sorted.length-3}곳)</summary><div class="homegrid">${sorted.slice(3).map(card).join('')}</div></details>`:''}`;}
  else main=[false,true].map(o=>`<h3 class="mk-sec">${o?'오일장 <small>정해진 날에만 열려요</small>':'매일 만나는 시장 <small>언제든 갈 수 있어요</small>'}</h3><div class="homegrid">${markets.filter(m=>!!m[3].length===o).map(card).join('')}</div>`).join('');
- document.getElementById('p-market').innerHTML=`<div class="mk-hero"><div class="mk-hero-t"><h2>어디서 살까요?</h2><p>귤 만나기 좋은 제주 시장 ${markets.length}곳이에요.</p></div><img class="market-spot" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48"></div>${fruitBox}${tripEntry()}${geoBox}${main}
- <p class="tag">정기 장날 기준 · 31일 및 휴장 여부는 방문 전 확인하세요.</p>
+ document.getElementById('p-market').innerHTML=`<div class="mk-hero"><div class="mk-hero-t"><h2>어디서 살까요?</h2><p>귤 만나기 좋은 제주 시장 ${markets.length}곳이에요.</p></div><img class="market-spot" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48"></div>${fruitBox}${tripEntry()}${chatEntry()}${geoBox}${main}
+ <p class="tag">정기 장날 기준 · 31일 및 휴장 여부는 방문 전 확인하세요.</p>${farmBox()}
 <div class="card mk-soon"><div class="mk-soon-top"><h3 class="nm">택배·판매처 연결</h3><span class="badge">준비 중</span></div><p>귤도감은 귤을 직접 팔지 않고 안내만 해요. 앞으로 믿을 수 있는 판매처와 택배 주문을 이어 드릴 계획이에요.</p><p class="tag">아직 주문할 수 없어요. 지금은 위의 시장 안내만 이용할 수 있어요.</p></div>
  <div class="card mk-foot"><button class="chip" data-jump="wiki">${ico('')}판매처 제보하기</button><p>출처: <a href="https://www.data.go.kr/data/15012894/standard.do" target="_blank" rel="noopener">전국전통시장표준데이터</a></p></div>`;}
 
+
+/* 귤 따기 체험 — 농장은 data/farms.js(비짓제주에 소개된 농장, 페이지에 적힌 내용만), 지역 구분은 data/trip-markets.js.
+   페이지에 없는 정보는 "정보 없음"으로 보여 줘요. 예약·판매 연결은 준비 중(비짓제주·지도 링크만). */
+let farmF={stay:'all',kids:false,house:false};
+function farmNow(f,m){return f.months?(inR(m,f.months)?2:0):1}
+function farmBox(){const F=window.GYUL_FARMS,T=window.GYUL_TRIP;if(!F||!T)return '';
+ const m=new Date().getMonth()+1,areas=T.STAYS[farmF.stay].areas;
+ const list=F.FARMS.filter(f=>areas.includes(f.area)&&(!farmF.kids||f.kids)&&(!farmF.house||f.house)).sort((a,b)=>farmNow(b,m)-farmNow(a,m));
+ const NOW=[MN[m-1]+'은 체험 시기가 아니라고 안내돼요',MN[m-1]+'에 되는지는 페이지에 없어요',MN[m-1]+'은 체험 시기라고 안내돼요'];
+ const q=f=>encodeURIComponent(f.name.split(' (')[0]);
+ const card=f=>`<article class="card mk-card"><div class="mk-top"><span class="mk-badge">${esc(T.AREAS[f.area].label)}</span>${f.check?'<span class="trip-check">확인 필요</span>':''}</div><h3 class="nm">${esc(f.name)}</h3>
+  <ul class="mk-info"><li><span>${esc(f.addr)}</span></li><li><span>체험 시기: ${f.season?esc(f.season):'정보 없음'} · ${NOW[farmNow(f,m)]}</span></li><li><span>귤: ${esc(f.fruits)}</span></li><li><span>${f.kids?'아이·가족과 함께하기 좋다고 소개돼요':'아이 동반 정보 없음'} · ${f.house?'비가림 하우스 체험이 있다고 소개돼요':'하우스 체험 정보 없음'}</span></li></ul>
+  ${f.check?`<p class="tag">${esc(f.check)}</p>`:''}
+  <div class="mk-actions"><a class="mk-btn primary" target="_blank" rel="noopener" href="${esc(f.src)}">비짓제주에서 자세히 보기</a><a class="mk-btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q(f)}">네이버 지도로 길 찾기</a></div>${favBtn('farm',f.id,f.name)}</article>`;
+ const stays=Object.keys(T.STAYS).map(k=>`<button class="chip" data-farmstay="${k}" aria-pressed="${farmF.stay===k}">${k==='all'?'제주 전체':esc(T.STAYS[k].label)}</button>`).join('');
+ const opts=[['kids','아이·가족 소개 있음'],['house','하우스 체험 있음']].map(([k,l])=>`<button class="chip" data-farmopt="${k}" aria-pressed="${!!farmF[k]}">${l}</button>`).join('');
+ return `<section id="farmSec" aria-labelledby="farmH"><h3 class="mk-sec" id="farmH" tabindex="-1">귤 따기 체험 <small>시장 말고, 밭에서 직접 따서 사기</small></h3>
+  <div class="mk-geo"><p>${esc(F.NOTE)} 페이지에 없는 내용은 "정보 없음"으로 적었어요.</p><small>${esc(F.CHECK)} ${esc(F.BOOK)}</small></div>
+  <div class="chips" role="group" aria-label="머무는 곳">${stays}</div><div class="chips" role="group" aria-label="체험 조건">${opts}</div>
+  ${list.length?`<div class="homegrid">${list.map(card).join('')}</div>`:`<div class="card"><p>조건에 맞는 농장이 귤도감 자료에 없어요. 없는 농장을 지어내지 않을게요.</p><button class="chip" data-farmclear="1">조건 풀기</button></div>`}
+  <p class="tag">출처: ${esc(F.SOURCE)}. 귤도감이 고른 몇 곳이라 제주의 체험 농장 전체가 아니에요.</p></section>`;}
+function farmRe(sel){renderMarket();if(typeof document.querySelector!=='function')return;const n=document.querySelector(sel)||document.getElementById('farmH');if(n&&n.focus)n.focus({preventScroll:true});}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.farmstay){farmF.stay=d.farmstay;farmRe('[data-farmstay="'+d.farmstay+'"]');}
+ else if(d.farmopt){farmF[d.farmopt]=!farmF[d.farmopt];farmRe('[data-farmopt="'+d.farmopt+'"]');}
+ else if(d.farmclear){farmF={stay:'all',kids:false,house:false};farmRe('#farmH');}});
 
 /* 여행 장보기 계획: 질문 4개(도착일·머무는 기간·머무는 곳·사는 때) → 날짜별 장보기. 데이터는 data/trip-markets.js */
 const TRIP0={on:false,step:0,start:'',nights:-1,stay:'',when:''};
@@ -586,7 +760,7 @@ function tripResult(T){
  const S2=T.STAYS[trip.stay].label, N=TRIP_NIGHTS.find(k=>k[0]===trip.nights)[1];
  const R=tripRank(T), aiOn=typeof GyulAI!=='undefined'&&GyulAI.isOn('tripPicks')&&R.length>0, none=!R.length;
  const acts=none?'<button class="chip" data-tnav="edit">입력 바꾸기</button><button class="chip" data-tnav="close">닫기</button>'
-  :'<button class="go" data-tnav="copy">결과 복사하기</button><button class="chip" data-tnav="again">↻ 다시 받기</button><button class="chip" data-tnav="edit">입력 바꾸기</button><button class="chip" data-tnav="close">닫기</button>';
+  :'<button class="go" data-tnav="copy">결과 복사하기</button><button class="chip" data-tnav="again">↻ 다시 받기</button><button class="chip" data-tnav="edit">입력 바꾸기</button><button class="chip" data-tnav="close">닫기</button>'+recSaveBtn('trip');
  const top='<section class="card trip trip-res"><h3 class="nm" id="tripQ" tabindex="-1">'+(none?'장보기 계획을 찾아봤어요':'장보기 계획이 나왔어요')+'</h3><p class="trip-sum">'+tLabel(days[0])+(last?' ~ '+tLabel(days[last]):'')+' · '+N+' · '+esc(S2)+'</p><div class="trip-acts">'+acts+'</div><p class="trip-msg" id="tripMsg" role="status" aria-live="polite">'+esc(tripNote)+'</p><div class="trip-copy" id="tripCopyBox" hidden><label for="tripCopyText" class="tag">친구에게 보낼 글</label><textarea id="tripCopyText" rows="8" readonly></textarea></div></section>';
  tripNote='';
  if(none){tripShown={src:'rule',items:[]};
@@ -603,8 +777,8 @@ function tripResult(T){
 }
 function tripGo(){renderMarket();window.scrollTo(0,0);const h=document.getElementById('tripQ');if(h&&h.focus)h.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.tripgo){trip=Object.assign({},TRIP0,{on:true});marketFruit='';jump('market');return;}
- if(b.dataset.trip==='start'){trip=Object.assign({},TRIP0,{on:true});tripGo();return;}
+ if(b.dataset.tripgo){trip=Object.assign({},TRIP0,{on:true});chat.on=false;marketFruit='';jump('market');return;}
+ if(b.dataset.trip==='start'){trip=Object.assign({},TRIP0,{on:true});chat.on=false;tripGo();return;}
  if(b.dataset.tq){const k=b.dataset.tq,v=b.dataset.tv;trip[k]=k==='nights'?+v:v;renderMarket();if(document.querySelector){const n=document.querySelector('[data-tq="'+k+'"][data-tv="'+v+'"]');if(n)n.focus();}return;}
  if(b.dataset.tnav){const a=b.dataset.tnav;
   if(a==='next'){if(!tripAnswered(trip.step))return;trip.step++;}
@@ -619,11 +793,161 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   tripGo();}
 });
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='tripDate'&&e.target.value){trip.start=e.target.value;renderMarket();}});
+/* 장보기 물어보기(챗봇): 인사 → 질문 받기 → 빠진 조건 버튼으로 되묻기 → 저장된 자료로 답하기.
+   API 키·외부 정보 없이 data/chat-shopping.js(말 → 조건, 자료 밖 질문 문구)와
+   data/trip-markets.js·trip-guide.js(답의 재료), 장보기 점수 규칙(tripRank)만 써요. 문서: docs/기능_장보기챗봇.md */
+const CHAT0={on:false,log:[],slots:{},ask:''};
+let chat=JSON.parse(JSON.stringify(CHAT0));
+const chatFill=(tpl,o)=>tpl.replace(/\{([^}]+)\}/g,(_,k)=>o[k]!=null?o[k]:'');
+function chatToday(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function chatHas(t,words){return words.some(w=>t.includes(w))}
+function chatBot(html,opts){chat.log.push({who:'bot',html,opts:opts||[]})}
+function chatMe(text){chat.log.push({who:'me',html:esc(text)})}
+function chatQuick(){return window.GYUL_CHAT.QUICK.map(q=>({k:'cq',v:q.id,label:q.label}))}
+function chatOpen(){chat=JSON.parse(JSON.stringify(CHAT0));chat.on=true;trip.on=false;chatBot(window.GYUL_CHAT.GREETING.map(esc).join('<br>'),chatQuick());}
+/* 사용자가 쓴 말에서 조건(도착일·기간·머무는 곳·사는 때)을 찾아요. 못 찾은 조건은 오늘 · 하루 · 제주 전체로 봐요(되묻지 않아요). */
+function chatParse(text){const C=window.GYUL_CHAT,T=window.GYUL_TRIP,got={},notes=[],t0=chatToday();let rest=' '+text.replace(/\s+/g,' ')+' ';
+ for(const k of ['last','during','any']){const w=C.WHEN_WORDS[k].find(x=>rest.includes(x));if(w){got.when=k;rest=rest.split(w).join(' ');break;}}
+ let m=rest.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/)||rest.match(/(\d{1,2})\s*\/\s*(\d{1,2})/),d=null;
+ const ok=(y,mo,da)=>{const x=new Date(y,mo,da);return x.getMonth()===((mo%12)+12)%12&&x.getDate()===da?x:null};
+ if(m){d=ok(t0.getFullYear(),+m[1]-1,+m[2]);if(d&&d<t0)d=ok(t0.getFullYear()+1,+m[1]-1,+m[2]);}
+ else{const r2=rest.replace(/\d+\s*박\s*\d+\s*일/g,' ').replace(/\d+\s*일\s*(동안|간)/g,' ');m=r2.match(/(\d{1,2})\s*일/);
+  if(m){const da=+m[1];d=ok(t0.getFullYear(),t0.getMonth(),da);if(d&&d<t0)d=ok(t0.getFullYear(),t0.getMonth()+1,da);}}
+ let single=false;
+ if(!d){const w=C.DATE_WORDS.find(x=>chatHas(rest,x.words));if(w){const dw=t0.getDay();
+  const off=w.weekend?(dw===0?0:6-dw):w.nextweek?((8-dw)%7||7):w.offset;d=tAdd(t0,off);single=w.offset!=null;}}
+ if(d)got.start=tStr(d);
+ if(/당일/.test(rest))got.nights=0;
+ else if((m=rest.match(/(\d+)\s*박/))){let n=+m[1];if(n>6){n=6;notes.push(C.REPLY.tooLong);}got.nights=n;}
+ if(single&&got.nights==null&&/열리|열어|열린|서는|장날|열려/.test(rest)&&!/여행|머무|묵/.test(rest))got.nights=0;
+ const hit=[];C.PLACES.forEach(p=>p.words.forEach(w=>{if(rest.includes(w))hit.push({p,len:w.length})}));
+ if(hit.length){hit.sort((a,b)=>b.len-a.len);got.stay=hit[0].p.stay;}
+ if(chat.ask==='stay'&&!got.stay&&/모르|안 정|정하지|아무|전체|상관/.test(rest))got.stay='all';
+ if(chat.ask==='when'&&!got.when&&/모르|상관/.test(rest))got.when='any';
+ if(chat.ask==='nights'&&got.nights==null&&(m=rest.match(/^\s*(\d)\s*$/)))got.nights=Math.min(6,+m[1]);
+ return {got,notes};}
+function chatFaq(f){const G=window.GYUL_TRIP_GUIDE,L=[];
+ if(f.text)L.push({t:f.text,st:f.status});
+ (f.guide||[]).forEach(id=>{const g=G&&G.ITEMS.find(x=>x.id===id);if(g)L.push({t:g.text,st:g.status})});
+ return L.map(x=>'<p>'+esc(x.t)+(x.st?' <span class="trip-check">확인 필요</span>':'')+'</p>').join('');}
+/* 대화 흐름 — 인사 → 질문 받기 → 저장된 정보로 바로 답하기. 되묻지 않고, 계획을 대신 짜지 않아요.
+   직접 쓴 질문: AI가 켜져 있으면 AI(prompts/system-prompt.md 의 shop_chat)에게, AI 답이 없으면 규칙으로 답해요.
+   버튼(질문·고르기): 늘 규칙으로 답해요. 그래서 AI가 없어도 같은 흐름이 버튼으로 돌아가요. */
+const CHAT_NO='저장된 정보에는 없어요';
+let chatTicket=0;
+const chatNoHtml=t=>'<p class="chat-h">'+CHAT_NO+'</p><p>'+esc(t)+'</p>';
+function chatAIOn(){return typeof GyulAI!=='undefined'&&GyulAI.isOn('shopChat')&&typeof GyulAI.shopChat==='function'}
+/* AI 기다림 취소 — 기다리는 말풍선을 지우고, 늦게 온 AI 답은 버려요 */
+function chatDrop(){chatTicket++;chat.log=chat.log.filter(m=>!m.wait);}
+function chatSend(text,set,typed){chatDrop();text=String(text||'').trim().slice(0,120);if(!text)return;chatMe(text);chat.q=text;
+ if(typed&&!chat.ask&&chatAIOn()){chatAsk(text);return;}
+ chatRule(text,set);}
+/* AI에게 보내는 재료 — 저장된 정보만. 형식은 prompts/system-prompt.md 의 shop_chat 구역 */
+function chatFaqText(f){const G=window.GYUL_TRIP_GUIDE,L=[];if(f.text)L.push(f.text);(f.guide||[]).forEach(id=>{const g=G&&G.ITEMS.find(x=>x.id===id);if(g)L.push(g.text+(g.status?' (확인 필요)':''))});return L.join(' ');}
+function buildChatAIInput(q){const T=window.GYUL_TRIP,C=window.GYUL_CHAT,G=window.GYUL_TRIP_GUIDE,t0=chatToday(),days=Array.from({length:14},(_,i)=>tAdd(t0,i));
+ return {question:q,today:tLabel(t0),
+  markets:T.MARKETS.map(m=>({id:m.id,name:m.name,type:m.type==='oil'?'오일장':'매일',areaLabel:T.AREAS[m.area].label,days:m.days,nearAirport:m.near==='airport',dateCheck:(m.check||[]).some(c=>/장날|운영 형태/.test(c)),check:m.check||[]})),
+  stays:Object.keys(T.STAYS).map(k=>({id:k,label:k==='all'?'제주 전체':T.STAYS[k].label,areaLabels:T.STAYS[k].areas.map(a=>T.AREAS[a].label)})),
+  places:C.PLACES.map(p=>({words:p.words,stay:p.stay,status:p.status||'확인됨'})),
+  openDays:days.map(d=>({date:tLabel(d),month:d.getMonth()+1,day:d.getDate(),open:T.MARKETS.filter(m=>m.type==='oil'&&T.isOpen(m,d)).map(m=>m.id)})),
+  guide:G?G.ITEMS.filter(x=>x.kind!=='rule').map(x=>({id:x.id,topic:x.topic,text:x.text,status:x.status||'확인됨'})):[],
+  faq:C.FAQ.map(f=>({id:f.id,words:f.words,answer:chatFaqText(f)})),
+  outOfScope:C.OUT_OF_SCOPE.map(o=>({id:o.id,words:o.words,reply:o.reply})),
+  holidays:C.HOLIDAYS.map(h=>({date:h.date,name:h.name,status:h.status||'확인됨'})),
+  fruits:tripFruits([t0.getMonth()+1]).map(f=>({month:f.m,peak:f.pk.map(v=>v.n.split(' (')[0]),available:f.lt.map(v=>v.n.split(' (')[0])})),
+  notes:T.CHECKS};}
+function chatAsk(text){const t=++chatTicket;let input;
+ try{input=buildChatAIInput(text);}catch(e){chatRule(text,null,'fail');return;}
+ chat.log.push({who:'bot',wait:1,html:'<p>저장된 정보에서 찾고 있어요<span class="q-ai-loading" aria-hidden="true"><i></i><i></i><i></i></span></p>',opts:[{k:'chat',v:'skipai',label:'기다리지 않고 바로 보기'}]});
+ GyulAI.shopChat(input).then(res=>{if(t!==chatTicket||!chat.on)return;chatDrop();
+  if(res)chatBot(chatAIHtml(res),chatQuick());else chatRule(text,null,'fail');
+  if(S.tab==='market')chatGo(true);});}
+function chatAIHtml(r){return '<p class="chat-h">'+esc(r.title)+'</p><p>'+esc(r.body)+'</p>'+(r.tip?'<p class="tag">꿀팁 · '+esc(r.tip)+'</p>':'')
+ +'<small class="q-ai-tag">'+(r.found?'AI가 귤도감에 저장된 정보 안에서 쓴 답이에요. 장날·운영은 방문 전 확인해 주세요.':'AI가 귤도감에 저장된 정보를 찾아보고 쓴 답이에요.')+'</small>';}
+/* 규칙으로 답하기 — 자료 밖 질문 → 자주 묻는 것 → 시장·장날 → 인사 → 모르는 말 */
+function chatRule(text,set,why){const C=window.GYUL_CHAT,low=text.toLowerCase(),n0=chat.log.length;
+ const P=chatParse(text);chat.ask='';
+ (()=>{const x=C.OUT_OF_SCOPE.find(o=>chatHas(low,o.words));
+  if(x){chatBot(chatNoHtml(x.reply),chatQuick());return;}
+  Object.assign(P.got,set||{});
+  const has=Object.keys(P.got).length>0,f=C.FAQ.find(q=>chatHas(low,q.words));
+  if(f){chatBot(chatFaq(f),has?[]:chatQuick());if(!has)return;}
+  if(has||chatHas(text,C.PLAN_WORDS)){Object.assign(chat.slots,P.got);P.notes.forEach(n=>chatBot('<p>'+esc(n)+'</p>'));chatAnswer();return;}
+  if(/^(안녕|하이|반가|hi|hello)/i.test(text)){chatBot('<p>안녕하세요. 여행 날짜와 머무는 곳을 알려 주시면 그때 열리는 시장을 찾아 드려요.</p>',chatQuick());return;}
+  chatBot(chatNoHtml(C.REPLY.unknown),chatQuick());})();
+ if(why&&chat.log[n0])chat.log[n0].html='<p class="tag">'+(why==='skip'?'AI 답을 기다리지 않고 규칙으로 답해요.':'AI 답을 받지 못해서 규칙으로 답해요.')+'</p>'+chat.log[n0].html;}
+/* 저장된 정보로 답하기. 말하지 않은 조건은 오늘 · 하루 · 제주 전체로 보고, 그렇게 봤다고 알려요.
+   시장은 날짜 순서·자료 순서로만 늘어놓아요(추천 순위·일정은 장보기 계획 화면에서). */
+function chatAnswer(){const T=window.GYUL_TRIP,C=window.GYUL_CHAT,s=chat.slots,miss=[];chat.ask='';
+ const start=s.start||(miss.push('오늘'),tStr(chatToday())),nights=s.nights!=null?s.nights:(miss.push('하루'),0),stay=s.stay||(miss.push('제주 전체'),'all');
+ const save=trip;let days=[];trip=Object.assign({},TRIP0,{start,nights,stay,when:s.when||'any'});
+ try{days=tripDays();}finally{trip=save;}
+ const areas=T.STAYS[stay].areas,last=days.length-1,SZ={big:0,mid:1,small:2},ord=(a,b)=>a.priority-b.priority||SZ[a.size]-SZ[b.size];
+ const flag=m=>(m.check||[]).some(c=>/장날|운영 형태/.test(c))?' <span class="trip-check">확인 필요</span>':'';
+ const link=m=>'<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/'+encodeURIComponent(m.name)+'">'+esc(m.name)+'</a>';
+ const cond=tLabel(days[0])+(last?' ~ '+tLabel(days[last]):'')+' · '+TRIP_NIGHTS.find(k=>k[0]===nights)[1]+' · '+(stay==='all'?'제주 전체':T.STAYS[stay].label);
+ const warn=[];let anyOil=false;
+ const rows=days.map((d,i)=>{const oil=T.MARKETS.filter(m=>m.type==='oil'&&areas.includes(m.area)&&T.isOpen(m,d)).sort(ord);if(oil.length)anyOil=true;
+  const h=C.HOLIDAYS.find(x=>x.date===tStr(d));
+  if(h)warn.push(chatFill(C.REPLY.holiday,{날짜:tLabel(d),이름:h.name})+(h.status?' 이 공휴일 날짜도 확인이 필요해요.':''));
+  if(d.getDate()===31)warn.push(chatFill(C.REPLY.day31,{날짜:tLabel(d)}));
+  return '<li><b>'+tLabel(d)+'</b>'+(i===last&&last>0?' <small>돌아가는 날</small>':'')+' — '+(oil.length?oil.map(m=>link(m)+' <small>'+m.days.map(x=>x||10).join('·')+'일장</small>'+flag(m)).join(', '):'머무는 쪽에 서는 오일장이 없어요')+'</li>'});
+ if(tStr(days[last])>C.HOLIDAYS_RANGE[1])warn.push(chatFill(C.REPLY.outRange,{끝:tLabel(tDate(C.HOLIDAYS_RANGE[1]))}));
+ const dailyAll=T.MARKETS.filter(m=>m.type==='daily'&&areas.includes(m.area)).sort(ord),daily=dailyAll.slice(0,3);
+ const ap=s.when==='last'?T.MARKETS.filter(m=>m.near==='airport'&&(m.type==='daily'||T.isOpen(m,days[last]))).sort(ord):[];
+ if(!anyOil&&!daily.length&&!ap.length){
+  const alt=[];if(stay!=='all')alt.push({k:'chat',v:'widen',label:'제주 전체로 보기'});alt.push({k:'chat',v:'pickdate',label:'날짜 고르기'},{k:'chat',v:'other',label:'다른 질문하기'});
+  chatBot(chatNoHtml(chatFill(C.REPLY.noResult,{조건:cond}))+'<p class="tag">머무는 곳을 넓히거나 날짜를 바꾸면 다른 시장이 나올 수 있어요.</p>',alt);return;}
+ const pk=[...new Set(tripFruits([...new Set(days.map(d=>d.getMonth()+1))]).flatMap(x=>x.pk.map(v=>v.n.split(' (')[0])))];
+ let h='<p class="chat-h">'+esc(cond)+' 기준이에요</p>'+(miss.length?'<p class="tag">말하지 않은 조건은 '+miss.join(' · ')+'로 봤어요. 아래 버튼으로 바꿀 수 있어요.</p>':'')
+  +'<p class="chat-h">날짜별 장날</p><ul class="chat-list">'+rows.join('')+'</ul>';
+ if(daily.length)h+='<p>날마다 여는 시장: '+daily.map(m=>link(m)+flag(m)).join(', ')+(dailyAll.length>3?' 외 '+(dailyAll.length-3)+'곳 <small>(사러 가기 탭 소개 순서로 3곳만 보여 드려요)</small>':'')+'</p>';
+ if(ap.length)h+='<p>돌아가는 날 공항 가까운 쪽 시장: '+ap.map(m=>link(m)+flag(m)).join(', ')+'</p>';
+ if(pk.length)h+='<p class="chat-h">이 기간 제철 귤</p><p>'+pk.map(esc).join(', ')+' <small>(구매 시기는 예상이에요)</small></p>';
+ h+=warn.map(w=>'<p class="chat-warn">'+esc(w)+'</p>').join('')+'<p class="tag">'+esc(C.REPLY.sourceNote)+'</p>';
+ chatBot(h,[{k:'chat',v:'pickdate',label:'날짜 고르기'},{k:'chat',v:'picknights',label:'기간 고르기'},{k:'chat',v:'pickstay',label:'머무는 곳 고르기'},{k:'chat',v:'plan',label:'장보기 계획에서 자세히'},{k:'chat',v:'other',label:'다른 질문하기'}]);}
+/* 버튼으로 조건 고르기 — 사용자가 누른 버튼에만 보기를 보여 주고, 고르면 바로 다시 답해요 */
+function chatPick(k){const T=window.GYUL_TRIP;chat.ask=k;let q,opts;
+ if(k==='start'){const t0=chatToday();q='도착하는 날을 골라 주세요.';opts=Array.from({length:7},(_,i)=>{const d=tAdd(t0,i);return {k:'ca',v:tStr(d),label:(i===0?'오늘':(d.getMonth()+1)+'/'+d.getDate())+' ('+WD[d.getDay()]+')'}});}
+ else if(k==='nights'){q='머무는 기간을 골라 주세요.';opts=TRIP_NIGHTS.map(x=>({k:'ca',v:x[0],label:x[1]}));}
+ else {q='머무는 곳을 골라 주세요.';opts=Object.keys(T.STAYS).map(x=>({k:'ca',v:x,label:x==='all'?'제주 전체':T.STAYS[x].label}));}
+ chatBot('<p>'+q+'</p>',opts);}
+function chatEntry(){return window.GYUL_CHAT?'<div class="card trip-entry"><div><h3 class="nm">장보기 물어보기</h3><p>"내일 서귀포에 열리는 시장 있어요?"처럼 물어보면 귤도감에 저장된 시장 정보로 답해 드려요.</p><small class="tag">질문 버튼만 눌러도 돼요 · 저장된 정보 안에서만 답해요</small></div><button class="go" data-chat="start">물어보기 →</button></div>':''}
+function renderChat(){const L=chat.log[chat.log.length-1];
+ const msgs=chat.log.map((m,i)=>'<li class="chat-msg '+(m.who==='me'?'me':'bot')+'"'+(i===chat.log.length-1?' id="chatLast" tabindex="-1"':'')+(m.wait?' role="status"':'')+'><span class="chat-who">'+(m.who==='me'?'나':'귤도감')+'</span><div class="chat-bubble">'+m.html+'</div></li>').join('');
+ const opts=L&&L.who==='bot'&&L.opts.length?'<div class="chat-opts" role="group" aria-label="고를 수 있는 답">'+L.opts.map(o=>'<button class="chip" '+(o.k==='ca'?'data-ca="'+chat.ask+'" data-cv="'+esc(o.v)+'"':'data-'+o.k+'="'+esc(o.v)+'"')+' data-cl="'+esc(o.label)+'">'+esc(o.label)+'</button>').join('')+(chat.ask==='start'?'<label class="trip-other">더 뒤 날짜는 직접 골라 주세요<input type="date" id="chatDate" min="'+tStr(chatToday())+'"></label>':'')+'</div>':'';
+ const ai=chatAIOn();
+ return '<h2 class="visual-heading"><img class="heading-spot" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48">장보기 물어보기</h2>'
+  +'<section class="card chat" aria-label="장보기 물어보기 대화"><ol class="chat-log" role="log" aria-live="polite">'+msgs+'</ol>'+opts
+  +'<form class="chat-form" id="chatForm"><label class="sr-only" for="chatIn">질문 쓰기</label><input id="chatIn" type="text" maxlength="120" autocomplete="off" placeholder="예: 서귀포에 묵는데 내일 열리는 시장 있어요?"><button class="go" type="submit">보내기</button></form>'
+  +'<div class="chat-acts"><button class="chip" data-chat="reset">처음부터</button><button class="chip" data-chat="close">닫기</button></div></section>'
+  +'<p class="tag">귤도감 시장 자료(제주특별자치도 전통시장현황)와 장보기 안내 안에서만 답해요. 저장된 정보에 없는 건 지어내지 않고 없다고 말해요. '
+  +(ai?'직접 쓴 질문은 AI가 저장된 정보 안에서 답하고, 쓴 질문은 AI에게 전달돼요. AI 답을 받지 못하면 규칙으로 답해요. 버튼은 늘 규칙으로 답해요.':'지금은 AI 없이 규칙으로 답해요.')+'</p>';}
+function chatGo(typed,top){renderMarket();if(typeof document.getElementById!=='function')return;const n=document.getElementById('chatLast');if(top)window.scrollTo(0,0);else if(n&&n.scrollIntoView)n.scrollIntoView({block:'start'});const f=document.getElementById(typed?'chatIn':'chatLast');if(f&&f.focus)f.focus({preventScroll:true});}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!window.GYUL_CHAT)return;const d=b.dataset;
+ if(d.chatgo){chatOpen();marketFruit='';jump('market');chatGo(true,true);return;}
+ if(d.chat==='start'){chatOpen();chatGo(true,true);return;}
+ if(!chat.on||!(d.cq||d.ca||d.chat))return;
+ const asked=chat.q;chatDrop();
+ if(d.cq){const q=window.GYUL_CHAT.QUICK.find(x=>x.id===d.cq);if(q)chatSend(q.text,q.set);chatGo();return;}
+ if(d.ca){const k=d.ca;chatMe(d.cl||d.cv);chat.slots[k]=k==='nights'?+d.cv:d.cv;chatAnswer();chatGo();return;}
+ const a=d.chat;
+ if(a==='close'){chat.on=false;renderMarket();window.scrollTo(0,0);return;}
+ if(a==='reset'){chatOpen();chatGo(true,true);return;}
+ if(a==='plan'){const s=chat.slots;trip=Object.assign({},TRIP0,{on:true,step:TRIP_Q,start:s.start||tStr(chatToday()),nights:s.nights!=null?s.nights:0,stay:s.stay||'all',when:s.when||'any'});chat.on=false;tripGo();return;}
+ if(a==='skipai'){if(asked)chatRule(asked,null,'skip');chatGo();return;}
+ chatMe(d.cl||a);
+ if(a==='pickdate')chatPick('start');else if(a==='picknights')chatPick('nights');else if(a==='pickstay')chatPick('stay');
+ else if(a==='widen'){chat.slots.stay='all';chatAnswer();}
+ else if(a==='other'){chat.slots={};chat.ask='';chatBot('<p>또 궁금한 걸 물어봐 주세요.</p>',chatQuick());}
+ chatGo();});
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='chatForm'){e.preventDefault();const i=document.getElementById('chatIn');const v=i?i.value:'';if(i)i.value='';chatSend(v,null,true);chatGo(true);}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='chatDate'&&e.target.value){const v=e.target.value;chatDrop();if(tDate(v)<chatToday()){chatBot('<p>'+esc(window.GYUL_CHAT.REPLY.past)+'</p>',[]);chatPick('start');chatGo();return;}chatMe(tLabel(tDate(v)));chat.slots.start=v;chatAnswer();chatGo();}});
 
 let wikiPhotos=[];
 function renderWiki(){let drafts=[];wikiPhotos=[];try{drafts=JSON.parse(localStorage.getItem('gyul-wiki-drafts')||'[]')}catch(e){}document.getElementById('p-wiki').innerHTML=`<h2 class="visual-heading"><img class="heading-spot" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48">함께 만드는 귤도감</h2><p class="tag">현재는 개인용 제보 초안 기능입니다. 공동 편집·농가 인증·관리자 승인은 서버 연결 후 가능합니다.</p><div class="card"><label>품종 또는 판매처<input id="wikiName" maxlength="100"></label><label>제보 유형<select id="wikiType"><option>품종 정보 수정</option><option>신품종 추가</option><option>판매처·수확 소식</option></select></label><label>내용과 출처<textarea id="wikiText" rows="5"></textarea></label><div class="wiki-photo"><label class="wiki-pick" for="wikiPhotos">사진 첨부 <small>(최대 3장 · 자동으로 줄여서 저장)</small></label><input id="wikiPhotos" type="file" accept="image/*" multiple hidden><div id="wikiPreview" class="wiki-prev"></div></div><button class="chip" id="wikiSave">이 기기에 초안 저장</button><button class="chip" id="wikiExport">초안 내보내기</button></div><h3>내 제보 초안</h3>`+(drafts.length?drafts.map((d,i)=>`<div class="card"><b>${esc(d.name)} · ${esc(d.type)}</b><p>${esc(d.text)}</p>${(d.photos&&d.photos.length)?`<div class="wiki-gallery">${d.photos.map(p=>`<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="${esc(d.name)} 첨부 사진" loading="lazy"></a>`).join('')}</div>`:''}<small>${esc(d.date)}</small> <button class="chip" data-wdel="${i}">삭제</button></div>`).join(''):'<p class="empty">아직 저장한 제보 초안이 없어요.</p>');}
 document.getElementById('homeMonth').onchange=e=>{S.sel=+e.target.value;renderHome()};document.getElementById('homeSearch').oninput=renderHome;
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump){if(b.dataset.jump==='market'){marketFruit='';trip.on=false;}jump(b.dataset.jump)}if(b.dataset.mkclear){marketFruit='';renderMarket();}if(b.dataset.geo){geoMsg='위치를 확인하는 중이에요…';renderMarket();if(!navigator.geolocation){geoMsg='이 기기에서는 위치를 쓸 수 없어요. 아래 목록에서 직접 골라 주세요.';renderMarket();}else navigator.geolocation.getCurrentPosition(p=>{userPos=[p.coords.latitude,p.coords.longitude];geoMsg='';renderMarket();},()=>{userPos=null;geoMsg='위치를 알 수 없어서 순서를 못 바꿨어요. 아래에서 직접 골라 주세요.';renderMarket();},{timeout:10000,maximumAge:60000});}if(b.dataset.ht){homeTaste=b.dataset.ht;renderHome()}if(b.dataset.opentyvek){S.view='all';document.getElementById('query').value='타이벡';document.getElementById('category').value='general';jump('varieties')}if(b.dataset.openfruit){S.view='all';document.getElementById('query').value=all().find(v=>v.id===b.dataset.openfruit).n;document.getElementById('category').value='';jump('varieties')}if(b.dataset.rare){document.getElementById('query').value='';document.getElementById('category').value='rare';S.view='all';jump('varieties')}if(b.id==='wikiSave'){const name=document.getElementById('wikiName').value.trim(),text=document.getElementById('wikiText').value.trim();if(!name||!text){alert('이름과 내용을 입력해 주세요.');return}try{const d=JSON.parse(localStorage.getItem('gyul-wiki-drafts')||'[]');d.push({name,text,type:document.getElementById('wikiType').value,date:new Date().toISOString(),photos:wikiPhotos.slice()});localStorage.setItem('gyul-wiki-drafts',JSON.stringify(d));renderWiki()}catch(e){alert('저장하지 못했습니다. 사진이 많으면 저장 공간이 부족할 수 있어요. 사진을 줄이거나 이전 초안을 삭제해 보세요.')}}if(b.id==='wikiExport'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem('gyul-wiki-drafts')||'[]'],{type:'application/json'}));a.download='gyul-wiki-drafts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump){if(b.dataset.jump==='market'){marketFruit='';trip.on=false;chat.on=false;}jump(b.dataset.jump)}if(b.dataset.mkclear){marketFruit='';renderMarket();}if(b.dataset.geo){geoMsg='위치를 확인하는 중이에요…';renderMarket();if(!navigator.geolocation){geoMsg='이 기기에서는 위치를 쓸 수 없어요. 아래 목록에서 직접 골라 주세요.';renderMarket();}else navigator.geolocation.getCurrentPosition(p=>{userPos=[p.coords.latitude,p.coords.longitude];geoMsg='';renderMarket();},()=>{userPos=null;geoMsg='위치를 알 수 없어서 순서를 못 바꿨어요. 아래에서 직접 골라 주세요.';renderMarket();},{timeout:10000,maximumAge:60000});}if(b.dataset.ht){homeTaste=b.dataset.ht;renderHome()}if(b.dataset.opentyvek){S.view='all';document.getElementById('query').value='타이벡';document.getElementById('category').value='general';jump('varieties')}if(b.dataset.openfruit){S.view='all';document.getElementById('query').value=all().find(v=>v.id===b.dataset.openfruit).n;document.getElementById('category').value='';jump('varieties')}if(b.dataset.rare){document.getElementById('query').value='';document.getElementById('category').value='rare';S.view='all';jump('varieties')}if(b.id==='wikiSave'){const name=document.getElementById('wikiName').value.trim(),text=document.getElementById('wikiText').value.trim();if(!name||!text){alert('이름과 내용을 입력해 주세요.');return}try{const d=JSON.parse(localStorage.getItem('gyul-wiki-drafts')||'[]');d.push({name,text,type:document.getElementById('wikiType').value,date:new Date().toISOString(),photos:wikiPhotos.slice()});localStorage.setItem('gyul-wiki-drafts',JSON.stringify(d));renderWiki()}catch(e){alert('저장하지 못했습니다. 사진이 많으면 저장 공간이 부족할 수 있어요. 사진을 줄이거나 이전 초안을 삭제해 보세요.')}}if(b.id==='wikiExport'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem('gyul-wiki-drafts')||'[]'],{type:'application/json'}));a.download='gyul-wiki-drafts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}});
 const TABS=['home','market','wiki','varieties','records','methods','guide'];
 function render(){
   if(!TABS.includes(S.tab))S.tab='home';
@@ -635,9 +959,10 @@ function render(){
   if(S.tab==='guide')renderGuide();
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='home')resetToday();S.tab=b.dataset.tab;try{location.hash=S.tab}catch(e){}render();window.scrollTo(0,0)});
-/* 소개 페이지(landing.html)에서 바로 들어오는 주소: #trip 장보기 계획, #quiz 질문형 추천 */
+/* 소개 페이지(landing.html)에서 바로 들어오는 주소: #trip 장보기 계획, #chat 장보기 물어보기, #quiz 질문형 추천 */
 function hashEntry(h){
- if(h==='trip'){S.tab='market';trip=Object.assign({},TRIP0,{on:true});try{history.replaceState(null,'','#market')}catch(e){}return true}
+ if(h==='chat'&&window.GYUL_CHAT){S.tab='market';chatOpen();try{history.replaceState(null,'','#market')}catch(e){}return true}
+ if(h==='trip'){S.tab='market';trip=Object.assign({},TRIP0,{on:true});chat.on=false;try{history.replaceState(null,'','#market')}catch(e){}return true}
  if(h==='quiz'){S.tab='home';try{history.replaceState(null,'','#home')}catch(e){}if(typeof setTimeout==='function')setTimeout(()=>{const d=document.getElementById('quizDisclosure');if(d){d.open=true;d.scrollIntoView();}},0);return true}
  return false}
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h)){if(h==='home'&&S.tab!=='home')resetToday();S.tab=h;render()}else if(hashEntry(h)){render();window.scrollTo(0,0)}});
@@ -705,7 +1030,7 @@ function renderRecords(){
   const A=all().concat([TYVEK]);
   const rated=A.filter(v=>((S.mine[v.id]||{}).r||0)>0).sort((a,b)=>S.mine[b.id].r-S.mine[a.id].r);
   const tried=A.filter(v=>(S.mine[v.id]||{}).t).length;
-  let h=`<h2 class='h2 visual-heading'><img class="heading-spot" src="images/ui/mandarin.webp" alt="" aria-hidden="true" width="48" height="48">내 순위</h2><div class='tag'>별점을 남긴 귤이 높은 순으로 보여요. 먹어본 귤 ${tried}종 / 전체 ${A.length}종.</div>`;
+  let h=authCard()+`<h2 class='h2 visual-heading'><img class="heading-spot" src="images/ui/mandarin.webp" alt="" aria-hidden="true" width="48" height="48">내 순위</h2><div class='tag'>별점을 남긴 귤이 높은 순으로 보여요. 먹어본 귤 ${tried}종 / 전체 ${A.length}종.</div>`;
   h+=rated.length?rated.map((v,i)=>`<div class='card'><div class='rowb'><div class='ill-row'>${IMG_FILES[v.id]?`<img class='ill' src='${IMG_FILES[v.id]}' alt='${esc(v.n.split(' (')[0])} 일러스트' loading='lazy'>`:''}<div><b>${i+1}위 ${esc(v.n)}</b><div class='tag'>${esc((S.mine[v.id]||{}).m||'')}</div></div></div><span class='badge'>${starTxt(S.mine[v.id].r)}</span></div></div>`).join(''):`<div class='empty'>아직 별점을 남긴 귤이 없어요. 전체 도감 탭에서 카드의 별을 눌러 보세요.</div><div class='card sample'><span class='sample-tag'>예시 화면</span><div class='rowb'><div class='ill-row'><img class='ill' src='images/bt.jpg' alt='노지감귤 일러스트'><div><b>1위 노지감귤</b><div class='tag'>껍질이 얇고 새콤달콤했어요</div></div></div><span class='badge'>${starTxt(4)}</span></div></div><div class='card sample'><div class='rowb'><div class='ill-row'><img class='ill' src='images/hal.jpg' alt='한라봉 일러스트'><div><b>2위 한라봉</b><div class='tag'>선물 받아서 먹었는데 향이 좋았어요</div></div></div><span class='badge'>${starTxt(3)}</span></div></div><small class='sample-note'>위는 보여 드리기 위한 가짜 예시예요. 별점을 남기면 이렇게 순위가 만들어져요.</small>`;
   const total=S.buys.reduce((s,b)=>s+(b.price||0),0);
   h+=`<h2 class='h2 visual-heading'><img class="heading-spot" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48">구매 기록</h2><div class='add' style='margin-top:8px'><div class='tag'>산 귤의 가격과 구매처를 남겨 두면 다음에 비교하기 좋아요.</div><div class='buyf'><select id='buyV' aria-label='품종'>`+A.map(v=>`<option value='${v.id}'>${esc(v.n)}</option>`).join('')+`</select><input id='buyD' type='date' value='${todayStr()}' aria-label='구매 날짜'><input id='buyP' type='number' min='0' placeholder='가격(원)' aria-label='가격'><input id='buyK' type='number' min='0' step='0.1' placeholder='무게(kg, 선택)' aria-label='무게'><input id='buyS' class='full' placeholder='구매처 (예: 마트, 산지 직송, 온라인몰)' maxlength='40' aria-label='구매처'><input id='buyM' class='full' placeholder='한 줄 메모' maxlength='80' aria-label='한 줄 메모'></div><div class='row' style='margin-top:10px'><button class='go' id='buyAdd'>기록하기</button><span class='tag' id='buyMsg'></span></div></div>`;
