@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">귤도감</string>
+    <!-- 앱이 여는 배포 주소. 서버와 DB(Supabase)는 웹사이트와 같은 것을 쓴다 -->
+    <string name="start_url">https://gamgyul-dogam.vercel.app/</string>
+    <string name="app_host">gamgyul-dogam.vercel.app</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- styles/tokens.css 와 같은 색 -->
+<resources>
+    <color name="cream">#FFF9EF</color>
+    <color name="orange">#F49A48</color>
+    <color name="brown">#493326</color>
+</resources>

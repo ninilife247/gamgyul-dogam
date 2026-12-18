@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 정보는 코드에 넣지 않는다.
+// 1) GitHub Actions: 저장소 Secrets → 환경 변수 (ANDROID_KEYSTORE_FILE 등)
+// 2) 내 컴퓨터: android/keystore.properties (.gitignore로 올라가지 않음)
+def ksProps = new Properties()
+def ksPropsFile = rootProject.file('keystore.properties')
+if (ksPropsFile.exists()) { ksPropsFile.withInputStream { ksProps.load(it) } }
+def sign = { String envName, String propName -> System.getenv(envName) ?: ksProps.getProperty(propName) }
+def ksFile = sign('ANDROID_KEYSTORE_FILE', 'storeFile')
+def hasSigning = ksFile && file(ksFile).exists() && sign('ANDROID_KEYSTORE_PASSWORD', 'storePassword')
+
+android {
+    namespace 'com.gyuldogam.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.gyuldogam.app'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('APP_VERSION_CODE') ?: '1') as int)
+        versionName System.getenv('APP_VERSION_NAME') ?: '1.0.0'
+    }
+
+    signingConfigs {
+        if (hasSigning) {
+            release {
+                storeFile file(ksFile)
+                storePassword sign('ANDROID_KEYSTORE_PASSWORD', 'storePassword')
+                keyAlias sign('ANDROID_KEY_ALIAS', 'keyAlias')
+                keyPassword sign('ANDROID_KEY_PASSWORD', 'keyPassword')
+                storeType 'pkcs12'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (hasSigning) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
