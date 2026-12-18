@@ -26,7 +26,10 @@ assert.match(get('homeCards').innerHTML,/images\/bt.jpg/);
 for(const t of tabs){ t.onclick();assert.equal(get('p-'+t.dataset.tab).hidden,false);assert.equal(t.attrs['aria-selected'],'true'); }
 run('S.sel=7;renderHome()');assert.match(get('homeCards').innerHTML,/하우스감귤/);assert.doesNotMatch(get('homeCards').innerHTML,/노지감귤/);
 get('homeSearch').value='하우스';run('renderHome()');assert.match(get('homeCards').innerHTML,/하우스감귤/);get('homeSearch').value='';
-run("S.sel=12;quiz={t:'sweet',p:['gift']};renderQuiz()");assert.match(get('quiz').innerHTML,/이 귤들이 잘 맞을 거예요/);assert.match(get('quiz').innerHTML,/data-qshop=/);
+run("S.sel=12;quiz={t:['sweet'],p:['gift']};renderQuiz()");assert.match(get('quiz').innerHTML,/이 귤들이 잘 맞을 거예요/);
+// 맛 여러 개 고르기: 달콤+새콤을 함께 고를 수 있고, '잘 모르겠어요'는 다른 맛과 같이 고를 수 없어요.
+assert.equal(run("quiz={t:['sweet','sour'],p:['me'],note:''};renderQuiz();quizPick().length"),3);assert.match(run("quizWhy(quizPick()[0])"),/단맛|새콤함|구매 추천|만날 수/);assert.equal(run("JSON.stringify(recQuizData().tastes)"),'["sweet","sour"]');
+assert.match(get('quiz').innerHTML,/data-qshop=/);
 run("S.tab='varieties';S.view='all';render()");get('query').value='한라봉';run('renderVarieties()');assert.match(get('list').innerHTML,/한라봉/);
 get('query').value='';get('category').value='rare';run('renderVarieties()');assert.match(get('list').innerHTML,/달코미/);get('category').value='';
 run("S.view='table';renderVarieties()");assert.match(get('list').innerHTML,/class="mx"/);
@@ -74,7 +77,7 @@ run(fs.readFileSync(path.join(__dirname,'../data/farms.js'),'utf8'));
  clk({recopen:'r_4'});r=get('authRecs').innerHTML;assert.match(r,/data-recopen="r_4"[^>]*aria-expanded="true"/);assert.match(r,/<dt>12월 23일 \(수\)<\/dt><dd>오일장: 중문오일시장<\/dd>/);assert.match(r,/머무는 쪽에 서는 오일장이 없어요/);
  clk({recf:'fav'});r=get('authRecs').innerHTML;assert.match(r,/서귀포감귤박물관/);assert.doesNotMatch(r,/한라봉 · 20,000원/);run("AUTH.filter='all';AUTH.open=''");
  run("S.tab='market';trip.on=false;chat.on=false;render()");assert.match(mk(),/data-fav="farm" data-favid="farm-museum"[^>]*aria-pressed="true">찜했어요/);assert.match(mk(),/data-fav="market" data-favid="제주 동문시장"[^>]*aria-pressed="false">찜하기/);
- run("S.sel=12;quiz={t:'sweet',p:['gift'],note:''};renderQuiz()");assert.match(get('quiz').innerHTML,/data-recsave="quiz"/);assert.equal(run('JSON.stringify(recQuizData().purposes)'),'["gift"]');
+ run("S.sel=12;quiz={t:['sweet'],p:['gift'],note:''};renderQuiz()");assert.match(get('quiz').innerHTML,/data-recsave="quiz"/);assert.equal(run('JSON.stringify(recQuizData().purposes)'),'["gift"]');
  run("AUTH.mode='guest';AUTH.recs=[];S.mine={};S.buys=[];renderQuiz()");assert.doesNotMatch(get('quiz').innerHTML,/data-recsave/);run("quiz={t:'',p:[],note:''}");}
 // 귤 따기 체험(비짓제주에 소개된 농장): 데이터 검사 → 사러 가기 탭 → 머무는 곳·조건 거르기 → 결과 없음
 {const F=run('window.GYUL_FARMS'),T=run('window.GYUL_TRIP');assert.equal(F.sample,false);assert.ok(F.FARMS.length>=5);const ids=F.FARMS.map(f=>f.id);assert.equal(new Set(ids).size,ids.length,'farm ids unique');

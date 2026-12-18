@@ -133,10 +133,12 @@ const TYPES = {
   },
   quiz(d) { // 추천 기록 (퀴즈)
     const P = d.purposes, K = d.picks;
-    if (!int(d.month, 1, 12) || !oneOf(d.taste, ['sweet', 'sour', 'aroma', 'any'])) return null;
+    // 고른 맛: 여러 개(tastes). 예전 기록의 taste 한 개도 받아요. '잘 모르겠어요(any)'는 혼자만.
+    const T = Array.isArray(d.tastes) ? d.tastes : typeof d.taste === 'string' ? [d.taste] : [];
+    if (!int(d.month, 1, 12) || !T.length || T.length > 3 || !T.every(t => oneOf(t, ['sweet', 'sour', 'aroma', 'any'])) || (T.includes('any') && T.length > 1)) return null;
     if (!Array.isArray(P) || !P.length || P.length > 3 || !P.every(p => oneOf(p, ['me', 'gift', 'easy']))) return null;
     if (!Array.isArray(K) || !K.length || K.length > 6 || !K.every(key)) return null;
-    return {month: d.month, taste: d.taste, purposes: [...new Set(P)], picks: K};
+    return {month: d.month, tastes: [...new Set(T)], purposes: [...new Set(P)], picks: K};
   },
   trip(d) { // 장보기 계획
     const D = d.days;

@@ -41,7 +41,7 @@ async function call(method, url, body, cookie, extra) {
 const SAMPLE = [
   {type: 'taste', data: {varietyId: 'bt', stars: 4, tried: true, memo: '새콤달콤'}},
   {type: 'buy', data: {ref: 'b1', varietyId: 'hal', varietyName: '한라봉', date: '2026-12-15', price: 20000, kg: 2, shop: '동문시장', memo: '', phone: '010-0000-0000', name: '홍길동'}},
-  {type: 'quiz', data: {month: 12, taste: 'sweet', purposes: ['gift'], picks: ['hal', 'chh', 'red']}},
+  {type: 'quiz', data: {month: 12, tastes: ['sweet', 'sour'], purposes: ['gift'], picks: ['hal', 'chh', 'red']}},
   {type: 'trip', data: {start: '2026-12-22', nights: 1, stay: 'sgp', when: 'any', days: [{date: '2026-12-22', markets: []}, {date: '2026-12-23', markets: ['jungmun5']}]}},
   {type: 'fav', data: {kind: 'farm', targetId: 'farm-museum', name: '서귀포감귤박물관'}}
 ];

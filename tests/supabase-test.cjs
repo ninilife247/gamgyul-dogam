@@ -65,6 +65,16 @@ const rest = (method, p, token, body, prefer) => req(method, '/rest/v1/' + p, {t
   check('기록 저장', '주인은 로그인한 사람으로 정해져요', mine.every(x => x.user_id === A.id), '');
   r = await rest('POST', 'records', A.token, {type: 'taste', data: {varietyId: '<script>', stars: 9}});
   check('기록 저장', '잘못된 값(별점 9, 이상한 품종 id)은 거절', r.status >= 400, 'HTTP ' + r.status);
+  // 추천 기록: 고른 맛 여러 개(tastes). 예전 형식(taste 한 개)도 받아요. 확인 뒤 지워서 아래 개수에 영향 없게.
+  const qz = t => ({type: 'quiz', data: Object.assign({month: 12, purposes: ['me'], picks: ['hallabong']}, t)});
+  r = await rest('POST', 'records?select=id,data', A.token, [qz({tastes: ['sweet', 'sour', 'sweet']}), qz({taste: 'aroma'})], 'return=representation');
+  const qs = r.status === 201 ? r.j : [];
+  check('기록 저장', '추천 기록: 맛 여러 개 저장(겹친 건 하나로)', qs.length === 2 && JSON.stringify(qs[0].data.tastes) === '["sweet","sour"]', JSON.stringify(qs[0] && qs[0].data.tastes));
+  check('기록 저장', '추천 기록: 예전 형식(taste 한 개)도 받아요', qs.length === 2 && JSON.stringify(qs[1].data.tastes) === '["aroma"]', JSON.stringify(qs[1] && qs[1].data));
+  r = await rest('POST', 'records', A.token, qz({tastes: ['any', 'sweet']}));
+  const r9 = await rest('POST', 'records', A.token, qz({tastes: ['salty']}));
+  check('기록 저장', "추천 기록: '잘 모르겠어요'+다른 맛, 없는 맛은 거절", r.status >= 400 && r9.status >= 400, 'HTTP ' + r.status + ', ' + r9.status);
+  for (const q of qs) await rest('DELETE', 'records?id=eq.' + q.id, A.token);
 
   // ── 다른 기기 (새로 로그인한 별도 접속) ──
   r = await login(A.u, A.p); const A2 = r.j && r.j.access_token;

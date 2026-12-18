@@ -46,5 +46,12 @@
 node tests/supabase-test.cjs
 ```
 
-테스트 계정(`gyultest_…`)이 남아요. 지우려면 SQL Editor에서
+## 서버에 연결할 수 없을 때
+
+- 무료 프로젝트는 **7일 동안 아무도 안 쓰면 일시 정지**돼요. 발표·채점 전에 대시보드에 한 번 들어가 보세요(정지돼 있으면 Restore).
+- 화면은 처음에 서버를 짧게 확인해요(`GYUL_DB.ping`, 6초). 연결이 안 되면 처음 화면에 "지금 귤도감 서버에 연결할 수 없어서 로그인과 가입이 안 될 수 있어요. 로그인 없이 쓰기는 그대로 돼요."가 나와요.
+- 이때 로그인·가입을 누르면 '비밀번호가 틀렸어요'가 아니라 연결 안내를 보여 줘요.
+- 가입 창에는 "비밀번호를 잊으면 다시 찾을 수 없어요"를 적어 두었어요(이메일을 받지 않아서 찾아 줄 방법이 없어요).
+
+테스트 계정(`gyultest_…`)이 남아요. `node tests/supabase-test.cjs`를 돌릴 때마다 2개씩 새로 생겨요. 지우려면 SQL Editor에서
 `delete from auth.users where email like 'gyultest\_%@users.gyuldogam.invalid';`

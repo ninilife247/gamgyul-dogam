@@ -50,6 +50,9 @@
     return R(500, {error: '잠시 뒤에 다시 해 주세요.'});
   }
 
+  // 서버에 닿지 못한 오류(일시 정지·인터넷 끊김)인지. 이때는 '비밀번호가 틀렸어요'가 아니라 연결 안내를 보여 줘요.
+  const netErr = e => !!e && (!e.status || e.status >= 500 || e.name === 'AuthRetryableFetchError' || /fetch|network/i.test(e.message || ''));
+
   async function session() { const {data} = await sb.auth.getSession(); return data && data.session ? data.session : null; }
   async function me() {
     const s = await session();
@@ -69,6 +72,7 @@
     // 가입에 보내는 것은 아이디(가짜 메일 주소)와 비밀번호뿐이에요. 구분(관리자 여부)은 데이터베이스가 언제나 '일반'으로 정해요.
     const {data, error} = await sb.auth.signUp({email: email(username), password});
     if (error) {
+      if (netErr(error)) return R(0, {error: MSG.net});
       if (/already|registered|exists/i.test(error.message || '')) return R(409, {error: '이미 있는 아이디예요.'});
       if (/weak|password/i.test(error.code || error.message || '')) return R(400, {error: '비밀번호는 8~64자예요. 너무 쉬운 비밀번호는 쓸 수 없어요.'});
       if (error.status === 429) return R(429, {error: '가입 요청이 많아요. 잠시 뒤에 다시 해 주세요.'});
@@ -86,6 +90,7 @@
     const password = typeof body.password === 'string' ? body.password : '';
     if (!ID_RE.test(username) || !password) return R(401, {error: MSG.login});
     const {error} = await sb.auth.signInWithPassword({email: email(username), password});
+    if (error && netErr(error)) return R(0, {error: MSG.net});
     if (error) return error.status === 429 ? R(429, {error: '로그인을 여러 번 시도했어요. 잠시 뒤에 다시 해 주세요.'}) : R(401, {error: MSG.login});
     const u = await me();
     return u ? R(200, {user: {username: u.username, role: u.role}}) : R(401, {error: MSG.login});
@@ -398,5 +403,16 @@
     }
   }
 
-  window.GYUL_DB = {on, call, applyService};
+  // 서버가 살아 있는지 짧게 확인해요(무료 프로젝트가 일시 정지됐거나 인터넷이 끊기면 false). 공개 목록 한 줄만 읽어요.
+  async function ping(ms) {
+    if (!on) return false;
+    const ac = typeof AbortController === 'function' ? new AbortController() : null;
+    const t = ac ? setTimeout(() => ac.abort(), ms || 6000) : 0;
+    try {
+      const r = await fetch(url + '/rest/v1/service_data?select=kind&limit=1', {headers: {apikey: key}, signal: ac ? ac.signal : undefined, cache: 'no-store'});
+      return r.ok;
+    } catch (e) { return false; } finally { clearTimeout(t); }
+  }
+
+  window.GYUL_DB = {on, call, applyService, ping};
 })();

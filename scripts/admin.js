@@ -44,7 +44,7 @@
       case 'taste': return V(d.varietyId) + ' · 별점 ' + (d.stars || 0) + '개' + (d.tried ? ' · 먹어봤어요' : '');
       case 'buy': return (d.varietyName || V(d.varietyId)).split(' (')[0] + ' · ' + d.date + ' · ' + won(d.price) + (d.kg ? ' · ' + d.kg + 'kg' : '') + (d.shop ? ' · ' + d.shop : '');
       case 'custom': return d.name + ' · ' + d.months[0] + '월~' + d.months[1] + '월';
-      case 'quiz': return d.month + '월 · ' + (TASTE[d.taste] || d.taste) + ' · 추천: ' + d.picks.map(V).join(', ');
+      case 'quiz': return d.month + '월 · ' + (d.tastes || [d.taste]).map(t => TASTE[t] || t).join('+') + ' · 추천: ' + d.picks.map(V).join(', ');
       case 'trip': return d.start + ' 도착 · ' + d.nights + '박 · ' + (STAY[d.stay] || d.stay) + ' · 오일장 ' + d.days.reduce((n, x) => n + x.markets.length, 0) + '곳';
       case 'fav': return (FAV[d.kind] || d.kind) + ' · ' + (d.name || d.targetId);
     }

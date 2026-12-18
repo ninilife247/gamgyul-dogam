@@ -148,12 +148,19 @@ begin
             and private.i(m->0, 1, 12) and private.i(m->1, 1, 12)) then perform private.bad(); end if;
     o := jsonb_build_object('ref', d->'ref', 'name', private.s(d->'name', 30), 'months', jsonb_build_array(m->0, m->1));
   when 'quiz' then -- 추천 기록
-    if not (private.i(d->'month', 1, 12) and private.one_of(d->'taste', array['sweet', 'sour', 'aroma', 'any'])
+    -- 고른 맛: 여러 개(tastes). 예전 기록의 taste 한 개도 받아요. '잘 모르겠어요(any)'는 혼자만.
+    m := case when jsonb_typeof(d->'tastes') = 'array' then d->'tastes'
+              when jsonb_typeof(d->'taste') = 'string' then jsonb_build_array(d->'taste') else '[]'::jsonb end;
+    if jsonb_array_length(m) not between 1 and 3
+       or exists (select 1 from jsonb_array_elements(m) t(v) where not private.one_of(v, array['sweet', 'sour', 'aroma', 'any']))
+       or (m @> '["any"]'::jsonb and jsonb_array_length(m) > 1) then perform private.bad(); end if;
+    if not (private.i(d->'month', 1, 12)
             and jsonb_typeof(d->'purposes') = 'array' and jsonb_array_length(d->'purposes') between 1 and 3
             and jsonb_typeof(d->'picks') = 'array' and jsonb_array_length(d->'picks') between 1 and 6) then perform private.bad(); end if;
     if exists (select 1 from jsonb_array_elements(d->'purposes') t(v) where not private.one_of(v, array['me', 'gift', 'easy']))
        or exists (select 1 from jsonb_array_elements(d->'picks') t(v) where not private.k(v)) then perform private.bad(); end if;
-    o := jsonb_build_object('month', d->'month', 'taste', d->'taste',
+    o := jsonb_build_object('month', d->'month',
+      'tastes', (select jsonb_agg(v order by o2) from (select v, min(ord) o2 from jsonb_array_elements(m) with ordinality t(v, ord) group by v) s),
       'purposes', (select jsonb_agg(v order by o2) from (select v, min(ord) o2 from jsonb_array_elements(d->'purposes') with ordinality t(v, ord) group by v) s),
       'picks', d->'picks');
   when 'trip' then -- 장보기 계획
