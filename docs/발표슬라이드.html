@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>귤도감 발표 슬라이드</title>
+<link rel="stylesheet" href="../styles/tokens.css">
+<style>
+/* 귤도감 발표 슬라이드 — 1920×1080(16:9) 고정 무대를 창 크기에 맞춰 줄여 보여 줘요. 색·글꼴은 styles/tokens.css를 그대로 써요.
+   → 키 한 번에 한 장씩 넘어가고, 장 안의 내용은 들어올 때 차례로 저절로 나와요(2026-12-21). */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--brown);font-family:var(--font-ui);color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;background:var(--bg);transform-origin:center center;overflow:hidden}
+.slide{position:absolute;inset:0;padding:96px 130px 110px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.kicker{font-size:38px;font-weight:800;color:var(--accent-text);letter-spacing:.02em}
+h1{font-family:var(--font-display);font-weight:400;font-size:128px;line-height:1.1;margin:12px 0 0}
+h1.sm{font-size:100px}
+.lead{font-size:52px;line-height:1.45;font-weight:600;margin-top:36px}
+.lead b,.hl{color:var(--accent-text)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:80px;flex:1;min-height:0}
+.cols>div{display:flex;flex-direction:column;min-height:0}
+.box{background:var(--card);border:2px solid var(--line);border-radius:var(--radius)}
+.ul{border-bottom:8px solid var(--orange)}
+
+/* 1장: 이름이 비슷비슷한 귤 */
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:auto}
+.names figure{padding:18px 18px 16px;text-align:center}
+.names img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius-small);display:block}
+.names figcaption{font-family:var(--font-display);font-size:60px;margin-top:8px}
+.q{font-family:var(--font-display);font-size:64px;color:var(--accent-text);margin-top:22px;text-align:center}
+
+/* 2장: 기능 3줄 + 실제 화면 2개 */
+.feat{list-style:none;display:grid;gap:18px;margin-top:34px}
+.feat li{display:flex;align-items:center;gap:26px;padding:16px 28px}
+.feat img{width:92px;height:82px;object-fit:contain;flex:none}
+.feat b{display:block;font-family:var(--font-display);font-weight:400;font-size:58px;line-height:1.1}
+.feat span{display:block;font-size:31px;font-weight:600;color:var(--mute);margin-top:4px}
+.cols>.phones{flex-direction:row}
+.phones{display:flex;gap:36px;justify-content:center;align-items:flex-start;height:100%}
+.phone{position:relative;border:5px solid var(--brown);border-radius:40px;overflow:hidden;background:var(--card);flex:none}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.phones .phone{width:360px;height:780px}
+.phones .phone:nth-child(2){margin-top:70px}
+
+/* 3장: 시연 3단계를 한 장에 */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.qr{display:flex;align-items:center;gap:22px;padding:14px 22px 14px 14px}
+.qr img{width:150px;height:150px;display:block}
+.qr p{font-size:30px;font-weight:700;line-height:1.35}
+.qr p span{display:block;font-size:26px;color:var(--mute);font-weight:600}
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:34px;flex:1;min-height:0}
+.step{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.step .phone{width:260px;height:563px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:70px;height:70px;border-radius:50%;background:var(--orange);color:var(--card);font-family:var(--font-display);font-size:50px}
+.step h3{font-family:var(--font-display);font-weight:400;font-size:46px;white-space:nowrap;line-height:1.1;margin:14px 0 12px}
+.step p{font-size:26px;line-height:1.45;font-weight:600;color:var(--ink)}
+.step p+p{margin-top:12px;color:var(--accent-text)}
+.tap{position:absolute;left:var(--x);top:var(--y);width:64px;height:64px;margin:-32px 0 0 -32px;border:6px solid var(--orange);border-radius:50%;background:color-mix(in srgb,var(--orange-light) 40%,transparent)}
+
+/* 3장 시연: → 키마다 한 단계씩 밝아져요 */
+.slide[data-steps] .step>*{transition:opacity .35s,transform .35s}
+.slide[data-steps].run .step:not(.cur)>*{opacity:.3}
+.slide[data-steps] .step.cur>*{transform:translateY(-8px)}
+.slide[data-steps] .step.cur .num{box-shadow:0 0 0 8px var(--orange-light)}
+.slide[data-steps] .step .tap{opacity:0}
+.slide[data-steps] .step.cur .tap{opacity:1;animation:tapblink 1.2s ease-in-out 2}
+@keyframes tapblink{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.slide[data-steps] .step.cur .tap{animation:none}}
+/* 4장: 배운 점 하나 — 처음 생각 → 지금 */
+.vs{display:grid;grid-template-columns:1fr 300px 1fr;gap:30px;align-items:center;margin-top:64px;flex:1;max-height:520px}
+.vs .box{padding:48px 50px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.vs small{font-size:34px;font-weight:800;color:var(--mute)}
+.vs .box b{display:block;font-family:var(--font-display);font-weight:400;font-size:92px;line-height:1.12;margin-top:16px}
+.vs .box span{display:block;font-size:36px;line-height:1.45;font-weight:600;color:var(--mute);margin-top:24px}
+.vs .was b{color:var(--mute)}
+.now{border-color:var(--orange)}
+.vs .now{border-color:var(--orange);border-width:4px}
+.vs .now small,.vs .now b{color:var(--accent-text)}
+.turn{text-align:center}
+.turn span{display:block;font-size:34px;font-weight:700;line-height:1.35}
+.turn b{display:block;font-family:var(--font-display);font-weight:400;font-size:120px;color:var(--orange);line-height:1.1}
+/* 5장: 넓히기 + 인사 */
+.grow{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:56px}
+.grow .box{padding:34px 38px}
+.grow .now small{color:var(--accent-text)}
+.grow small{display:block;font-size:32px;font-weight:800;color:var(--accent-text)}
+.grow b{display:block;font-family:var(--font-display);font-weight:400;font-size:52px;white-space:nowrap;line-height:1.15;margin-top:10px}
+.grow span{display:block;font-size:34px;line-height:1.4;font-weight:600;color:var(--mute);margin-top:12px}
+.end{display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto}
+.thanks{font-family:var(--font-display);font-size:130px;color:var(--accent-text);line-height:1}
+
+.dots{position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center;gap:16px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--orange-light);border:2px solid var(--orange)}
+.dots i.on{background:var(--orange)}
+.pg{position:absolute;right:130px;bottom:34px;font-size:32px;font-weight:700;color:var(--mute)}
+.hint{position:fixed;left:14px;bottom:10px;font-size:14px;color:#d9c9bb;opacity:.8}
+
+/* 들어올 때 차례로 나오기 — 짧게, 새 색 없이 */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.on .a{animation:rise .55s ease-out both}
+.on .a1{animation-delay:.15s}.on .a2{animation-delay:.35s}.on .a3{animation-delay:.55s}.on .a4{animation-delay:.75s}.on .a5{animation-delay:.95s}
+@media (prefers-reduced-motion:reduce){.on .a{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide" aria-label="1장 문제">
+  <div class="cols">
+    <div>
+      <div class="kicker a">문제</div>
+      <h1 class="a a1">귤, 뭘 사야<br>할지 모르겠어요</h1>
+      <p class="lead a a2">이름이 너무 많고 제철도 몰라요.</p>
+      <p class="lead a a5">설문에서도 <b class="ul">맛 비교가 어렵다</b>가<br>가장 큰 불편이었어요.</p>
+    </div>
+    <div>
+      <div class="names">
+        <figure class="box a a2"><img src="../images/hal.jpg" alt="한라봉"><figcaption>한라봉</figcaption></figure>
+        <figure class="box a a3"><img src="../images/chh.jpg" alt="천혜향"><figcaption>천혜향</figcaption></figure>
+        <figure class="box a a4"><img src="../images/red.jpg" alt="레드향"><figcaption>레드향</figcaption></figure>
+      </div>
+      <p class="q a a5">다 비슷해 보이는데, 뭐가 달라요?</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="2장 해결">
+  <div class="cols">
+    <div>
+      <div class="kicker a">해결 · 귤도감</div>
+      <h1 class="sm a a1">이름을 몰라도<br>쓰는 귤 길잡이</h1>
+      <ul class="feat">
+        <li class="box a a2"><img src="../images/ui/mandarin.webp" alt=""><div><b>질문 2개로 귤 추천</b><span>맛과 누가 먹을지만 고르면 돼요</span></div></li>
+        <li class="box a a3"><img src="../images/ui/basket.webp" alt=""><div><b>여행 날짜로 장보기 계획</b><span>날마다 열리는 시장과 살 귤</span></div></li>
+        <li class="box a a4"><img src="../images/ui/booklet.webp" alt=""><div><b>가입 없이 바로 사용</b><span>어려운 말은 쉬운 말로 풀었어요</span></div></li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone a a2"><img src="../images/screens/quiz-result.webp" alt="귤 추천 화면"></div>
+      <div class="phone a a3"><img src="../images/screens/trip-result.webp" alt="장보기 계획 결과 화면"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="3장 시연" data-steps="3">
+  <div class="top">
+    <div><div class="kicker a">시연</div><h1 class="sm a a1">직접 써 볼게요</h1></div>
+    <div class="qr box a a2"><img src="../images/deploy-qr.png" alt="귤도감 주소 QR코드"><p>휴대폰으로 찍어 보세요<span>gamgyul-dogam.vercel.app</span></p></div>
+  </div>
+  <div class="demo">
+    <div class="step a a2" data-at="1">
+      <div class="phone"><img src="../images/demo/demo-1-quiz.png" alt="귤 추천: 달콤한 게 좋아요와 선물 드릴 거예요를 고르고 황금향, 레드향이 추천된 화면"><i class="tap" style="--x:25%;--y:22%"></i><i class="tap" style="--x:61%;--y:39%"></i></div>
+      <div><span class="num">1</span><h3>귤 추천</h3><p>달콤한 게 좋아요<br>선물 드릴 거예요</p><p>→ 황금향, 레드향,<br>한라봉</p></div>
+    </div>
+    <div class="step a a2" data-at="2">
+      <div class="phone"><img src="../images/demo/demo-2-trip.png" alt="장보기 계획 결과: 12월 23일부터 2박 3일, 제주시 쪽, 추천 시장 1위 제주 동문시장"><i class="tap" style="--x:30%;--y:54%"></i></div>
+      <div><span class="num">2</span><h3>장보기 계획</h3><p>12/23 · 2박 3일<br>제주시 쪽<br>돌아가는 날</p><p>→ 추천 시장 1위<br>동문시장</p></div>
+    </div>
+    <div class="step a a2" data-at="3">
+      <div class="phone"><img src="../images/demo/demo-3-chat.png" alt="장보기 물어보기: 공항 가는 길에 귤 살 데 있어요 질문에 오늘 장날, 날마다 여는 시장, 공항 가까운 시장, 제철 귤을 답한 화면"><i class="tap" style="--x:70%;--y:26%"></i></div>
+      <div><span class="num">3</span><h3>대화창 질문</h3><p>"공항 가는 길에<br>귤 살 데 있어요?"</p><p>→ 오늘 장날,<br>공항 가까운 시장,<br>제철 귤</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="4장 귤 따기 체험">
+  <div class="cols">
+    <div>
+      <div class="kicker a">하나 더</div>
+      <h1 class="sm a a1">시장 말고,<br>밭에서 따서 사기</h1>
+      <ul class="feat">
+        <li class="box a a2"><img src="../images/ui/basket.webp" alt=""><div><b>귤 따기 체험 농장 5곳</b><span>비짓제주에 소개된 농장만 골랐어요</span></div></li>
+        <li class="box a a3"><img src="../images/ui/mandarin.webp" alt=""><div><b>머무는 곳·조건으로 고르기</b><span>아이·가족 소개, 하우스 체험</span></div></li>
+        <li class="box a a4"><img src="../images/ui/booklet.webp" alt=""><div><b>이번 달 체험 여부</b><span>예약은 농장에 직접 (연결 준비 중)</span></div></li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone a a3"><img src="../images/demo/demo-4-farm.png" alt="사러 가기 탭의 귤 따기 체험: 머무는 곳·조건 버튼과 서귀포감귤박물관 농장 카드"></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="5장 배운 점">
+  <div class="kicker a">배운 점</div>
+  <h1 class="a a1">줄이는 것도 설계예요</h1>
+  <div class="vs">
+    <div class="box was a a2"><small>처음 생각</small><b>이것저것<br>다 넣자</b><span>품종 설명, 비교표, 재배 방식…<br>첫 화면부터 정보가 가득</span></div>
+    <div class="turn a a3"><span>내가 소비자라면?</span><b>→</b><span>"이건 안 쓰겠다"</span></div>
+    <div class="box now a a4"><small>그래서 지금</small><b>질문 2개<br>→ 귤 3개</b><span>이름을 몰라도<br>바로 고를 수 있게</span></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="6장 마무리">
+  <div class="kicker a">마무리</div>
+  <h1 class="sm a a1">귤에서 제주 전체로, 전국으로</h1>
+  <div class="grow">
+    <div class="box a a2"><small>같은 틀</small><b>언제 · 맛 · 어디서</b><span>이 세 가지만 있으면 귤이 아니어도 돼요.</span></div>
+    <div class="box a a3"><small>다른 특산품</small><b>참외 · 사과 · 굴비</b><span>제철과 산지가 중요한 특산품에 그대로 써요.</span></div>
+    <div class="box a a4"><small>다른 지역</small><b>시장과 장날만 바꾸면</b><span>전국 어디서든 여행 장보기 길잡이가 돼요.</span></div>
+  </div>
+  <div class="end">
+    <div class="thanks a a5">감사합니다</div>
+    <div class="qr box a a5"><img src="../images/deploy-qr.png" alt="귤도감 주소 QR코드"><p>귤도감<span>gamgyul-dogam.vercel.app</span></p></div>
+  </div>
+</section>
+
+<div class="dots" id="dots"></div>
+<div class="pg" id="pg"></div>
+</div>
+<div class="hint">← → 키로 한 장씩 (시연 장은 단계마다 한 번 더) · F 전체화면</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'),slides=[].slice.call(document.querySelectorAll('.slide')),
+      dots=document.getElementById('dots'),pg=document.getElementById('pg'),i=0,st=0;
+  slides.forEach(function(){dots.appendChild(document.createElement('i'))});
+  function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+  function steps(){return +(slides[i].getAttribute('data-steps')||0)}
+  function paint(){var s=slides[i];s.classList.toggle('run',st>0);[].forEach.call(s.querySelectorAll('[data-at]'),function(e){e.classList.toggle('cur',+e.getAttribute('data-at')===st)})}
+  function next(){if(st<steps()){st++;paint()}else show(i+1)}
+  function prev(){if(st>0){st--;paint()}else{var b=i;show(i-1);if(i!==b){st=steps();paint()}}}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));st=0;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+    pg.textContent=(i+1)+' / '+slides.length;paint();
+    if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1))}
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+    else if(k==='Home')show(0);else if(k==='End')show(slides.length-1);
+    else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}});
+  addEventListener('click',function(e){if(e.clientX>innerWidth/2)next();else prev()});
+  addEventListener('resize',fit);fit();
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>

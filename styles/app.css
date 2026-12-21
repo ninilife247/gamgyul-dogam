@@ -213,6 +213,22 @@ small{font-size:12px;line-height:1.5}
 #p-wiki label:not(.wiki-pick){display:block;margin:12px 0;font-weight:650}
 #p-wiki input:not([type=file]),#p-wiki textarea,#p-wiki select{display:block;width:100%;margin-top:5px;font-weight:400}
 .wiki-photo{margin:10px 0}
+/* 예시 제보·맛 체크 (2026-12-21) */
+.wiki-ex{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.wiki-ex-art{width:120px;height:120px;object-fit:contain;border-radius:var(--radius-small);background:var(--card)}
+.wiki-ex-note{grid-column:1/-1;margin:0}
+.wiki-badge{display:inline-block;padding:1px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--mute);vertical-align:middle}
+.wiki-farm{font-size:14px;font-weight:700;color:var(--accent-text);margin:4px 0}
+.wiki-contact{font-size:14px;margin:6px 0 10px}
+#p-wiki .taste-sum{max-width:440px}
+.wiki-ex .chip[disabled]{opacity:.6;cursor:default}
+.wiki-taste{border:1px solid var(--line);border-radius:var(--radius-small);padding:10px 12px;margin:10px 0}
+.wiki-taste legend{font-weight:700;font-size:15px;padding:0 4px}
+.wiki-taste legend small{font-weight:400;color:var(--mute)}
+.wt-row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px;margin-top:6px}
+.wt-row .chips{margin:0;flex-wrap:nowrap;gap:6px}
+.wt-row .chip{min-width:40px;min-height:40px;padding:4px 0;justify-content:center}
+@media(max-width:560px){.wiki-ex{grid-template-columns:88px minmax(0,1fr);gap:12px}.wiki-ex-art{width:88px;height:88px}}
 .wiki-pick{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;padding:11px 12px;background:var(--bg);border:1px dashed var(--line);border-radius:var(--radius-small);font-weight:750;cursor:pointer}
 .wiki-pick small{font-weight:400;color:var(--mute)}
 .wiki-prev,.wiki-gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -435,6 +451,8 @@ body{font-size:15px;line-height:1.6}
 /* 읽기 좋은 글 폭: 긴 설명 글은 한 줄이 너무 길지 않게 제한한다. 카드 격자와 표는 그대로 둔다. */
 .hero-description,.tag,.desc,#p-methods>.tag,#p-guide>.tag,#p-guide .card>p,#p-guide .card>ul,#p-methods .card>.desc,#p-wiki>.tag,#p-records>.tag{max-width:46em}
 #p-guide .card,#p-methods .card{max-width:860px}
+/* 넓은 화면: 재배방식·알아두기는 860px 읽기 칸을 가운데에 두고, 제목·안내·카드를 같은 폭으로 맞춰요 (2026-12-21) */
+@media(min-width:900px){#p-methods,#p-guide{max-width:860px;margin-left:auto;margin-right:auto}#p-methods>.tag,#p-guide>.tag{max-width:none}}
 .mk-geo small,.mk-fruit p{max-width:46em}
 /* 위로가기 버튼은 작고 옅게, 내용을 덜 가리도록 */
 #toTop{width:40px;height:40px;right:12px;bottom:12px;font-size:20px;opacity:.85}
@@ -466,12 +484,36 @@ body{font-size:15px;line-height:1.6}
 @media(max-width:560px){
   .site-header{position:relative}
   .brand-en{display:none}
-  .mine-link{display:block;position:absolute;right:0;bottom:10px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:17px;font-weight:700}
+  .mine-link{display:block;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:17px;font-weight:700}
   .mine-link[aria-current=true]{background:var(--orange-light);border-color:var(--orange);color:var(--brown)}
   .tabs .tab[data-tab=records]{display:none!important}
   .tabs.open .tab[data-tab=wiki]{grid-column:span 4}
   .more-btns .chip:last-child{grid-column:span 2}
 }
+/* 언어 선택 (2026-12-21) */
+.lang-pick{min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 14px var(--font-ui)}
+.lang-note{margin:10px 0 0}
+:root:lang(ja){--font-ui:Pretendard,"Hiragino Sans","Yu Gothic","Meiryo","Noto Sans JP",sans-serif}
+:root:lang(zh-Hans){--font-ui:Pretendard,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+/* 머리글 오른쪽 로그인·회원가입 (2026-12-21) — .chip 재사용 */
+.head-acts{display:flex;align-items:center;gap:8px;flex:none}
+.auth-head{display:flex;align-items:center;gap:8px}
+.auth-head:empty{display:none}
+.head-btn{min-height:44px;padding:6px 16px}
+.head-user{font-size:14px;color:var(--mute);max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head-user b{color:var(--ink)}
+@media(max-width:560px){
+  .head-acts{position:absolute;right:0;bottom:10px;gap:6px}
+  .head-btn{border-radius:999px;font-size:17px;padding:6px 14px}
+  .head-join,.head-user{display:none}
+}
+@media(max-width:560px){.lang-pick{padding:6px 4px;font-size:13px;max-width:76px}.brand-caption{max-width:118px}
+  /* 한국어가 아닐 때: 번역된 글자가 길어서 머리글만 조금 줄여요 */
+  :root:not(:lang(ko)) .brand h1{font-size:30px}
+  :root:not(:lang(ko)) .brand-caption{max-width:96px}
+  :root:not(:lang(ko)) .head-btn,:root:not(:lang(ko)) .mine-link{font-size:14px;padding:6px 9px}
+  :root:not(:lang(ko)) .head-acts{gap:4px}}
+@media(max-width:350px){.head-btn{padding:6px 10px;font-size:16px}}
 .mine-link.has::after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 8px 4px;border-radius:50%;background:var(--orange);vertical-align:middle}
 @media(max-width:350px){
   .brand-caption{font-size:12px}
