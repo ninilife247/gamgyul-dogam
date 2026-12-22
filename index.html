@@ -37,8 +37,8 @@
       <div class="hero-copy">
         <p class="hero-kicker" lang="en">JEJU CITRUS GUIDE</p>
         <h2 id="homeHeadline">제주의 계절을,<br>한 알에.</h2>
-        <p class="hero-description">여행하는 달에 만날 수 있는 감귤부터 골라 보세요.<br>제주의 맛을 발견하고, 기억하는 여행.</p>
-        <div class="hero-actions"><button class="ed-primary" data-ed-scroll="browse-heading">이달의 감귤 만나기</button><button class="ed-secondary" data-ex-entry="hub">감귤 체험관</button></div>
+        <p class="hero-description">여행하는 달에 만날 수 있는 감귤부터 골라 보세요.</p>
+        <div class="hero-actions"><button class="ed-primary" data-ed-scroll="browse-heading">이달의 감귤 만나기</button></div>
         <div id="todayStrip"></div>
       </div>
       <picture class="hero-picture"><source media="(max-width: 640px)" srcset="images/experience/editorial-mobile.webp"><img class="hero-image" src="images/experience/editorial-hero.webp" alt="한라산과 제주 돌담 앞 싱그러운 감귤, 연출 이미지" width="1536" height="1024" fetchpriority="high"></picture>
@@ -50,8 +50,6 @@
     </div>
     <div class="more-btns"><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
     <details class="quiz-disclosure" id="quizDisclosure"><summary>이름을 몰라도 돼요, 입맛만 알려 주세요</summary><div id="quiz"></div></details>
-    <nav class="home-sub" role="tablist" aria-label="첫 화면 보기"><button role="tab" id="hsTab-month" data-homesub="month" aria-controls="hsPanel-month" aria-selected="true">이달의 귤</button><button role="tab" id="hsTab-exp" data-homesub="exp" aria-controls="hsPanel-exp" aria-selected="false" tabindex="-1">체험하기</button><button role="tab" id="hsTab-trip" data-homesub="trip" aria-controls="hsPanel-trip" aria-selected="false" tabindex="-1">장보기 계획</button></nav>
-    <div class="home-sub-panel" role="tabpanel" id="hsPanel-month" aria-labelledby="hsTab-month">
     <section class="browse-panel" aria-labelledby="browse-heading">
       <div class="section-heading"><h2 id="browse-heading">여행하는 달에 만나는 귤</h2><label class="month-picker"><span>여행 월</span><select id="homeMonth" aria-label="여행 월 선택"></select></label></div>
       <div class="search-field"><input id="homeSearch" placeholder="귤 이름이나 가게에서 부르는 이름으로 찾아보세요" aria-label="귤 검색"></div>
@@ -59,8 +57,8 @@
       <div id="homeCards"></div>
       <button class="chip all-link" data-jump="varieties">전체 감귤 도감 보기 →</button>
     </section>
-    </div>
-    <div class="home-sub-panel" role="tabpanel" id="hsPanel-exp" aria-labelledby="hsTab-exp" hidden>
+    <nav class="home-sub" role="tablist" aria-label="더 둘러보기"><button role="tab" id="hsTab-exp" data-homesub="exp" aria-controls="hsPanel-exp" aria-selected="true">체험하기</button><button role="tab" id="hsTab-trip" data-homesub="trip" aria-controls="hsPanel-trip" aria-selected="false" tabindex="-1">장보기 계획</button></nav>
+    <div class="home-sub-panel" role="tabpanel" id="hsPanel-exp" aria-labelledby="hsTab-exp">
     <section class="ed-explore" aria-labelledby="edExplore">
       <div class="ed-section-heading"><div><p lang="en" class="ed-english">CITRUS EXPERIENCES</p><h2 id="edExplore">제주 감귤을 경험하는 방법</h2></div><button class="ed-text-link" data-ex-entry="hub">모든 체험 보기</button></div>
       <div class="ed-story-grid">
@@ -714,7 +712,7 @@ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.close
 function homeSubSet(k,focus){const tabs=[...document.querySelectorAll('[data-homesub]')];if(!tabs.length)return;
  tabs.forEach(t=>{const on=t.dataset.homesub===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));if(p)p.hidden=!on;if(on&&focus)t.focus();});}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-homesub]');if(t){homeSubSet(t.dataset.homesub);return;}
- const g=e.target.closest('[data-ed-scroll="browse-heading"]');if(g){homeSubSet('month');const h=document.getElementById('browse-heading');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});}});
+});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-homesub]');if(!t||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
  const ks=[...document.querySelectorAll('[data-homesub]')].map(b=>b.dataset.homesub),i=ks.indexOf(t.dataset.homesub);
  const n=e.key==='Home'?0:e.key==='End'?ks.length-1:(i+(e.key==='ArrowRight'?1:-1)+ks.length)%ks.length;homeSubSet(ks[n],true);});
