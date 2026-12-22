@@ -45,18 +45,13 @@
       <button class="bigb" data-jump="market"><img class="spot-icon" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48"><div><b>지금 사러 갈래요</b><small>가까운 시장 찾기</small></div><span aria-hidden="true">→</span></button>
       <button class="bigb" data-jump="varieties"><img class="spot-icon" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48"><div><b>귤 구경할래요</b><small>전체 도감 보기</small></div><span aria-hidden="true">→</span></button>
     </div>
-    <div class="more-btns"><button class="chip" data-chatgo="1">장보기 물어보기</button><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
-    <section class="card trip-promo" aria-labelledby="tripPromoTitle">
+    <div class="more-btns"><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
+    <section class="card trip-promo trip-promo-compact" aria-labelledby="tripPromoTitle">
       <div class="trip-promo-text">
         <p class="trip-promo-kicker">새 기능</p>
         <h2 id="tripPromoTitle">여행 날짜로 장보기 계획</h2>
         <p>도착하는 날과 머무는 곳을 고르면, 날마다 열리는 시장과 그때 살 귤을 알려 드려요.</p>
-        <ol class="trip-promo-steps"><li>질문 4개에 버튼으로 답해요</li><li>날짜별 장날과 추천 시장을 받아요</li><li>결과를 복사해 친구에게 보내요</li></ol>
         <div class="lp-actions"><button class="go" data-tripgo="1">장보기 계획 세우기 →</button><button class="chip" data-chatgo="1">물어보며 찾기</button></div>
-      </div>
-      <div class="trip-promo-shots">
-        <figure><img src="images/screens/trip-input.webp" alt="입력 화면: 도착하는 날을 고르는 첫 번째 질문" width="585" height="964" loading="lazy"><figcaption>입력 화면</figcaption></figure>
-        <figure><img src="images/screens/trip-result.webp" alt="결과 화면: 장보기 계획 요약과 추천 시장 목록" width="585" height="964" loading="lazy"><figcaption>결과 화면</figcaption></figure>
       </div>
     </section>
     <details class="quiz-disclosure" id="quizDisclosure"><summary>이름을 몰라도 돼요, 입맛만 알려 주세요</summary><div id="quiz"></div></details>
@@ -68,7 +63,7 @@
       <button class="chip all-link" data-jump="varieties">전체 감귤 도감 보기 →</button>
     </section>
     <div id="buyTips"></div>
-    <button class="chip all-link" data-jump="market">오늘 장이 서는 제주 시장 찾기 →</button>
+    <button class="chip all-link" data-mapgo="1">지도로 시장·체험 농장 보기 →</button>
     <div id="homeFaq"></div>
   </section><section id="p-market" hidden></section><section id="p-wiki" hidden></section><section id="p-varieties" hidden>
     <div class="section-heading"><h2 class="visual-heading"><img class="heading-spot" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48">전체 귤도감</h2></div><div class="lbl">여행 월 <small>월별 구매 가능 예상 품목</small></div>
@@ -629,7 +624,7 @@ function renderMarket(){
  let main;
  if(userPos){const sorted=markets.slice().sort((a,b)=>hav(userPos,MK_LL[a[0]]||[0,0])-hav(userPos,MK_LL[b[0]]||[0,0]));main=`<h3 class="mk-sec">가까운 시장 3곳</h3><div class="homegrid">${sorted.slice(0,3).map(card).join('')}</div>${sorted.length>3?`<details class="mk-more"><summary>나머지 시장 보기 (${sorted.length-3}곳)</summary><div class="homegrid">${sorted.slice(3).map(card).join('')}</div></details>`:''}`;}
  else main=[false,true].map(o=>`<h3 class="mk-sec">${o?'오일장 <small>정해진 날에만 열려요</small>':'매일 만나는 시장 <small>언제든 갈 수 있어요</small>'}</h3><div class="homegrid">${markets.filter(m=>!!m[3].length===o).map(card).join('')}</div>`).join('');
- document.getElementById('p-market').innerHTML=`<div class="mk-hero"><div class="mk-hero-t"><h2>어디서 살까요?</h2><p>귤 만나기 좋은 제주 시장 ${markets.length}곳이에요.</p></div><img class="market-spot" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48"></div>${fruitBox}${tripEntry()}${chatEntry()}${geoBox}${main}
+ document.getElementById('p-market').innerHTML=`<div class="mk-hero"><div class="mk-hero-t"><h2>어디서 살까요?</h2><p>귤 만나기 좋은 제주 시장 ${markets.length}곳이에요.</p></div><img class="market-spot" src="images/ui/basket.webp" alt="" aria-hidden="true" width="48" height="48"></div>${fruitBox}${tripEntry()}${chatEntry()}${mapBox(card)}${geoBox}${main}
  <p class="tag">정기 장날 기준 · 31일 및 휴장 여부는 방문 전 확인하세요.</p>${farmBox()}
 <div class="card mk-soon"><div class="mk-soon-top"><h3 class="nm">택배·판매처 연결</h3><span class="badge">준비 중</span></div><p>귤도감은 귤을 직접 팔지 않고 안내만 해요. 앞으로 믿을 수 있는 판매처와 택배 주문을 이어 드릴 계획이에요.</p><p class="tag">아직 주문할 수 없어요. 지금은 위의 시장 안내만 이용할 수 있어요.</p></div>
  <div class="card mk-foot"><button class="chip" data-jump="wiki">${ico('')}판매처 제보하기</button><p>출처: <a href="https://www.data.go.kr/data/15012894/standard.do" target="_blank" rel="noopener">전국전통시장표준데이터</a></p></div>`;}
@@ -655,6 +650,37 @@ function farmBox(){const F=window.GYUL_FARMS,T=window.GYUL_TRIP;if(!F||!T)return
   <div class="chips" role="group" aria-label="머무는 곳">${stays}</div><div class="chips" role="group" aria-label="체험 조건">${opts}</div>
   ${list.length?`<div class="homegrid">${list.map(card).join('')}</div>`:`<div class="card"><p>조건에 맞는 농장이 귤도감 자료에 없어요. 없는 농장을 지어내지 않을게요.</p><button class="chip" data-farmclear="1">조건 풀기</button></div>`}
   <p class="tag">출처: ${esc(F.SOURCE)}. 귤도감이 고른 몇 곳이라 제주의 체험 농장 전체가 아니에요.</p></section>`;}
+/* 지도 한 장 — 시장(MK_LL)과 귤 따기 체험 농장을 제주 윤곽 위에 표시해요.
+   외부 지도 없이 그린 그림이라 위치는 대략이에요. 정확한 길은 네이버·카카오 지도 링크로 안내해요.
+   농장 좌표는 주소의 읍·동 중심 대략값이에요(농장 페이지에 좌표가 없어서). */
+const FARM_LL={'서귀포시 신효동':[33.262,126.597],'서귀포시 남원읍':[33.280,126.719],'제주시 화북이동':[33.517,126.571],'서귀포시 성산읍':[33.447,126.912],'제주시 애월읍':[33.463,126.331]};
+const JEJU_LINE=[[126.163,33.300],[126.240,33.392],[126.310,33.462],[126.420,33.492],[126.490,33.512],[126.530,33.522],[126.600,33.530],[126.680,33.543],[126.760,33.558],[126.860,33.530],[126.920,33.500],[126.945,33.458],[126.900,33.425],[126.840,33.328],[126.720,33.272],[126.620,33.243],[126.560,33.236],[126.480,33.240],[126.410,33.243],[126.330,33.222],[126.260,33.202],[126.200,33.238]];
+const mapXY=(ll)=>[Math.round((ll[1]-126.12)*835),Math.round((33.60-ll[0])*1000)];
+let mapSel=0;
+function mapPlaces(){const dd=new Date().getDate(),F=window.GYUL_FARMS;
+ const mk=markets.filter(m=>MK_LL[m[0]]).map(m=>({kind:'mk',name:m[0],ll:MK_LL[m[0]],m,today:m[3].includes(dd%10)}));
+ const fm=F?F.FARMS.filter(f=>FARM_LL[f.addr]).map(f=>({kind:'farm',name:f.name.split(' (')[0],ll:FARM_LL[f.addr],f})):[];
+ return mk.concat(fm).map((p,i)=>Object.assign(p,{no:i+1}));}
+function mapBox(card){const P=mapPlaces();if(!P.length)return '';if(mapSel>=P.length)mapSel=0;const sel=P[mapSel];
+ const pts=JEJU_LINE.map(x=>mapXY([x[1],x[0]])),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2].join(','),line='M'+mid(pts[pts.length-1],pts[0])+pts.map((q,i)=>' Q'+q.join(',')+' '+mid(q,pts[(i+1)%pts.length])).join('')+'Z',hl=mapXY([33.361,126.533]);
+ const dot=p=>{const [x,y]=mapXY(p.ll),on=p===sel,lab=(p.kind==='mk'?'시장':'체험 농장')+' '+p.name+(p.today?', 오늘 장날':'');
+  return `<g class="map-pin ${p.kind}${on?' on':''}${p.today?' today':''}" data-mapsel="${p.no-1}" role="button" tabindex="0" aria-label="${esc(lab)}" aria-pressed="${on}"><circle class="hit" cx="${x}" cy="${y}" r="30"/>${p.kind==='mk'?`<circle class="mark" cx="${x}" cy="${y}" r="17"/>`:`<rect class="mark" x="${x-15}" y="${y-15}" width="30" height="30" rx="5"/>`}<text x="${x}" y="${y+7}">${p.no}</text></g>`;};
+ const me=userPos?(()=>{const [x,y]=mapXY(userPos);return x>0&&x<726&&y>0&&y<430?`<circle class="map-me" cx="${x}" cy="${y}" r="9"><title>내 위치(대략)</title></circle>`:''})():'';
+ const q=encodeURIComponent(sel.name);
+ const detail=sel.kind==='mk'?card(sel.m):`<article class="card mk-card"><div class="mk-top"><span class="mk-badge">귤 따기 체험</span></div><h3 class="nm">${esc(sel.f.name)}</h3><ul class="mk-info"><li><span>${esc(sel.f.addr)} (지도 위치는 읍·동 대략)</span></li><li><span>체험 시기: ${sel.f.season?esc(sel.f.season):'정보 없음'}</span></li></ul><div class="mk-actions"><a class="mk-btn primary" target="_blank" rel="noopener" href="https://map.naver.com/p/search/${q}">네이버 지도로 길 찾기</a><a class="mk-btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${q}">카카오맵으로 길 찾기</a></div><button class="chip" data-farmjump="1">체험 농장 목록에서 보기 ↓</button></article>`;
+ const names=P.map(p=>`<button class="chip map-chip" data-mapsel="${p.no-1}" aria-pressed="${p===sel}"><span class="map-no ${p.kind}" aria-hidden="true">${p.no}</span>${esc(p.name)}${p.today?' · 오늘 장날':''}</button>`).join('');
+ return `<section class="card mk-map" id="mkMap" aria-labelledby="mapH"><h3 class="mk-sec" id="mapH" tabindex="-1">지도로 한눈에 <small>시장 ${P.filter(p=>p.kind==='mk').length}곳 · 귤 따기 체험 농장 ${P.filter(p=>p.kind==='farm').length}곳</small></h3>
+  <svg class="map-svg" viewBox="0 0 726 430" role="group" aria-label="제주 지도: 번호를 누르면 아래에 자세한 정보가 나와요"><path class="map-land" d="${line}"/><path class="map-peak" d="M${hl[0]-16},${hl[1]+12} L${hl[0]},${hl[1]-12} L${hl[0]+16},${hl[1]+12} Z"/><text class="map-label" x="${hl[0]}" y="${hl[1]+38}">한라산</text><text class="map-label" x="200" y="60">제주시 쪽</text><text class="map-label" x="560" y="412">서귀포 쪽</text>${me}${P.map(dot).join('')}</svg>
+  <p class="map-legend map-key"><span><span class="map-no mk" aria-hidden="true">●</span> 시장</span><span><span class="map-no farm" aria-hidden="true">■</span> 귤 따기 체험 농장</span><span><span class="map-no today" aria-hidden="true">●</span> 오늘 장날</span></p>
+  <div class="map-detail" aria-live="polite">${detail}</div>
+  <details class="mk-more map-more"><summary>이름으로 고르기 (${P.length}곳)</summary><div class="chips map-names" role="group" aria-label="장소 고르기">${names}</div></details>
+  <p class="tag">그림 지도라 위치는 대략이에요. 정확한 길은 지도 앱 버튼으로 확인하세요.</p></section>`;}
+function mapPick(i){mapSel=+i;renderMarket();const n=document.querySelector('.map-detail .nm');if(n){n.setAttribute('tabindex','-1');n.focus({preventScroll:true});}}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-mapsel],[data-mapgo],[data-farmjump]');if(!g)return;
+ if(g.dataset.mapsel!=null)mapPick(g.dataset.mapsel);
+ else if(g.dataset.mapgo){marketFruit='';trip.on=false;chat.on=false;jump('market');setTimeout(()=>{const m=document.getElementById('mkMap');if(m)m.scrollIntoView({block:'start'});},50);}
+ else if(g.dataset.farmjump){const f=document.getElementById('farmSec');if(f)f.scrollIntoView({block:'start'});}});
+document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-mapsel]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mapPick(g.dataset.mapsel);}});
 function farmRe(sel){renderMarket();if(typeof document.querySelector!=='function')return;const n=document.querySelector(sel)||document.getElementById('farmH');if(n&&n.focus)n.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.farmstay){farmF.stay=d.farmstay;farmRe('[data-farmstay="'+d.farmstay+'"]');}

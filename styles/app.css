@@ -749,3 +749,38 @@ a.chip{color:var(--ink)}
 .admin-confirm{margin:10px 0}
 .admin-confirm h3:focus{outline:none}
 .site-header>.chip{flex:none}
+
+/* 첫 화면 정리: 장보기 계획 카드는 글과 버튼만 */
+.trip-promo.trip-promo-compact{grid-template-columns:1fr}
+.trip-promo-compact .trip-promo-text>p:not(.trip-promo-kicker){margin-bottom:14px}
+/* 사러 가기 — 지도 한 장 (그림 지도, 위치는 대략) */
+.mk-map{margin:12px 0}
+.mk-map .mk-sec{margin-top:0}
+.map-svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto}
+.map-land{fill:var(--orange-soft);stroke:var(--brown-muted);stroke-width:2;stroke-linejoin:round}
+.map-peak{fill:var(--border);stroke:var(--brown-muted);stroke-width:2}
+.map-label{font-family:var(--font-ui);font-size:20px;fill:var(--mute);text-anchor:middle}
+.map-pin{cursor:pointer}
+.map-pin .hit{fill:transparent}
+.map-pin .mark{stroke:var(--brown);stroke-width:2}
+.map-pin.mk .mark{fill:var(--orange)}
+.map-pin.farm .mark{fill:var(--surface)}
+.map-pin.today .mark{stroke:var(--accent-text);stroke-width:5}
+.map-pin.on .mark{fill:var(--brown)}
+.map-pin text{font-family:var(--font-ui);font-size:20px;font-weight:700;fill:var(--brown);text-anchor:middle;pointer-events:none}
+.map-pin.on text{fill:var(--surface)}
+.map-pin:focus-visible{outline:none}
+.map-pin:focus-visible .mark{stroke:var(--accent-text);stroke-width:6}
+.map-me{fill:var(--accent-text);stroke:var(--surface);stroke-width:3}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:14px;color:var(--mute)}
+.map-no{display:inline-block;min-width:1.6em;font-weight:700;text-align:center}
+.map-no.mk,.map-no.today{color:var(--orange)}
+.map-no.today{color:var(--accent-text)}
+.map-no.farm{color:var(--brown)}
+.map-chip{min-height:44px}
+.map-chip[aria-pressed="true"]{background:var(--orange-light);border-color:var(--orange)}
+.map-detail{margin-top:10px}
+@media(min-width:900px){
+  .mk-map{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"h h" "svg detail" "key detail" "more detail" "tag tag";column-gap:24px;align-items:start}
+  .mk-map>.mk-sec{grid-area:h}.mk-map>.map-svg{grid-area:svg}.mk-map>.map-key{grid-area:key}.mk-map>.map-more{grid-area:more}.mk-map>.map-detail{grid-area:detail;margin-top:0}.mk-map>.tag{grid-area:tag}
+}
