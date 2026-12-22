@@ -309,3 +309,5 @@ h1,h2,h3,h4,
  .ed-story-text small{display:none}
  .ed-story-text strong{font-size:17px}
 }
+/* 체험관 타일에 테두리를 넣었으니 글에도 안쪽 여백 */
+.exp-tile .exp-tile-copy{padding:12px 14px 16px;border-bottom:0}
