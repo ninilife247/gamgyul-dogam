@@ -19,7 +19,7 @@
 
 <div class="wrap">
   <header class="site-header">
-  <div class="brand"><h1>귤도감<span class="logo-dot" aria-hidden="true"></span></h1><span class="brand-caption">제주 감귤 쇼핑 가이드</span></div>
+  <div class="brand"><h1><a class="brand-home" href="#home" data-home="1" aria-label="귤도감 첫 화면으로">귤도감<span class="logo-dot" aria-hidden="true"></span></a></h1><span class="brand-caption">제주 감귤 쇼핑 가이드</span></div>
   <div class="head-acts"><select id="langPick" class="lang-pick no-i18n" aria-label="언어 · Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option></select><span class="auth-head" id="authHead"></span><button class="mine-link" id="mineLink" data-jump="records">내 기록</button></div>
 </header>
 <p class="tag lang-note" id="langNote" hidden>일부 긴 설명, 출처, 대화창 답은 한국어로만 나와요. 시장 이름은 현지에서 찾기 쉽게 한국어로 두었어요.</p>
@@ -1057,6 +1057,8 @@ function render(){
   document.querySelectorAll('.editorial-bottom [data-jump]').forEach(b=>b.setAttribute('aria-current',b.dataset.jump===S.tab?'page':'false'));
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='home')resetToday();S.tab=b.dataset.tab;try{location.hash=S.tab}catch(e){}render();window.scrollTo(0,0)});
+/* 로고(귤도감)를 누르면 첫 화면 맨 위로 */
+document.querySelectorAll('[data-home]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();resetToday();S.tab='home';try{location.hash='home'}catch(_){}render();window.scrollTo(0,0)}));
 /* 소개 페이지(landing.html)에서 바로 들어오는 주소: #trip 장보기 계획, #chat 장보기 물어보기, #quiz 질문형 추천 */
 function hashEntry(h){
  if(h==='chat'&&window.GYUL_CHAT){S.tab='market';chatOpen();try{history.replaceState(null,'','#market')}catch(e){}return true}

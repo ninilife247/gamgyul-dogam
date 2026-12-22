@@ -792,3 +792,7 @@ a.chip{color:var(--ink)}
 .home-sub [role=tab]:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
 .home-sub-panel>.ed-explore{margin-top:18px}
 .home-sub-panel>.trip-promo{margin-top:18px}
+
+/* 로고 링크: 글자 모양은 그대로, 누르면 첫 화면 */
+.brand-home{color:inherit;text-decoration:none;display:inline-flex;align-items:flex-start;min-height:44px}
+.brand-home:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
