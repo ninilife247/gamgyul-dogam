@@ -784,3 +784,11 @@ a.chip{color:var(--ink)}
   .mk-map{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"h h" "svg detail" "key detail" "more detail" "tag tag";column-gap:24px;align-items:start}
   .mk-map>.mk-sec{grid-area:h}.mk-map>.map-svg{grid-area:svg}.mk-map>.map-key{grid-area:key}.mk-map>.map-more{grid-area:more}.mk-map>.map-detail{grid-area:detail;margin-top:0}.mk-map>.tag{grid-area:tag}
 }
+
+/* 첫 화면 안쪽 탭 — 위 메뉴와 헷갈리지 않게 밑줄 글자처럼 가볍게 */
+.home-sub{display:flex;gap:4px;margin:22px 0 6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.home-sub [role=tab]{flex:1 0 auto;min-height:48px;padding:10px 14px;border:0;border-bottom:3px solid transparent;background:none;font:700 17px/1.2 var(--font-ui);color:var(--mute);cursor:pointer}
+.home-sub [role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--orange)}
+.home-sub [role=tab]:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.home-sub-panel>.ed-explore{margin-top:18px}
+.home-sub-panel>.trip-promo{margin-top:18px}

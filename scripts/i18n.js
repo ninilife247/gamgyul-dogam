@@ -4,7 +4,12 @@
 (function(){
 var LANGS=['ko','en','ja','zh'];
 /* 한 줄: 한국어|English|日本語|中文 */
-var RAW=`감귤 체험관|Citrus experiences|柑橘体験館|柑橘体验馆
+var RAW=`이달의 귤|This month|今月の柑橘|本月柑橘
+체험하기|Experiences|体験する|体验
+장보기 계획|Shopping plan|買い物プラン|购物计划
+추천 시기|Best season|おすすめの時期|推荐时期
+첫 화면 보기|Home sections|ホームの表示|首页分区
+감귤 체험관|Citrus experiences|柑橘体験館|柑橘体验馆
 체험관|Experiences|体験館|体验馆
 제주의 계절을,|Jeju's seasons,|済州の季節を、|济州的四季，
 한 알에.|in every citrus.|ひと粒に。|凝于一颗柑橘。

@@ -50,6 +50,8 @@
     </div>
     <div class="more-btns"><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
     <details class="quiz-disclosure" id="quizDisclosure"><summary>이름을 몰라도 돼요, 입맛만 알려 주세요</summary><div id="quiz"></div></details>
+    <nav class="home-sub" role="tablist" aria-label="첫 화면 보기"><button role="tab" id="hsTab-month" data-homesub="month" aria-controls="hsPanel-month" aria-selected="true">이달의 귤</button><button role="tab" id="hsTab-exp" data-homesub="exp" aria-controls="hsPanel-exp" aria-selected="false" tabindex="-1">체험하기</button><button role="tab" id="hsTab-trip" data-homesub="trip" aria-controls="hsPanel-trip" aria-selected="false" tabindex="-1">장보기 계획</button></nav>
+    <div class="home-sub-panel" role="tabpanel" id="hsPanel-month" aria-labelledby="hsTab-month">
     <section class="browse-panel" aria-labelledby="browse-heading">
       <div class="section-heading"><h2 id="browse-heading">여행하는 달에 만나는 귤</h2><label class="month-picker"><span>여행 월</span><select id="homeMonth" aria-label="여행 월 선택"></select></label></div>
       <div class="search-field"><input id="homeSearch" placeholder="귤 이름이나 가게에서 부르는 이름으로 찾아보세요" aria-label="귤 검색"></div>
@@ -57,6 +59,8 @@
       <div id="homeCards"></div>
       <button class="chip all-link" data-jump="varieties">전체 감귤 도감 보기 →</button>
     </section>
+    </div>
+    <div class="home-sub-panel" role="tabpanel" id="hsPanel-exp" aria-labelledby="hsTab-exp" hidden>
     <section class="ed-explore" aria-labelledby="edExplore">
       <div class="ed-section-heading"><div><p lang="en" class="ed-english">CITRUS EXPERIENCES</p><h2 id="edExplore">제주 감귤을 경험하는 방법</h2></div><button class="ed-text-link" data-ex-entry="hub">모든 체험 보기</button></div>
       <div class="ed-story-grid">
@@ -69,6 +73,8 @@
       </div>
       <div class="ed-extras"><button class="ed-text-link" data-ex-entry="farm">나만의 감귤 농장</button><button class="ed-text-link" data-ex-entry="passport">감귤 여권</button><button class="ed-text-link" data-ex-entry="label">라벨 해독기</button><button class="ed-text-link" data-ex-entry="quiz">감귤 퀴즈</button></div>
     </section>
+    </div>
+    <div class="home-sub-panel" role="tabpanel" id="hsPanel-trip" aria-labelledby="hsTab-trip" hidden>
     <section class="card trip-promo" aria-labelledby="tripPromoTitle">
       <div class="trip-promo-text">
         <p class="trip-promo-kicker" lang="en">PLAN YOUR TRIP</p>
@@ -82,6 +88,7 @@
       </div>
       </details></div>
     </section>
+    </div>
     <div id="buyTips"></div>
     <button class="chip all-link" data-mapgo="1">지도로 시장·체험 농장 보기 →</button>
     <div id="homeFaq"></div>
@@ -408,6 +415,7 @@ const peakLabel=v=>MN[v.p[0]-1]+(v.p[0]!==v.p[1]?"~"+MN[v.p[1]-1]:"");
 function monthStatus(v,m){const r=buyRange(v);if(!r||!canBuy(v,m))return "";if(STORE[v.id]&&inR(m,STORE[v.id]))return "저장 물량 위주";if(inR(m,v.p))return "주요 제철 · 추천 시기";if(m===r[0])return "출하 시작";return "구매 가능";}
 /* 판매 자료가 없을 때 보여 줄 수확 시기(a). 0이면 자료 없음 */
 function harvest(v){return !v.custom&&v.a&&v.a[0]>0?v.a:null}
+function recLabel(v){const p=v.p;if(!p||!buyRange(v))return buyLabel(v);return '추천 시기 · '+(p[0]===p[1]?MN[p[0]-1]:MN[p[0]-1]+'~'+MN[p[1]-1]);}
 function buyLabel(v){const r=buyRange(v);return r?MN[r[0]-1]+'~'+MN[r[1]-1]:'구매 시기 확인 필요';}
 const VIEWS={month:'이번 달 귤',all:'모든 월 귤',table:'표로 한눈에 보기'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -602,8 +610,8 @@ function renderHome(){
   vs0=vs0.filter(v=>homeTaste==='all'||homeTaste==='sweet'&&v.sw>=4||homeTaste==='sour'&&v.so>=3||homeTaste==='juice'&&/과즙|즙/.test(v.d));
   let vs=q?vs0:vs0.filter(v=>buyPeak(v,S.sel)),late=q?[]:vs0.filter(v=>!buyPeak(v,S.sel));
   const showTyvek=(homeTaste==='all'||homeTaste==='sweet')&&!!tyvekCard(S.sel,q);
-  const compactTyvek=showTyvek?`<article class="card fruit-preview"><figure class="fruit-art"><img class="real-fruit" src="images/tyvek.jpg" alt="타이벡 감귤 일러스트" loading="lazy"></figure><div class="preview-body"><h3 class="nm">타이벡 감귤</h3><div class="tag">10월~2월 · 재배방식</div><p>흰 반사 시트로 키운 감귤</p><button class="detail-link" data-opentyvek="1">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`:'';
-  const prev=v=>`<article class="card fruit-preview">${fruitArt(v)}<div class="preview-body"><h3 class="nm">${esc(v.n.split(' (')[0])}</h3><div class="tag">${buyLabel(v)}</div><p>${ONE[v.id]?ONE[v.id].map(esc).join(' · '):esc(v.d.split('.')[0])}</p><button class="detail-link" data-openfruit="${v.id}">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`;
+  const compactTyvek=showTyvek?`<article class="card fruit-preview"><figure class="fruit-art"><img class="real-fruit" src="images/tyvek.jpg" alt="타이벡 감귤 일러스트" loading="lazy"></figure><div class="preview-body"><h3 class="nm">타이벡 감귤</h3><div class="tag">추천 시기 · 11월~12월 · 재배방식</div><p>흰 반사 시트로 키운 감귤</p><button class="detail-link" data-opentyvek="1">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`:'';
+  const prev=v=>`<article class="card fruit-preview">${fruitArt(v)}<div class="preview-body"><h3 class="nm">${esc(v.n.split(' (')[0])}</h3><div class="tag">${recLabel(v)}</div><p>${ONE[v.id]?ONE[v.id].map(esc).join(' · '):esc(v.d.split('.')[0])}</p><button class="detail-link" data-openfruit="${v.id}">자세히 보기 <span aria-hidden="true">→</span></button></div></article>`;
   const tyPeak=!q&&[11,12].includes(S.sel),tyMain=showTyvek&&(q||tyPeak),tyLate=showTyvek&&!tyMain;
   const fruits=vs.map(prev).join(''),lateFruits=late.map(prev).join('')+(tyLate?compactTyvek:'');
   const lateN=late.length+(tyLate?1:0),mainN=vs.length+(tyMain?1:0);
@@ -702,6 +710,14 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-mapsel],[d
  else if(g.dataset.mapgo){marketFruit='';trip.on=false;chat.on=false;jump('market');setTimeout(()=>{const m=document.getElementById('mkMap');if(m)m.scrollIntoView({block:'start'});},50);}
  else if(g.dataset.farmjump){const f=document.getElementById('farmSec');if(f)f.scrollIntoView({block:'start'});}});
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-mapsel]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();mapPick(g.dataset.mapsel);}});
+/* 첫 화면 안쪽 탭 — 이달의 귤 · 체험하기 · 장보기 계획. 길게 내리지 않고 골라 보게 해요(저장하지 않음). */
+function homeSubSet(k,focus){const tabs=[...document.querySelectorAll('[data-homesub]')];if(!tabs.length)return;
+ tabs.forEach(t=>{const on=t.dataset.homesub===k;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;const p=document.getElementById(t.getAttribute('aria-controls'));if(p)p.hidden=!on;if(on&&focus)t.focus();});}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-homesub]');if(t){homeSubSet(t.dataset.homesub);return;}
+ const g=e.target.closest('[data-ed-scroll="browse-heading"]');if(g){homeSubSet('month');const h=document.getElementById('browse-heading');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-homesub]');if(!t||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+ const ks=[...document.querySelectorAll('[data-homesub]')].map(b=>b.dataset.homesub),i=ks.indexOf(t.dataset.homesub);
+ const n=e.key==='Home'?0:e.key==='End'?ks.length-1:(i+(e.key==='ArrowRight'?1:-1)+ks.length)%ks.length;homeSubSet(ks[n],true);});
 function farmRe(sel){renderMarket();if(typeof document.querySelector!=='function')return;const n=document.querySelector(sel)||document.getElementById('farmH');if(n&&n.focus)n.focus({preventScroll:true});}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.farmstay){farmF.stay=d.farmstay;farmRe('[data-farmstay="'+d.farmstay+'"]');}
