@@ -64,3 +64,10 @@
 .exp-hotspot:hover:not(:disabled),.exp-hotspot:focus-visible{background:var(--orange-light);outline:2px solid var(--orange)}
 .exp-hotspot:disabled{opacity:.55;cursor:default}
 @media(max-width:420px){.exp-hotspot{font-size:16px;padding:6px 8px;min-height:34px}}
+
+/* 묶음 그림(2×2)을 카드 비율에 맞춰 늘리지 않도록, 카드에는 잘라 둔 한 장을 cover로 써요 */
+.exp-promo-img{background:var(--orange-soft) url('../images/experience/seasons-q1.webp') center/cover}
+.exp-cover-season{background-image:url('../images/experience/seasons-q1.webp');background-size:cover;background-position:center}
+.exp-cover-farm{background-image:url('../images/experience/farm-q1.webp');background-size:cover;background-position:center}
+.exp-cover-kitchen{background-image:url('../images/experience/kitchen-q1.webp');background-size:cover;background-position:center}
+.exp-cover-travel{background-image:url('../images/experience/orchard-card.webp');background-size:cover;background-position:center}

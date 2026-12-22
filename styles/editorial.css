@@ -73,8 +73,8 @@ h2,h3,.h2,.nm{letter-spacing:-.045em;line-height:1.3;font-weight:700}
 .ed-story{position:relative;isolation:isolate;display:flex;align-items:end;overflow:hidden;border:0;background:var(--ed-green);border-radius:var(--ed-radius);padding:0;cursor:pointer;text-align:left;color:var(--ed-hero-text);min-width:0}
 .ed-story-market{grid-row:span 2}.ed-story-orchard{grid-column:span 2}
 .ed-story img,.ed-story-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
-.ed-orchard-img{background:url('../images/experience/seasons.webp') 100% 100%/200% 200%}
-.ed-kitchen-img{background:url('../images/experience/kitchen.webp') 0 100%/200% 200%}
+.ed-orchard-img{background:url('../images/experience/orchard-card.webp') center/cover}
+.ed-kitchen-img{background:url('../images/experience/kitchen-card.webp') center/cover}
 .ed-story::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(23,26,19,.85),rgba(23,26,19,.16) 58%,transparent 80%)}
 .ed-story:hover img,.ed-story:hover .ed-story-img{transform:scale(1.035)}
 .ed-story-text{display:grid;gap:5px;padding:clamp(16px,2.4vw,30px);line-height:1.2;width:100%}
@@ -181,7 +181,7 @@ h2,h3,.h2,.nm{letter-spacing:-.045em;line-height:1.3;font-weight:700}
  .ed-section-heading{align-items:end;gap:6px;margin-bottom:13px}
  .ed-english{font-size:10px;margin-bottom:5px}
  .ed-section-heading .ed-text-link{font-size:12px;white-space:nowrap;min-height:34px}
- .ed-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:230px 190px 180px;gap:8px}
+ .ed-story-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:230px 190px 150px;gap:8px}
  .ed-story-market{grid-column:1/-1}.ed-story-orchard{grid-column:1/-1}
  .ed-story-text{padding:13px;gap:4px}
  .ed-story-text strong{font-size:19px}.ed-story-market .ed-story-text strong{font-size:27px}
