@@ -43,6 +43,23 @@ h1.sm{font-size:100px}
 .phones .phone{width:360px;height:780px}
 .phones .phone:nth-child(2){margin-top:70px}
 
+/* 기능 줄의 작은 그림 대신 사이트 사진·일러스트 */
+.feat.pics img{width:150px;height:100px;object-fit:cover;border-radius:var(--radius-small);border:2px solid var(--orange)}
+/* 휴대폰 옆 큰 사진 */
+.photo{flex:none;width:380px;margin-top:70px;padding:12px;text-align:center}
+.photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-small)}
+.photo figcaption{font-family:var(--font-display);font-size:40px;margin-top:8px}
+.photo.tall img{aspect-ratio:4/5}
+/* 배운 점: 귤 그림 줄 */
+.fruits{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.fruits img{width:92px;height:92px;object-fit:cover;border-radius:12px;border:2px solid var(--line);background:var(--card)}
+.was .fruits img{width:64px;height:64px;opacity:.75}
+.now .fruits img{width:120px;height:120px;border-color:var(--orange)}
+/* 마무리: 사진 띠 */
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:30px}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-small);border:2px solid var(--orange)}
+.end .qr{margin-left:auto}
+
 /* 3장: 시연 3단계를 한 장에 */
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .qr{display:flex;align-items:center;gap:22px;padding:14px 22px 14px 14px}
@@ -68,10 +85,10 @@ h1.sm{font-size:100px}
 @keyframes tapblink{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){.slide[data-steps] .step.cur .tap{animation:none}}
 /* 4장: 배운 점 하나 — 처음 생각 → 지금 */
-.vs{display:grid;grid-template-columns:1fr 300px 1fr;gap:30px;align-items:center;margin-top:64px;flex:1;max-height:520px}
+.vs{display:grid;grid-template-columns:1fr 300px 1fr;gap:30px;align-items:center;margin-top:50px;flex:1;max-height:640px}
 .vs .box{padding:48px 50px;height:100%;display:flex;flex-direction:column;justify-content:center}
 .vs small{font-size:34px;font-weight:800;color:var(--mute)}
-.vs .box b{display:block;font-family:var(--font-display);font-weight:400;font-size:92px;line-height:1.12;margin-top:16px}
+.vs .box b{display:block;font-family:var(--font-display);font-weight:400;font-size:84px;line-height:1.12;margin-top:16px}
 .vs .box span{display:block;font-size:36px;line-height:1.45;font-weight:600;color:var(--mute);margin-top:24px}
 .vs .was b{color:var(--mute)}
 .now{border-color:var(--orange)}
@@ -130,10 +147,10 @@ h1.sm{font-size:100px}
     <div>
       <div class="kicker a">해결 · 귤도감</div>
       <h1 class="sm a a1">이름을 몰라도<br>쓰는 귤 길잡이</h1>
-      <ul class="feat">
-        <li class="box a a2"><img src="../images/ui/mandarin.webp" alt=""><div><b>질문 2개로 귤 추천</b><span>맛과 누가 먹을지만 고르면 돼요</span></div></li>
-        <li class="box a a3"><img src="../images/ui/basket.webp" alt=""><div><b>여행 날짜로 장보기 계획</b><span>날마다 열리는 시장과 살 귤</span></div></li>
-        <li class="box a a4"><img src="../images/ui/booklet.webp" alt=""><div><b>가입 없이 바로 사용</b><span>어려운 말은 쉬운 말로 풀었어요</span></div></li>
+      <ul class="feat pics">
+        <li class="box a a2"><img src="../images/hgh.jpg" alt=""><div><b>질문 2개로 귤 추천</b><span>맛과 누가 먹을지만 고르면 돼요</span></div></li>
+        <li class="box a a3"><img src="../images/experience/market.webp" alt=""><div><b>여행 날짜로 장보기 계획</b><span>날마다 열리는 시장과 살 귤</span></div></li>
+        <li class="box a a4"><img src="../images/experience/orchard-card.webp" alt=""><div><b>가입 없이 바로 사용</b><span>어려운 말은 쉬운 말로 풀었어요</span></div></li>
       </ul>
     </div>
     <div class="phones">
@@ -169,13 +186,14 @@ h1.sm{font-size:100px}
     <div>
       <div class="kicker a">하나 더</div>
       <h1 class="sm a a1">시장 말고,<br>밭에서 따서 사기</h1>
-      <ul class="feat">
-        <li class="box a a2"><img src="../images/ui/basket.webp" alt=""><div><b>귤 따기 체험 농장 5곳</b><span>비짓제주에 소개된 농장만 골랐어요</span></div></li>
-        <li class="box a a3"><img src="../images/ui/mandarin.webp" alt=""><div><b>머무는 곳·조건으로 고르기</b><span>아이·가족 소개, 하우스 체험</span></div></li>
-        <li class="box a a4"><img src="../images/ui/booklet.webp" alt=""><div><b>이번 달 체험 여부</b><span>예약은 농장에 직접 (연결 준비 중)</span></div></li>
+      <ul class="feat pics">
+        <li class="box a a2"><img src="../images/experience/orchard-card.webp" alt=""><div><b>귤 따기 체험 농장</b><span>비짓제주에 소개된 농장만 골랐어요</span></div></li>
+        <li class="box a a3"><img src="../images/house.jpg" alt=""><div><b>머무는 곳·조건 고르기</b><span>아이·가족 소개, 하우스 체험</span></div></li>
+        <li class="box a a4"><img src="../images/native.jpg" alt=""><div><b>이번 달 체험 여부</b><span>예약은 농장에 직접 (연결 준비 중)</span></div></li>
       </ul>
     </div>
     <div class="phones">
+      <figure class="photo box tall a a4"><img src="../images/experience/farm-q1.webp" alt="돌담 사이 제주 감귤밭"><figcaption>밭에서 직접 따요</figcaption></figure>
       <div class="phone a a3"><img src="../images/demo/demo-4-farm.png" alt="사러 가기 탭의 귤 따기 체험: 머무는 곳·조건 버튼과 서귀포감귤박물관 농장 카드"></div>
     </div>
   </div>
@@ -186,13 +204,14 @@ h1.sm{font-size:100px}
     <div>
       <div class="kicker a">한눈에</div>
       <h1 class="sm a a1">시장·체험농장<br>지도 한 장에</h1>
-      <ul class="feat">
-        <li class="box a a2"><img src="../images/ui/basket.webp" alt=""><div><b>시장 7곳 · 체험농장 5곳</b><span>사러 가기 탭 맨 위에 모았어요</span></div></li>
-        <li class="box a a3"><img src="../images/ui/mandarin.webp" alt=""><div><b>오늘 장날은 진한 테두리</b><span>오늘 장이 서는 시장이 바로 보여요</span></div></li>
-        <li class="box a a4"><img src="../images/ui/booklet.webp" alt=""><div><b>번호를 누르면 길 찾기</b><span>네이버·카카오 지도로 이어져요</span></div></li>
+      <ul class="feat pics">
+        <li class="box a a2"><img src="../images/experience/market.webp" alt=""><div><b>시장·체험농장 한곳에</b><span>사러 가기 탭 맨 위 지도에 모았어요</span></div></li>
+        <li class="box a a3"><img src="../images/bt.jpg" alt=""><div><b>오늘 장날은 진한 테두리</b><span>오늘 장이 서는 시장이 바로 보여요</span></div></li>
+        <li class="box a a4"><img src="../images/experience/seasons-q1.webp" alt=""><div><b>번호를 누르면 길 찾기</b><span>네이버·카카오 지도로 이어져요</span></div></li>
       </ul>
     </div>
     <div class="phones">
+      <figure class="photo box tall a a4"><img src="../images/experience/market.webp" alt="제주 시장 감귤 진열대"><figcaption>시장에서 사거나</figcaption></figure>
       <div class="phone a a3"><img src="../images/demo/demo-5-map.png" alt="사러 가기 탭의 지도: 제주 윤곽 위 시장과 농장 번호, 3번 제주시민속오일시장을 고른 화면"></div>
     </div>
   </div>
@@ -203,10 +222,10 @@ h1.sm{font-size:100px}
     <div>
       <div class="kicker a">새로 더한 것</div>
       <h1 class="sm a a1">보고, 만지고,<br>기억하는 체험관</h1>
-      <ul class="feat">
-        <li class="box a a2"><img src="../images/ui/basket.webp" alt=""><div><b>가상 감귤 시장</b><span>제철 귤을 담고 예산을 계산해요</span></div></li>
-        <li class="box a a3"><img src="../images/ui/mandarin.webp" alt=""><div><b>시식 연구소 · 사계절</b><span>맛 균형과 열두 달 귤밭, 내 농장도</span></div></li>
-        <li class="box a a4"><img src="../images/ui/booklet.webp" alt=""><div><b>감귤 여권 · 퀴즈</b><span>맛본 귤 기록, 상자 라벨 읽기</span></div></li>
+      <ul class="feat pics">
+        <li class="box a a2"><img src="../images/experience/market.webp" alt=""><div><b>가상 감귤 시장</b><span>제철 귤을 담고 예산을 계산해요</span></div></li>
+        <li class="box a a3"><img src="../images/experience/lab.webp" alt=""><div><b>시식 연구소 · 사계절</b><span>맛 균형과 열두 달 귤밭, 내 농장도</span></div></li>
+        <li class="box a a4"><img src="../images/experience/kitchen-card.webp" alt=""><div><b>감귤 여권 · 퀴즈</b><span>맛본 귤 기록, 상자 라벨 읽기</span></div></li>
       </ul>
     </div>
     <div class="phones">
@@ -220,9 +239,9 @@ h1.sm{font-size:100px}
   <div class="kicker a">배운 점</div>
   <h1 class="a a1">줄이는 것도 설계예요</h1>
   <div class="vs">
-    <div class="box was a a2"><small>처음 생각</small><b>이것저것<br>다 넣자</b><span>품종 설명, 비교표, 재배 방식…<br>첫 화면부터 정보가 가득</span></div>
+    <div class="box was a a2"><small>처음 생각</small><b>이것저것<br>다 넣자</b><span>품종 설명, 비교표, 재배 방식…<br>첫 화면부터 정보가 가득</span><div class="fruits"><img src="../images/native.jpg" alt=""><img src="../images/hal.jpg" alt=""><img src="../images/chh.jpg" alt=""><img src="../images/red.jpg" alt=""><img src="../images/hgh.jpg" alt=""><img src="../images/mini.jpg" alt=""><img src="../images/kum.jpg" alt=""><img src="../images/seol.jpg" alt=""><img src="../images/dal.jpg" alt=""><img src="../images/jin.jpg" alt=""></div></div>
     <div class="turn a a3"><span>내가 소비자라면?</span><b>→</b><span>"이건 안 쓰겠다"</span></div>
-    <div class="box now a a4"><small>그래서 지금</small><b>질문 2개<br>→ 귤 3개</b><span>이름을 몰라도<br>바로 고를 수 있게</span></div>
+    <div class="box now a a4"><small>그래서 지금</small><b>질문 2개<br>→ 귤 3개</b><span>이름을 몰라도<br>바로 고를 수 있게</span><div class="fruits"><img src="../images/hgh.jpg" alt=""><img src="../images/red.jpg" alt=""><img src="../images/hal.jpg" alt=""></div></div>
   </div>
 </section>
 
@@ -234,6 +253,7 @@ h1.sm{font-size:100px}
     <div class="box a a3"><small>다른 특산품</small><b>참외 · 사과 · 굴비</b><span>제철과 산지가 중요한 특산품에 그대로 써요.</span></div>
     <div class="box a a4"><small>다른 지역</small><b>시장과 장날만 바꾸면</b><span>전국 어디서든 여행 장보기 길잡이가 돼요.</span></div>
   </div>
+  <div class="strip a a4"><img src="../images/experience/market.webp" alt=""><img src="../images/experience/orchard-card.webp" alt=""><img src="../images/experience/lab.webp" alt=""><img src="../images/experience/kitchen-card.webp" alt=""><img src="../images/experience/seasons-q1.webp" alt=""></div>
   <div class="end">
     <div class="thanks a a5">감사합니다</div>
     <div class="qr box a a5"><img src="../images/deploy-qr.png" alt="귤도감 주소 QR코드"><p>귤도감<span>gamgyul-dogam.vercel.app</span></p></div>
