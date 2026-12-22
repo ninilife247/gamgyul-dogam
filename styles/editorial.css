@@ -259,3 +259,31 @@ h2,h3,.h2,.nm{letter-spacing:-.045em;line-height:1.3;font-weight:700}
 .ed-story{border:2px solid var(--orange)}
 .exp-tile{border:2px solid var(--orange);overflow:hidden;background:var(--surface)}
 .fruit-preview.card:hover,.bigb:hover{border-color:var(--accent-text)}
+
+/* 귤도감 손글씨체 되살리기: 제목·메뉴·버튼·카드 이름은 Hi Melody(굵고 크게), 본문·작은 정보·숫자는 Pretendard */
+body{--font-display:"Hi Melody",var(--font-ui)}
+h1,h2,h3,h4,
+.tab,.tabs .tabmore,button,summary,.chip,.go,.cmpb,.mk-btn,.ed-primary,.ed-secondary,.ed-text-link,.detail-link,
+.bigb b,.fruit-preview .nm,.nm,.visual-heading,.guide-h,
+.home-hero h2,.section-heading h2,.browse-panel h2,.ed-section-heading h2,
+.ed-story-text strong,.exp-title,.exp-tile-copy b,.exp-panel h3,.exp-fruit b,.exp-stamp strong,.exp-hotspot,
+.home-sub [role=tab],.editorial-bottom button{font-family:var(--font-display);font-weight:700;letter-spacing:0}
+.tab{font-size:18px}
+.chip,.go,.cmpb,.mk-btn,.detail-link,.ed-text-link{font-size:17px}
+.ed-primary,.ed-secondary{font-size:19px}
+.hero-go{font-size:23px}
+.bigb b{font-size:20px}
+.fruit-preview .nm{font-size:clamp(21px,2.2vw,26px)}
+.home-hero h2{font-size:clamp(36px,3.8vw,50px);line-height:1.15}
+.section-heading h2,.browse-panel h2,.ed-section-heading h2{font-size:clamp(30px,3.4vw,44px)}
+.home-sub [role=tab]{font-size:21px}
+.exp-hotspot,.exp-fruit b,.exp-stamp strong{font-size:18px}
+.more-btns .chip{font-size:16px}
+/* 작은 정보·숫자·영문 머리말은 고딕 유지 */
+.hero-kicker,.ed-english,.exp-big-number,.tag,.lbl,small,.hero-today,.trip-promo-kicker{font-family:var(--font-ui)}
+@media(max-width:640px){
+ .home-hero h2{font-size:34px}
+ .hero-go{font-size:22px}
+ .bigb b{font-size:17px}
+ .editorial-bottom button{font-size:14px}
+}
