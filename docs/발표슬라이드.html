@@ -60,6 +60,18 @@ h1.sm{font-size:100px}
 .strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-small);border:2px solid var(--orange)}
 .end .qr{margin-left:auto}
 
+/* 7장: 여러 곳에서 줄인 것 4칸 */
+.cuts{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:40px;flex:1;min-height:0}
+.cut{padding:18px 22px 24px;display:flex;flex-direction:column;border-color:var(--orange)}
+.cut-img{height:300px;border-radius:var(--radius-small);overflow:hidden;border:2px solid var(--line);background:var(--card)}
+.cut-img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.cut-img.fr{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px}
+.cut-img.fr img{width:31%;height:auto;aspect-ratio:1;border-radius:12px}
+.cut small{font-size:32px;font-weight:800;color:var(--mute);margin-top:18px}
+.cut .w{font-size:34px;font-weight:600;color:var(--mute);text-decoration:line-through;margin-top:6px}
+.cut .n{font-family:var(--font-display);font-size:58px;line-height:1.1;color:var(--accent-text);margin-top:8px}
+section[aria-label="7장 배운 점"] .lead{font-size:46px;margin-top:20px}
+
 /* 3장: 시연 3단계를 한 장에 */
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .qr{display:flex;align-items:center;gap:22px;padding:14px 22px 14px 14px}
@@ -237,11 +249,13 @@ h1.sm{font-size:100px}
 
 <section class="slide" aria-label="7장 배운 점">
   <div class="kicker a">배운 점</div>
-  <h1 class="a a1">줄이는 것도 설계예요</h1>
-  <div class="vs">
-    <div class="box was a a2"><small>처음 생각</small><b>이것저것<br>다 넣자</b><span>품종 설명, 비교표, 재배 방식…<br>첫 화면부터 정보가 가득</span><div class="fruits"><img src="../images/native.jpg" alt=""><img src="../images/hal.jpg" alt=""><img src="../images/chh.jpg" alt=""><img src="../images/red.jpg" alt=""><img src="../images/hgh.jpg" alt=""><img src="../images/mini.jpg" alt=""><img src="../images/kum.jpg" alt=""><img src="../images/seol.jpg" alt=""><img src="../images/dal.jpg" alt=""><img src="../images/jin.jpg" alt=""></div></div>
-    <div class="turn a a3"><span>내가 소비자라면?</span><b>→</b><span>"이건 안 쓰겠다"</span></div>
-    <div class="box now a a4"><small>그래서 지금</small><b>질문 2개<br>→ 귤 3개</b><span>이름을 몰라도<br>바로 고를 수 있게</span><div class="fruits"><img src="../images/hgh.jpg" alt=""><img src="../images/red.jpg" alt=""><img src="../images/hal.jpg" alt=""></div></div>
+  <h1 class="sm a a1">줄이는 것도 설계예요</h1>
+  <p class="lead a a2">손님이 지치지 않게, <b class="ul">고르는 수</b>를 줄였어요.</p>
+  <div class="cuts">
+    <div class="cut box a a2"><div class="cut-img"><img src="../images/demo/demo-1-quiz.png" alt="질문 2개 화면"></div><small>질문</small><p class="w">이것저것 묻기</p><p class="n">→ 2개</p></div>
+    <div class="cut box a a3"><div class="cut-img fr"><img src="../images/hgh.jpg" alt=""><img src="../images/red.jpg" alt=""><img src="../images/hal.jpg" alt=""></div><small>결과</small><p class="w">긴 귤 목록</p><p class="n">→ 귤 3개</p></div>
+    <div class="cut box a a4"><div class="cut-img"><img src="../images/demo/demo-0-home.png" alt="첫 화면"></div><small>첫 화면</small><p class="w">긴 스크롤</p><p class="n">→ 버튼 1개</p></div>
+    <div class="cut box a a5"><div class="cut-img"><img src="../images/demo/demo-5-map.png" alt="지도 화면"></div><small>찾기</small><p class="w">시장 목록</p><p class="n">→ 지도 한 장</p></div>
   </div>
 </section>
 
