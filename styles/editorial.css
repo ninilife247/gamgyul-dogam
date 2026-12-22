@@ -287,3 +287,25 @@ h1,h2,h3,h4,
  .bigb b{font-size:17px}
  .editorial-bottom button{font-size:14px}
 }
+
+/* 화면을 줄여도 사진 칸 비율 유지: 고정 높이 대신 화면비(aspect-ratio)로 */
+@media(max-width:960px){
+ .ed-story-grid{grid-template-rows:none;grid-auto-rows:auto}
+ .ed-story{aspect-ratio:4/3;min-height:0}
+ .ed-story.ed-story-market,.ed-story.ed-story-orchard{aspect-ratio:16/9}
+ /* 큰 버튼 3개: 태블릿 너비에서는 그림 위·글 아래로 세워서 글이 어색하게 꺾이지 않게 */
+ .bigb,.bigb-primary{grid-template-columns:1fr;place-items:center;text-align:center;padding:14px 8px;gap:6px}
+ .bigb>span[aria-hidden]{display:none}
+ .bigb b{word-break:keep-all}
+}
+@media(max-width:640px){
+ .ed-story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ed-story{aspect-ratio:1/1}
+ .ed-story.ed-story-market,.ed-story.ed-story-orchard{grid-column:1/-1;aspect-ratio:16/10}
+ .ed-story-text strong{font-size:18px;word-break:keep-all}
+ .ed-story-market .ed-story-text strong,.ed-story-orchard .ed-story-text strong{font-size:24px}
+}
+@media(max-width:380px){
+ .ed-story-text small{display:none}
+ .ed-story-text strong{font-size:17px}
+}
