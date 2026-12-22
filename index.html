@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/app.css">
 <link rel="stylesheet" href="styles/visual-cues.css">
+<link rel="stylesheet" href="styles/experience.css">
+<link rel="stylesheet" href="styles/editorial.css">
 </head>
 <body>
 
@@ -25,7 +27,7 @@
   <div class="tabs" id="tabsBar" role="tablist">
     <button class="tab" role="tab" data-tab="home">오늘의 귤</button><button class="tab" role="tab" data-tab="varieties">전체 도감</button>
     <button class="tab" role="tab" data-tab="market">사러 가기</button>
-    <button class="tab" role="tab" data-tab="methods">재배방식</button>
+    <button class="tab" role="tab" data-tab="experience">감귤 체험관</button><button class="tab" role="tab" data-tab="methods">재배방식</button>
     <button class="tab" role="tab" data-tab="guide">알아두기</button>
     <button class="tab" role="tab" data-tab="records">내 기록</button><button class="tab" role="tab" data-tab="wiki" aria-label="함께 만드는 도감">함께 만드는 도감</button><button class="tabmore" id="tabMore" aria-expanded="false" aria-controls="tabsBar">메뉴 <span aria-hidden="true">▾</span></button>
   </div>
@@ -33,12 +35,13 @@
   <section id="p-home">
     <section class="home-hero" aria-labelledby="homeHeadline">
       <div class="hero-copy">
-        <p class="hero-kicker">제주 감귤 쇼핑 길잡이</p>
-        <h2 id="homeHeadline">이번 제주 여행,<br>어떤 귤을 살까요?</h2>
-        <p class="hero-description"><b class="hero-slogan">이름을 몰라도, 내 입맛에 맞는 귤이 보여요.</b><br>여행하는 달에 만날 수 있는 감귤부터 골라 보세요.</p>
+        <p class="hero-kicker" lang="en">JEJU CITRUS GUIDE</p>
+        <h2 id="homeHeadline">제주의 계절을,<br>한 알에.</h2>
+        <p class="hero-description">여행하는 달에 만날 수 있는 감귤부터 골라 보세요.<br>제주의 맛을 발견하고, 기억하는 여행.</p>
+        <div class="hero-actions"><button class="ed-primary" data-ed-scroll="browse-heading">이달의 감귤 만나기</button><button class="ed-secondary" data-ex-entry="hub">감귤 체험관</button></div>
         <div id="todayStrip"></div>
       </div>
-      <img class="hero-image" src="images/bt.jpg" alt="제주 감귤과 한라산, 돌담 일러스트">
+      <picture class="hero-picture"><source media="(max-width: 640px)" srcset="images/experience/editorial-mobile.webp"><img class="hero-image" src="images/experience/editorial-hero.webp" alt="한라산과 제주 돌담 앞 싱그러운 감귤, 연출 이미지" width="1536" height="1024" fetchpriority="high"></picture>
     </section>
     <div id="bigBtns" class="big-btns">
       <button class="bigb bigb-primary" data-bigq="1"><img class="spot-icon" src="images/ui/mandarin.webp" alt="" aria-hidden="true" width="48" height="48"><div><b>뭘 살지 모르겠어요</b><small>질문 2개면 돼요</small></div><span aria-hidden="true">→</span></button>
@@ -46,19 +49,6 @@
       <button class="bigb" data-jump="varieties"><img class="spot-icon" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48"><div><b>귤 구경할래요</b><small>전체 도감 보기</small></div><span aria-hidden="true">→</span></button>
     </div>
     <div class="more-btns"><button class="chip" data-chatgo="1">장보기 물어보기</button><button class="chip" data-jump="methods">재배방식</button><button class="chip" data-jump="guide">알아두기</button><button class="chip" data-jump="wiki">함께 만드는 도감</button></div>
-    <section class="card trip-promo" aria-labelledby="tripPromoTitle">
-      <div class="trip-promo-text">
-        <p class="trip-promo-kicker">새 기능</p>
-        <h2 id="tripPromoTitle">여행 날짜로 장보기 계획</h2>
-        <p>도착하는 날과 머무는 곳을 고르면, 날마다 열리는 시장과 그때 살 귤을 알려 드려요.</p>
-        <ol class="trip-promo-steps"><li>질문 4개에 버튼으로 답해요</li><li>날짜별 장날과 추천 시장을 받아요</li><li>결과를 복사해 친구에게 보내요</li></ol>
-        <div class="lp-actions"><button class="go" data-tripgo="1">장보기 계획 세우기 →</button><button class="chip" data-chatgo="1">물어보며 찾기</button></div>
-      </div>
-      <div class="trip-promo-shots">
-        <figure><img src="images/screens/trip-input.webp" alt="입력 화면: 도착하는 날을 고르는 첫 번째 질문" width="585" height="964" loading="lazy"><figcaption>입력 화면</figcaption></figure>
-        <figure><img src="images/screens/trip-result.webp" alt="결과 화면: 장보기 계획 요약과 추천 시장 목록" width="585" height="964" loading="lazy"><figcaption>결과 화면</figcaption></figure>
-      </div>
-    </section>
     <details class="quiz-disclosure" id="quizDisclosure"><summary>이름을 몰라도 돼요, 입맛만 알려 주세요</summary><div id="quiz"></div></details>
     <section class="browse-panel" aria-labelledby="browse-heading">
       <div class="section-heading"><h2 id="browse-heading">여행하는 달에 만나는 귤</h2><label class="month-picker"><span>여행 월</span><select id="homeMonth" aria-label="여행 월 선택"></select></label></div>
@@ -67,10 +57,36 @@
       <div id="homeCards"></div>
       <button class="chip all-link" data-jump="varieties">전체 감귤 도감 보기 →</button>
     </section>
+    <section class="ed-explore" aria-labelledby="edExplore">
+      <div class="ed-section-heading"><div><p lang="en" class="ed-english">CITRUS EXPERIENCES</p><h2 id="edExplore">제주 감귤을 경험하는 방법</h2></div><button class="ed-text-link" data-ex-entry="hub">모든 체험 보기</button></div>
+      <div class="ed-story-grid">
+        <button type="button" class="ed-story ed-story-market" data-ex-entry="market">
+          <img src="images/experience/market.webp" loading="lazy" alt="나무 상자에 여러 감귤이 가득한 제주 시장 연출 이미지"><span class="ed-story-text"><span lang="en">CITRUS MARKET</span><strong>제주 시장을 거닐다</strong><small>가상 장보기와 예산 계산</small></span>
+        </button>
+        <button type="button" class="ed-story ed-story-orchard" data-ex-entry="season"><span class="ed-story-img ed-orchard-img" aria-hidden="true"></span><span class="ed-story-text"><span lang="en">CITRUS ORCHARD</span><strong>감귤밭의 사계절</strong><small>같은 농장에서 달라지는 열두 달</small></span></button>
+        <button type="button" class="ed-story ed-story-lab" data-ex-entry="lab"><img src="images/experience/lab.webp" loading="lazy" alt="감귤 단면과 과육 연출 이미지"><span class="ed-story-text"><span lang="en">CITRUS LAB</span><strong>한 알의 맛을 탐구하다</strong><small>품종 비교 · 당도와 산도</small></span></button>
+        <button type="button" class="ed-story ed-story-table" data-ex-entry="kitchen"><span class="ed-story-img ed-kitchen-img" aria-hidden="true"></span><span class="ed-story-text"><span lang="en">CITRUS TABLE</span><strong>일상에서 즐기는 제주</strong><small>간단한 레시피와 재료 계산</small></span></button>
+      </div>
+      <div class="ed-extras"><button class="ed-text-link" data-ex-entry="farm">나만의 감귤 농장</button><button class="ed-text-link" data-ex-entry="passport">감귤 여권</button><button class="ed-text-link" data-ex-entry="label">라벨 해독기</button><button class="ed-text-link" data-ex-entry="quiz">감귤 퀴즈</button></div>
+    </section>
+    <section class="card trip-promo" aria-labelledby="tripPromoTitle">
+      <div class="trip-promo-text">
+        <p class="trip-promo-kicker" lang="en">PLAN YOUR TRIP</p>
+        <h2 id="tripPromoTitle">여행 날짜로 장보기 계획</h2>
+        <p>도착하는 날과 머무는 곳을 고르면, 날마다 열리는 시장과 그때 살 귤을 알려 드려요.</p>
+        <ol class="trip-promo-steps"><li>질문 4개에 버튼으로 답해요</li><li>날짜별 장날과 추천 시장을 받아요</li><li>결과를 복사해 친구에게 보내요</li></ol>
+        <div class="lp-actions"><button class="go" data-tripgo="1">장보기 계획 세우기 →</button><button class="chip" data-chatgo="1">물어보며 찾기</button></div>
+      </div>
+      <div class="ed-trip-media"><img src="images/experience/market.webp" alt="제주 감귤 시장 연출 이미지" loading="lazy"><details class="ed-trip-examples"><summary>장보기 계획 예시 화면</summary><div class="trip-promo-shots">
+        <figure><img src="images/screens/trip-input.webp" alt="입력 화면: 도착하는 날을 고르는 첫 번째 질문" width="585" height="964" loading="lazy"><figcaption>입력 화면</figcaption></figure>
+        <figure><img src="images/screens/trip-result.webp" alt="결과 화면: 장보기 계획 요약과 추천 시장 목록" width="585" height="964" loading="lazy"><figcaption>결과 화면</figcaption></figure>
+      </div>
+      </details></div>
+    </section>
     <div id="buyTips"></div>
     <button class="chip all-link" data-jump="market">오늘 장이 서는 제주 시장 찾기 →</button>
     <div id="homeFaq"></div>
-  </section><section id="p-market" hidden></section><section id="p-wiki" hidden></section><section id="p-varieties" hidden>
+  </section><section id="p-experience" hidden></section><section id="p-market" hidden></section><section id="p-wiki" hidden></section><section id="p-varieties" hidden>
     <div class="section-heading"><h2 class="visual-heading"><img class="heading-spot" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48">전체 귤도감</h2></div><div class="lbl">여행 월 <small>월별 구매 가능 예상 품목</small></div>
     <div class="chips" id="months"></div>
     <div class="catalog-options"><div><div class="lbl">정렬</div><div class="chips" id="sorts"></div></div><div><div class="lbl">보기</div><div class="chips" id="views"></div></div></div>
@@ -148,6 +164,7 @@
 <script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script src="scripts/gyul-db.js"></script>
+<script src="scripts/experience.js"></script>
 <script>
 const MN=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 const SEASON_ICON=['','','','','','','','','','','',''];
@@ -550,8 +567,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='quizNote'){quiz.note=e.target.value.trim();if(quiz.t.length&&quiz.p.length)requestQuizReasons(quizPick());}});
 let homeTaste='all';
 function resetToday(){const d=new Date();S.sel=d.getMonth()+1;calYear=d.getFullYear();calDay=d.getDate();document.getElementById('homeSearch').value='';homeTaste='all';}
-const MAIN_TABS=['home','varieties','market'];
-function syncMore(){const m=document.getElementById('tabMore'),bar=document.getElementById('tabsBar');if(!m)return;const sub=!MAIN_TABS.includes(S.tab)&&S.tab!=='records';const ml=document.getElementById('mineLink');if(ml){ml.setAttribute('aria-current',String(S.tab==='records'));const has=Object.values(S.mine||{}).some(x=>x&&(x.r||x.t||x.m))||(S.buys||[]).length>0;ml.classList.toggle('has',!!has);ml.setAttribute('aria-label',has?'내 기록 (저장된 기록 있음)':'내 기록')}const cur={textContent:({methods:'재배방식',guide:'알아두기',wiki:'함께'})[S.tab]};m.setAttribute('aria-selected',String(sub));if(m.firstChild)m.firstChild.textContent=(sub&&cur?cur.textContent:'메뉴')+' ';if(bar.classList)bar.classList.remove('open');m.setAttribute('aria-expanded','false')}
+const MAIN_TABS=['home','varieties','market','experience'];
+function syncMore(){const m=document.getElementById('tabMore'),bar=document.getElementById('tabsBar');if(!m)return;const sub=!MAIN_TABS.includes(S.tab)&&S.tab!=='records';const ml=document.getElementById('mineLink');if(ml){ml.setAttribute('aria-current',String(S.tab==='records'));const has=Object.values(S.mine||{}).some(x=>x&&(x.r||x.t||x.m))||(S.buys||[]).length>0;ml.classList.toggle('has',!!has);ml.setAttribute('aria-label',has?'내 기록 (저장된 기록 있음)':'내 기록')}const cur={textContent:({methods:'재배방식',guide:'알아두기',wiki:'함께',experience:'체험관'})[S.tab]};m.setAttribute('aria-selected',String(sub));if(m.firstChild)m.firstChild.textContent=(sub&&cur?cur.textContent:'메뉴')+' ';if(bar.classList)bar.classList.remove('open');m.setAttribute('aria-expanded','false')}
 document.addEventListener('click',e=>{const m=e.target.closest('#tabMore');if(!m)return;const o=document.getElementById('tabsBar').classList.toggle('open');m.setAttribute('aria-expanded',String(o))});
 function jump(t){if(t==='home')resetToday();S.tab=t;location.hash=t;render();window.scrollTo(0,0)}
 const buyGuide=[
@@ -983,7 +1000,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-wt]');if(!
 function renderWiki(){let drafts=[];wikiPhotos=[];try{drafts=JSON.parse(localStorage.getItem('gyul-wiki-drafts')||'[]')}catch(e){}document.getElementById('p-wiki').innerHTML=`<h2 class="visual-heading"><img class="heading-spot" src="images/ui/booklet.webp" alt="" aria-hidden="true" width="48" height="48">함께 만드는 귤도감</h2><p class="tag">현재는 개인용 제보 초안 기능입니다. 공동 편집·농가 인증·관리자 승인은 서버 연결 후 가능합니다.</p><div class="card"><label>품종 또는 판매처<input id="wikiName" maxlength="100"></label><label>제보 유형<select id="wikiType"><option>품종 정보 수정</option><option>신품종 추가</option><option>판매처·수확 소식</option></select></label><label>제공 농가 <small>(선택)</small><input id="wikiFarm" maxlength="60" placeholder="예: ○○농가"></label><label>연락처 <small>(선택 · 이 기기에만 저장돼요)</small><input id="wikiContact" maxlength="40" inputmode="tel"></label><label>내용과 출처<textarea id="wikiText" rows="5"></textarea></label>${wikiTastePick()}<div class="wiki-photo"><label class="wiki-pick" for="wikiPhotos">사진 첨부 <small>(최대 3장 · 자동으로 줄여서 저장)</small></label><input id="wikiPhotos" type="file" accept="image/*" multiple hidden><div id="wikiPreview" class="wiki-prev"></div></div><button class="chip" id="wikiSave">이 기기에 초안 저장</button><button class="chip" id="wikiExport">초안 내보내기</button></div><h3>예시 제보</h3><div class="card wiki-ex"><img class="wiki-ex-art" src="images/seol.jpg" alt="" aria-hidden="true" width="120" height="120" loading="lazy"><div><b>감귤향 · 신품종 추가</b> <small class="wiki-badge">예시</small><p class="wiki-farm">○○농가 제공 · 서귀포시</p><p>서귀포의 한 농가에서 키우는 새 귤이라고 들었어요. 향이 진하고 껍질이 잘 벗겨진대요. 출처: 농가에 직접 물어봄</p>${wikiTaste({sw:4,so:2,ar:5})}<p class="wiki-contact">연락처: 010-0000-0000 <small>(예시 번호)</small></p><button class="chip" disabled>사러 가기 · 준비 중</button></div><p class="tag wiki-ex-note">제보를 이렇게 쓰면 된다는 보기예요. 감귤향과 ○○농가는 실제로 있는 곳이 아니에요.</p></div><h3>내 제보 초안</h3>`+(drafts.length?drafts.map((d,i)=>`<div class="card"><b>${esc(d.name)} · ${esc(d.type)}</b>${d.farm?`<p class="wiki-farm">${esc(d.farm)} 제공</p>`:''}<p>${esc(d.text)}</p>${d.taste?wikiTaste(d.taste):''}${d.contact?`<p class="wiki-contact">연락처: ${esc(d.contact)}</p>`:''}${(d.photos&&d.photos.length)?`<div class="wiki-gallery">${d.photos.map(p=>`<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="${esc(d.name)} 첨부 사진" loading="lazy"></a>`).join('')}</div>`:''}<small>${esc(d.date)}</small> <button class="chip" data-wdel="${i}">삭제</button></div>`).join(''):'<p class="empty">아직 저장한 제보 초안이 없어요.</p>');}
 document.getElementById('homeMonth').onchange=e=>{S.sel=+e.target.value;renderHome()};document.getElementById('homeSearch').oninput=renderHome;
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump){if(b.dataset.jump==='market'){marketFruit='';trip.on=false;chat.on=false;}jump(b.dataset.jump)}if(b.dataset.mkclear){marketFruit='';renderMarket();}if(b.dataset.geo){geoMsg='위치를 확인하는 중이에요…';renderMarket();if(!navigator.geolocation){geoMsg='이 기기에서는 위치를 쓸 수 없어요. 아래 목록에서 직접 골라 주세요.';renderMarket();}else navigator.geolocation.getCurrentPosition(p=>{userPos=[p.coords.latitude,p.coords.longitude];geoMsg='';renderMarket();},()=>{userPos=null;geoMsg='위치를 알 수 없어서 순서를 못 바꿨어요. 아래에서 직접 골라 주세요.';renderMarket();},{timeout:10000,maximumAge:60000});}if(b.dataset.ht){homeTaste=b.dataset.ht;renderHome()}if(b.dataset.opentyvek){S.view='all';document.getElementById('query').value='타이벡';document.getElementById('category').value='general';jump('varieties')}if(b.dataset.openfruit){S.view='all';document.getElementById('query').value=all().find(v=>v.id===b.dataset.openfruit).n;document.getElementById('category').value='';jump('varieties')}if(b.dataset.rare){document.getElementById('query').value='';document.getElementById('category').value='rare';S.view='all';jump('varieties')}if(b.id==='wikiSave'){const name=document.getElementById('wikiName').value.trim(),text=document.getElementById('wikiText').value.trim();if(!name||!text){alert('이름과 내용을 입력해 주세요.');return}try{const d=JSON.parse(localStorage.getItem('gyul-wiki-drafts')||'[]');const farm=document.getElementById('wikiFarm').value.trim(),contact=document.getElementById('wikiContact').value.trim(),taste=Object.keys(wikiPick).length?Object.assign({},wikiPick):null;d.push({name,text,type:document.getElementById('wikiType').value,date:new Date().toISOString(),photos:wikiPhotos.slice(),farm,contact,taste});wikiPick={};localStorage.setItem('gyul-wiki-drafts',JSON.stringify(d));renderWiki()}catch(e){alert('저장하지 못했습니다. 사진이 많으면 저장 공간이 부족할 수 있어요. 사진을 줄이거나 이전 초안을 삭제해 보세요.')}}if(b.id==='wikiExport'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem('gyul-wiki-drafts')||'[]'],{type:'application/json'}));a.download='gyul-wiki-drafts.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}});
-const TABS=['home','market','wiki','varieties','records','methods','guide'];
+const TABS=['home','market','wiki','varieties','records','methods','guide','experience'];
 function render(){
   if(!TABS.includes(S.tab))S.tab='home';renderAuthHead();
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===S.tab)));syncMore();
@@ -992,6 +1009,8 @@ function render(){
   if(S.tab==='methods')renderMethods();
   if(S.tab==='records')renderRecords();
   if(S.tab==='guide')renderGuide();
+  if(S.tab==='experience')renderExperience();
+  document.querySelectorAll('.editorial-bottom [data-jump]').forEach(b=>b.setAttribute('aria-current',b.dataset.jump===S.tab?'page':'false'));
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='home')resetToday();S.tab=b.dataset.tab;try{location.hash=S.tab}catch(e){}render();window.scrollTo(0,0)});
 /* 소개 페이지(landing.html)에서 바로 들어오는 주소: #trip 장보기 계획, #chat 장보기 물어보기, #quiz 질문형 추천 */
@@ -1099,6 +1118,9 @@ document.getElementById('query').addEventListener('input',renderVarieties);docum
 
 
 <footer class="app-foot"><b>귤도감</b>제주 감귤을 더 맛있게 고르는 법<br>자료: 제주 농업기술원 · 농촌진흥청 · 전국전통시장표준데이터<br>품종 사진: 제주농산물수급관리센터<br><a href="https://github.com/ninilife247/gamgyul-dogam" target="_blank" rel="noopener">GitHub에서 보기 ↗</a></footer>
+<nav class="editorial-bottom" aria-label="빠른 메뉴">
+<button data-jump="home">오늘의 귤</button><button data-jump="varieties">전체 도감</button><button data-jump="market">사러 가기</button><button data-jump="experience">감귤 체험관</button><button data-jump="records">내 기록</button>
+</nav>
 <button id="toTop" aria-label="맨 위로">↑</button>
 <script>
 /* 위키 사진 첨부: 선택 → 축소(최대 900px, JPEG) → 미리보기 */
