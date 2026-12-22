@@ -20,7 +20,7 @@ const c={console,Date:class extends Date{constructor(...a){super(...(a.length?a:
 },localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:''},window:{scrollTo(){},addEventListener(){}},addEventListener(){},alert:m=>{throw new Error(m)},setTimeout:()=>0};
 storage.set('gyul-v1',JSON.stringify({mine:{hal:{r:5,m:'예전 기록'}},buys:[{id:'old',v:'hal',vn:'한라봉',price:9000}]}));// 예전 브라우저 기록이 있어도 읽지 않아야 해요
 vm.createContext(c);
-const run=s=>vm.runInContext(s,c);for(const m of source.matchAll(/<script>([\s\S]*?)<\/script>/g))run(m[1]);
+const run=s=>vm.runInContext(s,c);run(fs.readFileSync(path.join(__dirname,'../scripts/experience.js'),'utf8'));for(const m of source.matchAll(/<script>([\s\S]*?)<\/script>/g))run(m[1]);
 assert.match(get('homeCards').innerHTML,/노지감귤/); assert.match(get('homeCards').innerHTML,/황금향/);
 assert.match(get('homeCards').innerHTML,/images\/bt.jpg/);
 for(const t of tabs){ t.onclick();assert.equal(get('p-'+t.dataset.tab).hidden,false);assert.equal(t.attrs['aria-selected'],'true'); }
@@ -139,5 +139,20 @@ run("S.tab='home';hashEntry('chat');render()");assert.equal(run('S.tab'),'market
  c.__ai=()=>new Promise(()=>{});run("chatSend('내일 열리는 시장 있어요?',null,true);renderMarket()");clk({chat:'skipai',cl:'기다리지 않고 바로 보기'});assert.match(lastMsg(),/AI 답을 기다리지 않고 규칙으로 답해요/);assert.match(lastMsg(),/날짜별 장날/);assert.doesNotMatch(mk(),/저장된 정보에서 찾고 있어요/);
  let called=0;c.__ai=()=>{called++;return Promise.resolve(good)};clk({cq:'q-oilday'});await tick();assert.equal(called,0,'buttons stay rule-based');assert.match(lastMsg(),/날짜 끝자리로 장날이 정해져요/);
  run("GyulAI=undefined");clk({chat:'close'});
- console.log('PASS: 7 tabs, trip plan wizard/result actions/share text/empty state, guest mode keeps no records, login mode record list/detail/save/fav, farm picking (Visit Jeju) data/filters/no-result, shopping chatbot data/rule answer/pick buttons/out-of-scope/no-result/AI answer+check+rule fallback, home month/search, quiz, catalogue search/rare/table, compare, records/storage, market links, wiki draft, local images.');
+ // Additive experience integration and real interaction state (no live DB calls).
+ run("S.tab='experience';EX.view='hub';render()");const xp=()=>get('p-experience').innerHTML;
+ assert.match(xp(),/가상 감귤 시장/);assert.match(xp(),/감귤 여권/);
+ clk({exView:'market'});run("EX.month=12;EX.fruit='bt';renderExperience()");assert.match(xp(),/노지감귤/);assert.match(xp(),/exp-hotspot/);
+ get('exKg').value='2';get('exPrice').value='4500';clk({exAdd:'1'});assert.equal(run('EX.cart.length'),1);assert.match(xp(),/9,000원/);clk({exRemove:'0'});assert.equal(run('EX.cart.length'),0);
+ clk({exView:'lab'});assert.match(xp(),/당산비/);assert.match(xp(),/품종 나란히 비교/);run("EX.sweet=16;EX.sour=1");assert.match(run('exTaste()'),/단맛/);
+ clk({exView:'season'});clk({exMonth:'7'});assert.match(xp(),/여름/);clk({exSeasonmarket:'1'});assert.equal(run('EX.month'),7);assert.match(xp(),/하우스감귤/);
+ clk({exView:'farm'});clk({exFacility:'2'});clk({exMulch:'1'});assert.match(xp(),/타이벡은 함께 적용/);clk({exGrow:'1'});assert.equal(run('EX.stage'),1);assert.match(xp(),/착과/);
+ clk({exView:'kitchen'});clk({exRecipe:'5'});assert.match(xp(),/감귤 말랭이/);run("EX.grams=1000;renderExperience()");assert.match(xp(),/1000 g/);
+ clk({exView:'passport'});assert.match(xp(),/시식 기록 남기기/);get('exRecordFruit').value='hal';get('exRecordRating').value='5';get('exRecordNote').value='달콤했어요';clk({exRecord:'1'});assert.equal(run('exRecords().length'),1);assert.match(xp(),/달콤했어요/);assert.equal(run('AUTH.mode'),'guest');
+ clk({exView:'label'});clk({exSample:'노지 타이벡 13브릭스 3kg'});assert.match(xp(),/13 °Bx/);assert.match(xp(),/3 kg/);
+ clk({exView:'quiz'});clk({exAnswer:'hal'});assert.equal(run('EX.score'),1);clk({exNext:'1'});assert.equal(run('EX.quizIndex'),1);
+ clk({exView:'travel'});get('exPriceA').value='10000';get('exWeightA').value='2';get('exPriceB').value='18000';get('exWeightB').value='4';clk({exPricecompare:'1'});assert.match(get('exPriceResult').textContent,/B가 kg당 500원/);
+ clk({jump:'home'});assert.equal(run('S.tab'),'home');assert.equal(get('p-experience').hidden,true);
+ console.log('PASS: experience hub, market basket, lab, season, farm, kitchen, passport, label, quiz, travel unit-price, existing tab return.');
+ console.log('PASS: 8 tabs (7 original + experience), trip plan wizard/result actions/share text/empty state, guest mode keeps no records, login mode record list/detail/save/fav, farm picking (Visit Jeju) data/filters/no-result, shopping chatbot data/rule answer/pick buttons/out-of-scope/no-result/AI answer+check+rule fallback, home month/search, quiz, catalogue search/rare/table, compare, records/storage, market links, wiki draft, local images.');
 })().catch(e=>{console.error(e);process.exit(1)});

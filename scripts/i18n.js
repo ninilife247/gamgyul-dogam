@@ -4,7 +4,30 @@
 (function(){
 var LANGS=['ko','en','ja','zh'];
 /* 한 줄: 한국어|English|日本語|中文 */
-var RAW=`귤도감|Gyul Dogam|ギュル図鑑|橘子图鉴
+var RAW=`감귤 체험관|Citrus experiences|柑橘体験館|柑橘体验馆
+체험관|Experiences|体験館|体验馆
+제주의 계절을,|Jeju's seasons,|済州の季節を、|济州的四季，
+한 알에.|in every citrus.|ひと粒に。|凝于一颗柑橘。
+제주의 맛을 발견하고, 기억하는 여행.|Discover and remember the taste of Jeju.|済州の味を見つけ、記憶する旅。|发现并记住济州的味道。
+이달의 감귤 만나기|Explore this month's citrus|今月の柑橘を見る|探索本月柑橘
+제주 감귤을 경험하는 방법|Experience Jeju citrus|済州の柑橘を体験する|体验济州柑橘
+모든 체험 보기|All experiences|すべての体験|全部体验
+가상 감귤 시장|Virtual citrus market|バーチャル柑橘市場|虚拟柑橘市场
+감귤 시식 연구소|Citrus tasting lab|柑橘テイスティング研究所|柑橘品尝实验室
+감귤의 사계절|Citrus through the seasons|柑橘の四季|柑橘四季
+나만의 감귤 농장|My citrus orchard|自分の柑橘農園|我的柑橘农场
+감귤 키친|Citrus kitchen|柑橘キッチン|柑橘厨房
+나의 감귤 여권|My citrus passport|マイ柑橘パスポート|我的柑橘护照
+감귤 여권|Citrus passport|柑橘パスポート|柑橘护照
+감귤 라벨 해독기|Citrus label reader|柑橘ラベルガイド|柑橘标签解读
+라벨 해독기|Label reader|ラベルガイド|标签解读
+감귤 퀴즈|Citrus quiz|柑橘クイズ|柑橘测验
+감귤 여행|Citrus trip|柑橘の旅|柑橘之旅
+제주 시장을 거닐다|Stroll through Jeju markets|済州の市場を歩く|漫步济州市场
+감귤밭의 사계절|Four seasons in the orchard|柑橘畑の四季|果园四季
+한 알의 맛을 탐구하다|Discover the taste of citrus|ひと粒の味を探る|探索一颗柑橘的味道
+일상에서 즐기는 제주|Enjoy Jeju every day|日常で楽しむ済州|日常中的济州
+귤도감|Gyul Dogam|ギュル図鑑|橘子图鉴
 제주 감귤 쇼핑 가이드|Jeju Citrus Shopping Guide|済州みかん買い物ガイド|济州柑橘购物指南
 제주 감귤 쇼핑 길잡이|Your Jeju citrus shopping guide|済州みかん買い物ナビ|济州柑橘购物向导
 로그인|Log in|ログイン|登录
